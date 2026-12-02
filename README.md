@@ -14,6 +14,10 @@ Pardus'un yüzyıl masaüstü temasının çatalı ve onun üzerine kurulan **Mr
 | `platformlar/wear-os` | Wear OS saat yüzü "Gece Ufku 1923" (Watch Face Format, kod içermez) |
 | `platformlar/apple-watch` | Apple Watch uygulaması + kadran komplikasyonları (WidgetKit) |
 | `platformlar/windows` | Windows 10/11 teması (`.deskthemepack`) |
+| `platformlar/macos` | macOS: gün boyu değişen dinamik duvar kağıdı, ekran koruyucu, menü çubuğu uygulaması, klasör ikonu (Releases › macos-paket) |
+| `mr-anduv-1923/ortak` | Ortak modül: açılış mührü, dil sorusu, imza, bayram/kandil takvimi (tek JS + CSS dosyası) |
+| `mr-anduv-1923/sablonlar` | Mağaza (App Store, Play), sosyal medya (LinkedIn, Instagram) ve ikon ailesi üreticisi; oyun repoları için tema senkronu iş akışı |
+| `uygulamalar/merkez` | Mr. Anduv! Merkez: temalar, oyunlar ve saat yüzleri tek ekranda (ilk sürüm) |
 | `images/mr-anduv-gece-ufku.png` | Pardus (GNOME/XFCE) paketine giren duvar kağıdı |
 | kökteki diğer klasörler | Pardus'un özgün yüzyıl teması (ikonlar, duvar kağıdı, Debian paketi) |
 
@@ -24,7 +28,7 @@ Pardus'un yüzyıl masaüstü temasının çatalı ve onun üzerine kurulan **Mr
 - **Apple Watch:** `gece-ufku-apple-watch.png` iPhone'da Fotoğraflar'a → Watch uygulaması › Kadran Galerisi › Fotoğraflar. Komplikasyonlar için `platformlar/apple-watch` uygulaması (TestFlight ile).
 - **Wear OS:** Actions sekmesinde "Wear OS saat yüzü" çalıştırmasının çıktısındaki APK'yı saate `adb install` ile kur ya da Play Store'dan (yayınlandığında).
 - **Windows:** `platformlar/windows/Mr-Anduv-1923-Gece-Ufku.deskthemepack` dosyasına çift tıkla. Koyu mod ve kırmızı vurgu rengiyle gelir.
-- **macOS:** `gece-ufku-macbook.png` → Sistem Ayarları › Duvar Kağıdı › Fotoğraf Ekle; Görünüm › Koyu, Vurgu rengi › Kırmızı.
+- **macOS:** [platformlar/macos/README.md](platformlar/macos/README.md) — dinamik duvar kağıdı, ekran koruyucu, menü çubuğu uygulaması.
 - **Pardus / Debian:** `make install` (ya da paketi derle); Gece Ufku, Arka Plan ayarlarında diğer yüzyıl duvar kağıtlarının yanında görünür.
 
 ## Oyunlarda kullanım
@@ -40,6 +44,10 @@ python3 platformlar/araclar/windows_tema.py                                  # W
 ```
 
 Gerekenler: Python 3, `rsvg-convert`, ImageMagick, `pip install cabarchive`, Barlow Condensed / Inter / JetBrains Mono yazı tipleri (Google Fonts, OFL).
+
+## Pardus'a katkı
+
+[PARDUS-KATKI.md](PARDUS-KATKI.md): Gece Ufku duvar kağıdını Pardus'un asıl reposuna önermek için adımlar ve PR metni.
 
 ## Lisans ve emek
 

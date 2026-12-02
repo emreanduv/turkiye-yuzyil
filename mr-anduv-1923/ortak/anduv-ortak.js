@@ -1,6 +1,6 @@
 /* Mr. Anduv! ortak modül — açılış mührü, dil sorusu, imza ve bayram modu.
    Tek dosya, bağımlılık yok. Kullanım:
-     <link rel="stylesheet" href="anduv-ortak.css"><script src="anduv-ortak.js"></script>
+     <link rel="stylesheet" href="anduv-ortak.css"> + <script src="anduv-ortak.js"> (betik etiketi)
      AnduvOrtak.acilis({ diller: ["tr","en"] }).then(dil => oyunuBaslat(dil));
      AnduvOrtak.imza(document.querySelector("#ana-ekran"));
      const b = AnduvOrtak.bayram(); // { anahtar, ad, tur } ya da null
