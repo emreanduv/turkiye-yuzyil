@@ -4,7 +4,7 @@
 <radialGradient id="glowR" cx=".85" cy=".92" r=".75"><stop offset="0" stop-color="#E30613" stop-opacity=".75"/><stop offset=".45" stop-color="#A11E2F" stop-opacity=".35"/><stop offset="1" stop-color="#A11E2F" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E30613" stop-opacity=".55"/><stop offset="1" stop-color="#E30613" stop-opacity="0"/></radialGradient>
 <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="25.9"/></filter>
-<pattern id="dots" width="64.8" height="64.8" patternUnits="userSpaceOnUse"><circle cx="32.4" cy="32.4" r="3.46" fill="#fff" fill-opacity=".10"/></pattern>
+<pattern id="dots" width="64.8" height="64.8" patternUnits="userSpaceOnUse"><circle cx="32.4" cy="32.4" r="3.46" fill="#fff" fill-opacity="0.1"/></pattern>
 </defs>
 <rect width="3840" height="2160" fill="url(#g)"/>
 <rect width="3840" height="2160" fill="url(#glowR)"/>
@@ -69,5 +69,5 @@
 <polygon points="3014.09,910.23 2958.23,950.82 2979.56,1016.49 2923.70,975.91 2867.84,1016.49 2889.17,950.82 2833.31,910.23 2902.36,910.23 2923.70,844.56 2945.04,910.23" fill="#fff"/>
 <path d="M 2319.2 1015.6 A 380.2 380.2 0 0 1 2764.0 567.0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6.48" stroke-linecap="round"/>
 </g>
-<text x="1920.0" y="2008.8" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="842.4" fill="#fff" fill-opacity=".07" letter-spacing="16.8">1923</text>
+<text x="1920.0" y="2008.8" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="842.4" fill="#fff" fill-opacity="0.07" letter-spacing="16.8">1923</text>
 </svg>

@@ -8,7 +8,7 @@
 <radialGradient id="d_glowR" cx=".85" cy=".92" r=".75"><stop offset="0" stop-color="#E30613" stop-opacity=".75"/><stop offset=".45" stop-color="#A11E2F" stop-opacity=".35"/><stop offset="1" stop-color="#A11E2F" stop-opacity="0"/></radialGradient>
 <radialGradient id="d_glowC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E30613" stop-opacity=".55"/><stop offset="1" stop-color="#E30613" stop-opacity="0"/></radialGradient>
 <filter id="d_blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5.0"/></filter>
-<pattern id="d_dots" width="12.5" height="12.5" patternUnits="userSpaceOnUse"><circle cx="6.2" cy="6.2" r="0.67" fill="#fff" fill-opacity=".10"/></pattern>
+<pattern id="d_dots" width="12.5" height="12.5" patternUnits="userSpaceOnUse"><circle cx="6.2" cy="6.2" r="0.67" fill="#fff" fill-opacity="0.1"/></pattern>
 </defs>
 <rect width="416" height="496" fill="url(#d_g)"/>
 <rect width="416" height="496" fill="url(#d_glowR)"/>

@@ -1,0 +1,48 @@
+name: macOS paketi
+
+on:
+  push:
+    paths: ["platformlar/macos/**", "mr-anduv-1923/png/macos-dinamik/**", ".github/workflows/macos.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  derle:
+    name: Dinamik duvar kağıdı, ekran koruyucu, menü çubuğu uygulaması
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: platformlar/macos
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dinamik duvar kağıdı (.heic)
+        run: swift DinamikDuvar/main.swift ../../mr-anduv-1923/png/macos-dinamik Kaynaklar/Gece-Ufku-Dinamik.heic
+      - name: XcodeGen
+        run: brew install xcodegen && xcodegen generate
+      - name: Derle (ad-hoc imzalı)
+        run: |
+          for s in GeceUfkuMenu GeceUfkuEkranKoruyucu; do
+            xcodebuild -project GeceUfkuMac.xcodeproj -scheme "$s" -configuration Release \
+              -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" build
+          done
+      - name: Paketle
+        run: |
+          mkdir -p cikti
+          P=build/Build/Products/Release
+          ditto -c -k --keepParent "$P/Gece Ufku.app" "cikti/Gece-Ufku-Menu.app.zip"
+          ditto -c -k --keepParent "$P/Gece Ufku.saver" "cikti/Gece-Ufku.saver.zip"
+          cp Kaynaklar/Gece-Ufku-Dinamik.heic Kaynaklar/klasor-gece-ufku.png cikti/
+          ls -la cikti
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gece-ufku-macos
+          path: platformlar/macos/cikti/*
+      - name: Sürüm sayfasına yükle (macos-paket)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view macos-paket >/dev/null 2>&1 || gh release create macos-paket --title "Gece Ufku — macOS paketi" --notes "Dinamik duvar kağıdı, ekran koruyucu ve menü çubuğu uygulaması. Kurulum: platformlar/macos/README.md"
+          gh release upload macos-paket cikti/* --clobber

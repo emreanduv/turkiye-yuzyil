@@ -3,3 +3,6 @@ platformlar/apple-watch/GeceUfku.xcodeproj/
 platformlar/apple-watch/build/
 platformlar/wear-os/.gradle/
 platformlar/wear-os/**/build/
+platformlar/macos/GeceUfkuMac.xcodeproj/
+platformlar/macos/build/
+platformlar/macos/Kaynaklar/Gece-Ufku-Dinamik.heic

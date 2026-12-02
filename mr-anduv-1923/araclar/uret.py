@@ -34,18 +34,25 @@ def streaks(w,h,n,seed):
     return "\n".join(out)
 
 
-def wallpaper(w,h,name):
+SAHNELER={
+ "gece":  {"ust":"#0E1428","orta":"#1E2A4F","alt":"#3A1B33","parilti":"#E30613","parilti2":"#A11E2F","cizgi":"#FFFFFF","nokta":.10,"rakam":.07},
+ "safak": {"ust":"#1E2A4F","orta":"#5B4A7A","alt":"#E8896A","parilti":"#FFB070","parilti2":"#E30613","cizgi":"#FFFFFF","nokta":.08,"rakam":.10},
+ "gun":   {"ust":"#7FB3DA","orta":"#BFD9EE","alt":"#F4F5F8","parilti":"#FFE08A","parilti2":"#FFCC00","cizgi":"#FFFFFF","nokta":.18,"rakam":.22},
+ "aksam": {"ust":"#22305A","orta":"#6A2A4A","alt":"#C8102E","parilti":"#FF7A3C","parilti2":"#A11E2F","cizgi":"#FFFFFF","nokta":.08,"rakam":.09},
+}
+def wallpaper(w,h,name,sahne="gece",klasor="svg/arkaplanlar"):
+    P=SAHNELER[sahne]
     s=min(w,h); ratio=w/h
     if ratio<0.8:   cx,cy,R,numsize,numy = w*0.5, h*0.41, w*0.21, w*0.48, h*0.89
     elif ratio>1.2: cx,cy,R,numsize,numy = w*0.70, h*0.435, h*0.176, h*0.39, h*0.93
     else:           cx,cy,R,numsize,numy = w*0.5, h*0.40, w*0.20, w*0.30, h*0.92
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
 <defs>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{NAVY0}"/><stop offset=".55" stop-color="{NAVY}"/><stop offset="1" stop-color="#3A1B33"/></linearGradient>
-<radialGradient id="glowR" cx=".85" cy=".92" r=".75"><stop offset="0" stop-color="{AL}" stop-opacity=".75"/><stop offset=".45" stop-color="{BORDO}" stop-opacity=".35"/><stop offset="1" stop-color="{BORDO}" stop-opacity="0"/></radialGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{P['ust']}"/><stop offset=".55" stop-color="{P['orta']}"/><stop offset="1" stop-color="{P['alt']}"/></linearGradient>
+<radialGradient id="glowR" cx=".85" cy=".92" r=".75"><stop offset="0" stop-color="{P['parilti']}" stop-opacity=".75"/><stop offset=".45" stop-color="{P['parilti2']}" stop-opacity=".35"/><stop offset="1" stop-color="{P['parilti2']}" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{AL}" stop-opacity=".55"/><stop offset="1" stop-color="{AL}" stop-opacity="0"/></radialGradient>
 <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{s*0.012:.1f}"/></filter>
-<pattern id="dots" width="{s*0.03:.1f}" height="{s*0.03:.1f}" patternUnits="userSpaceOnUse"><circle cx="{s*0.015:.1f}" cy="{s*0.015:.1f}" r="{s*0.0016:.2f}" fill="#fff" fill-opacity=".10"/></pattern>
+<pattern id="dots" width="{s*0.03:.1f}" height="{s*0.03:.1f}" patternUnits="userSpaceOnUse"><circle cx="{s*0.015:.1f}" cy="{s*0.015:.1f}" r="{s*0.0016:.2f}" fill="#fff" fill-opacity="{P['nokta']}"/></pattern>
 </defs>
 <rect width="{w}" height="{h}" fill="url(#g)"/>
 <rect width="{w}" height="{h}" fill="url(#glowR)"/>
@@ -64,8 +71,8 @@ def wallpaper(w,h,name):
     svg+=f'<polygon points="{star(sx,cy,R*0.25,rot=-18)}" fill="#fff"/>\n'
     svg+=f'<path d="M {cx-R*0.97:.1f} {cy+R*0.2:.1f} A {R:.1f} {R:.1f} 0 0 1 {cx+R*0.2:.1f} {cy-R*0.98:.1f}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="{s*0.003:.2f}" stroke-linecap="round"/>\n'
     svg+='</g>\n'
-    svg+=f'<text x="{w*0.5:.1f}" y="{numy:.1f}" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="{numsize:.1f}" fill="#fff" fill-opacity=".07" letter-spacing="{numsize*0.02:.1f}">1923</text>\n</svg>\n'
-    open(f"svg/arkaplanlar/{name}.svg","w").write(svg)
+    svg+=f'<text x="{w*0.5:.1f}" y="{numy:.1f}" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="{numsize:.1f}" fill="#fff" fill-opacity="{P['rakam']}" letter-spacing="{numsize*0.02:.1f}">1923</text>\n</svg>\n'
+    open(f"{klasor}/{name}.svg","w").write(svg)
 
 BOYUTLAR={
  "gece-ufku-iphone":(1290,2796), "gece-ufku-android":(1440,3200), "gece-ufku-ipad":(2732,2732),
@@ -73,6 +80,9 @@ BOYUTLAR={
  "gece-ufku-apple-watch":(416,496), "gece-ufku-wear-os":(454,454),
 }
 for n,(w,h) in BOYUTLAR.items(): wallpaper(w,h,n)
+# macOS dinamik duvar kağıdı sahneleri (3456x2160, 16:10)
+os.makedirs("svg/macos-dinamik",exist_ok=True); os.makedirs("png/macos-dinamik",exist_ok=True)
+for i,sh in enumerate(["safak","gun","aksam","gece"]): wallpaper(3456,2160,f"{i}-{sh}",sh,"svg/macos-dinamik")
 os.chdir("svg")
 os.makedirs("Arkaplanlar",exist_ok=True)
 import shutil; shutil.copy("arkaplanlar/gece-ufku-apple-watch.svg","Arkaplanlar/gece-ufku-saat.svg")
@@ -200,6 +210,7 @@ def png(svg, out, w=None):
     cmd=["rsvg-convert", svg, "-o", out] + (["-w",str(w)] if w else [])
     subprocess.run(cmd, check=True)
 for f in sorted(os.listdir("svg/arkaplanlar")): png(f"svg/arkaplanlar/{f}", f"png/arkaplanlar/{f[:-4]}.png")
+for f in sorted(os.listdir("svg/macos-dinamik")): png(f"svg/macos-dinamik/{f}", f"png/macos-dinamik/{f[:-4]}.png")
 for f in sorted(os.listdir("svg/saat")): png(f"svg/saat/{f}", f"png/saat/{f[:-4]}.png")
 for f in sorted(os.listdir("svg/logolar")):
     png(f"svg/logolar/{f}", f"png/logolar/{f[:-4]}.png", 1024)
