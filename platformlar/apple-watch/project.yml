@@ -1,0 +1,41 @@
+# XcodeGen tanımı: `xcodegen generate` ile GeceUfku.xcodeproj üretilir.
+name: GeceUfku
+options:
+  bundleIdPrefix: com.anduv
+  deploymentTarget:
+    watchOS: "10.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+targets:
+  GeceUfku:
+    type: application
+    platform: watchOS
+    sources: [Uygulama, Ortak]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.anduv.geceufku.watchkitapp
+        INFOPLIST_KEY_CFBundleDisplayName: "Gece Ufku"
+        INFOPLIST_KEY_WKWatchOnly: YES
+        INFOPLIST_KEY_WKApplication: YES
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: GeceUfkuKomplikasyon
+  GeceUfkuKomplikasyon:
+    type: app-extension
+    platform: watchOS
+    sources: [Komplikasyon, Ortak]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.anduv.geceufku.watchkitapp.komplikasyon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Gece Ufku 1923"
+    info:
+      path: Komplikasyon/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

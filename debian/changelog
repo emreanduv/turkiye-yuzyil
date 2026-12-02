@@ -1,3 +1,10 @@
+pardus-yuzyil (1.1.0) unstable; urgency=medium
+
+  * Mr. Anduv! 1923 "Gece Ufku" duvar kağıdı eklendi (images/mr-anduv-gece-ufku.png)
+  * Çoklu platform tema paketi: mr-anduv-1923/ ve platformlar/
+
+ -- Emre Anduv <emreanduv@hotmail.com>  Wed, 02 Dec 2026 14:12:00 +0300
+
 pardus-yuzyil (1.0.0) unstable; urgency=medium
 
   [ Fatih Altun ]

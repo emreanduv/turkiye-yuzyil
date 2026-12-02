@@ -1,0 +1,25 @@
+name: Apple Watch uygulaması ve komplikasyonlar
+
+on:
+  push:
+    paths: ["platformlar/apple-watch/**", ".github/workflows/apple-watch.yml"]
+  workflow_dispatch:
+
+jobs:
+  derle:
+    name: watchOS simülatör derlemesi (imzasız)
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: platformlar/apple-watch
+    steps:
+      - uses: actions/checkout@v4
+      - name: XcodeGen kur
+        run: brew install xcodegen
+      - name: Projeyi üret
+        run: xcodegen generate
+      - name: Derle
+        run: |
+          xcodebuild -project GeceUfku.xcodeproj -scheme GeceUfku \
+            -destination 'generic/platform=watchOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
