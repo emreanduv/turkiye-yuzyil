@@ -48,19 +48,26 @@ struct MenuIcerik: View {
                     }
                 }
                 Divider()
-                Button(dil == .tr ? "Duvar kağıdını uygula" : "Apply wallpaper") { duvarKagidiUygula() }
-                Button(dil == .tr ? "Klasörü Gece Ufku'ya boya…" : "Paint a folder…") { klasorBoya() }
-                Button(dil == .tr ? "Dil" : "Language") { dilOnaylandi = false }
-                Button(dil == .tr ? "Çıkış" : "Quit") { NSApp.terminate(nil) }
+                Button { duvarKagidiUygula() } label: { Label(dil == .tr ? "Duvar kağıdını uygula" : "Apply wallpaper", systemImage: "photo.on.rectangle") }
+                    .buttonStyle(MenuDugme(birincil: true))
+                Button { klasorBoya() } label: { Label(dil == .tr ? "Klasörü Gece Ufku'ya boya…" : "Paint a folder…", systemImage: "folder") }
+                    .buttonStyle(MenuDugme())
+                HStack(spacing: 8) {
+                    Button { dilOnaylandi = false } label: { Label(dil == .tr ? "Dil" : "Language", systemImage: "globe") }
+                        .buttonStyle(MenuDugme())
+                    Button { NSApp.terminate(nil) } label: { Label(dil == .tr ? "Çıkış" : "Quit", systemImage: "power") }
+                        .buttonStyle(MenuDugme())
+                }
                 if !mesaj.isEmpty { Text(mesaj).font(.caption).foregroundStyle(Anduv1923.gok()) }
                 Divider()
                 Text("Bir Mr. Anduv! yapımıdır. · 1923").font(.caption2).foregroundStyle(Anduv1923.murekkepSoluk())
             }
         }
         .padding(14)
-        .frame(width: 260)
+        .frame(width: 280)
         .background(Anduv1923.zemin())
         .foregroundStyle(Anduv1923.murekkep())
+        .environment(\.colorScheme, .dark)
     }
 
     private func kaynak(_ ad: String, _ uzanti: String) -> URL? { Bundle.main.url(forResource: ad, withExtension: uzanti) }
@@ -84,5 +91,24 @@ struct MenuIcerik: View {
         guard panel.runModal() == .OK, let ikonURL = kaynak("klasor-gece-ufku", "png"), let ikon = NSImage(contentsOf: ikonURL) else { return }
         let sayi = panel.urls.filter { NSWorkspace.shared.setIcon(ikon, forFile: $0.path, options: []) }.count
         mesaj = "✓ \(sayi)"
+    }
+}
+
+/// Menüdeki düğmeler: sistemin açık/koyu temasından bağımsız, her zaman okunur.
+struct MenuDugme: ButtonStyle {
+    var birincil = false
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(Color.white)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 12).padding(.vertical, 9)
+            .background(
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(birincil ? Anduv1923.al() : Anduv1923.panelUst())
+                    .opacity(configuration.isPressed ? 0.75 : 1)
+            )
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Anduv1923.cizgi(), lineWidth: birincil ? 0 : 1))
+            .contentShape(Rectangle())
     }
 }
