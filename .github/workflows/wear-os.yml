@@ -1,0 +1,61 @@
+name: Wear OS saat yüzü
+
+on:
+  push:
+    paths: ["platformlar/wear-os/**", ".github/workflows/wear-os.yml"]
+  workflow_dispatch:
+
+jobs:
+  dogrula:
+    name: WFF şema doğrulaması
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Google WFF şemalarını al
+        run: git clone --depth 1 --filter=blob:none --sparse https://github.com/google/watchface.git /tmp/wff && git -C /tmp/wff sparse-checkout set third_party/wff/specification/documents
+      - name: Doğrula
+        run: |
+          pip install xmlschema
+          python - <<'PY'
+          import xmlschema
+          s = xmlschema.XMLSchema11('/tmp/wff/third_party/wff/specification/documents/1/watchface.xsd')
+          s.validate('platformlar/wear-os/watchface/src/main/res/raw/watchface.xml')
+          print('watchface.xml WFF 1 şemasına göre geçerli')
+          PY
+
+  derle:
+    name: APK / AAB derle
+    needs: dogrula
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: platformlar/wear-os
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10.2" }
+      - name: İmza anahtarını hazırla (varsa)
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_B64" ]; then
+            echo "$ANDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/yayin.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/yayin.jks" >> "$GITHUB_ENV"
+          fi
+      - name: Derle
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: gradle :watchface:assembleDebug :watchface:bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gece-ufku-1923-wear-os
+          path: |
+            platformlar/wear-os/watchface/build/outputs/apk/debug/*.apk
+            platformlar/wear-os/watchface/build/outputs/bundle/release/*.aab

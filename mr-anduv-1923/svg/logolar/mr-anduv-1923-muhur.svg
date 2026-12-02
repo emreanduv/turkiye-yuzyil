@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs><radialGradient id="bg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient>
+<radialGradient id="gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30613" stop-opacity=".55"/><stop offset="1" stop-color="#E30613" stop-opacity="0"/></radialGradient>
+<filter id="b"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<rect width="256" height="256" rx="56" fill="url(#bg)"/><rect width="256" height="256" rx="56" fill="url(#gl)"/>
+<rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<circle cx="120" cy="112" r="78" fill="none" stroke="#27AFD9" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="80 410" stroke-linecap="round" transform="rotate(170 120 112)"/>
+<g filter="url(#b)" opacity=".75"><mask id="l1"><circle cx="112" cy="112" r="58" fill="#fff"/><circle cx="126.5" cy="112" r="46.400000000000006" fill="#000"/></mask>
+<circle cx="112" cy="112" r="58" fill="#E30613" mask="url(#l1)"/></g><mask id="l2"><circle cx="112" cy="112" r="58" fill="#fff"/><circle cx="126.5" cy="112" r="46.400000000000006" fill="#000"/></mask>
+<circle cx="112" cy="112" r="58" fill="#E30613" mask="url(#l2)"/>
+<polygon points="161.75,107.52 153.23,113.71 156.48,123.73 147.96,117.54 139.44,123.73 142.69,113.71 134.17,107.52 144.70,107.52 147.96,97.50 151.22,107.52" fill="#fff"/>
+<text x="128" y="222" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#FFCC00">1923</text>
+</svg>

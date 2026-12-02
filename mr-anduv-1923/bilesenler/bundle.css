@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap");
+body{margin:0;font-family:var(--font-govde);background:var(--zemin);color:var(--murekkep);}
+.an-sira{display:flex;gap:var(--bosluk-3);align-items:center;flex-wrap:wrap;padding:var(--bosluk-4);}
+.an-btn{font:600 14px/1 var(--font-govde);height:38px;padding:0 var(--bosluk-4);border-radius:var(--kose-o);border:1px solid var(--cizgi);background:var(--panel-ust);color:var(--murekkep);cursor:pointer;letter-spacing:.2px;}
+.an-btn:hover{border-color:var(--gok);}
+.an-btn-birincil{background:var(--al);border-color:var(--al);color:var(--al-ustu);box-shadow:var(--parilti-al);}
+.an-btn-tehlike{background:transparent;border-color:var(--al-metin);color:var(--al-metin);}
+.an-btn:focus-visible,.an-sekme-b:focus-visible,.an-dil-b:focus-visible{outline:2px solid var(--gok);outline-offset:2px;}
+.an-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+.an-panel{background:var(--panel);border:1px solid var(--cizgi);border-radius:var(--kose-o);box-shadow:var(--golge-panel);overflow:hidden;}
+.an-panel-bas{display:flex;justify-content:space-between;align-items:center;padding:6px var(--bosluk-3);background:var(--lacivert);color:var(--murekkep-ters);font:700 16px/22px var(--font-gosteri);letter-spacing:.6px;text-transform:uppercase;border-bottom:2px solid var(--al);}
+.an-panel-bas-bordo{background:var(--bordo);border-bottom-color:var(--altin);}
+.an-panel-sag{font:600 11px/16px var(--font-govde);opacity:.85;letter-spacing:.8px;}
+.an-panel-ic{padding:var(--bosluk-3);font-size:13px;line-height:18px;}
+.an-tablo{width:100%;border-collapse:collapse;font-size:13px;}
+.an-tablo th{font:600 11px/16px var(--font-govde);letter-spacing:.8px;text-transform:uppercase;color:var(--murekkep-soluk);text-align:left;padding:4px var(--bosluk-2);background:var(--panel-ust);}
+.an-tablo td{padding:5px var(--bosluk-2);border-top:1px solid var(--cizgi);}
+.an-tablo td.say{font-family:var(--font-skor);text-align:right;}
+.an-rozet{display:inline-block;font:600 11px/20px var(--font-govde);letter-spacing:.8px;text-transform:uppercase;padding:0 var(--bosluk-2);border-radius:var(--kose-k);background:var(--panel-ust);color:var(--murekkep-soluk);}
+.an-rozet-al{background:var(--al);color:var(--al-ustu);}
+.an-rozet-altin{background:var(--altin);color:var(--lacivert-metin);}
+.an-rozet-gok{background:var(--gok);color:var(--lacivert-metin);}
+.an-rozet-yesil{background:transparent;color:var(--yesil);box-shadow:inset 0 0 0 1px var(--yesil);}
+.an-skor{background:var(--lacivert);color:var(--murekkep-ters);border-radius:var(--kose-b);padding:var(--bosluk-3) var(--bosluk-4);min-width:280px;border:1px solid var(--cizgi);}
+.an-skor-canli{box-shadow:var(--parilti-al);}
+.an-skor-ust{display:flex;justify-content:space-between;font:600 11px/16px var(--font-govde);letter-spacing:.8px;color:#A9B3CC;}
+.an-canli{display:inline-flex;align-items:center;gap:6px;color:#FF6B6B;}
+.an-canli i{width:8px;height:8px;border-radius:50%;background:#E30613;box-shadow:0 0 8px #E30613;}
+.an-skor-satir{display:flex;align-items:center;justify-content:space-between;gap:var(--bosluk-3);margin-top:var(--bosluk-2);}
+.an-takim{font:700 20px/24px var(--font-gosteri);letter-spacing:.4px;flex:1;}
+.an-takim-sag{text-align:right;}
+.an-skor-sayi{font:700 32px/32px var(--font-skor);}
+.an-skor-sayi b{color:#E30613;margin:0 6px;}
+.an-rakam{font-family:var(--font-skor);}
+.an-sekme{display:flex;gap:2px;overflow-x:auto;background:var(--panel-ust);border-radius:var(--kose-o);padding:4px;scrollbar-width:none;max-width:100%;}
+.an-sekme-b{flex:none;font:700 15px/1 var(--font-gosteri);letter-spacing:.6px;text-transform:uppercase;color:var(--murekkep-soluk);background:transparent;border:0;border-radius:var(--kose-k);padding:10px var(--bosluk-3);cursor:pointer;border-bottom:3px solid transparent;}
+.an-sekme-secili{color:var(--murekkep);background:var(--panel);border-bottom-color:var(--al);}
+.an-dil{background:var(--lacivert);color:var(--murekkep-ters);border-radius:var(--kose-b);padding:var(--bosluk-4);max-width:360px;}
+.an-dil-bas{font:700 22px/26px var(--font-gosteri);letter-spacing:.4px;margin-bottom:var(--bosluk-3);}
+.an-dil-liste{display:grid;grid-template-columns:1fr 1fr;gap:var(--bosluk-2);}
+.an-dil-b{display:flex;align-items:center;gap:var(--bosluk-2);font:500 14px/1 var(--font-govde);color:#F2F4F8;background:rgba(14,20,40,.55);border:1px solid #2E3F72;border-radius:var(--kose-o);padding:10px;cursor:pointer;text-align:left;}
+.an-dil-kod{font:700 11px/1 var(--font-skor);color:#27AFD9;}
+.an-dil-secili{border-color:#E30613;box-shadow:inset 0 0 0 1px #E30613;}
+.an-imza{display:inline-flex;align-items:center;gap:var(--bosluk-2);font:600 12px/16px var(--font-govde);letter-spacing:.4px;color:var(--murekkep-soluk);}
+.an-imza b{color:var(--al-metin);}
+.an-imza-yil{font:700 12px/16px var(--font-gosteri);letter-spacing:2px;color:var(--altin);border-left:1px solid var(--cizgi);padding-left:var(--bosluk-2);}
