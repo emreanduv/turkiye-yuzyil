@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr. Anduv! ortak modül örneği</title>
+<link rel="stylesheet" href="anduv-ortak.css">
+<style>body{margin:0;min-height:100vh;background:#0E1428;color:#F2F4F8;font-family:Inter,system-ui,sans-serif;display:grid;place-items:center}</style>
+</head><body>
+<main id="ana"><h1 id="baslik">Oyun ana ekranı</h1><p id="bilgi"></p></main>
+<script src="anduv-ortak.js"></script>
+<script>
+AnduvOrtak.acilis().then(function (dil) {
+  var b = AnduvOrtak.bayramModu({ dini: true });
+  document.getElementById("bilgi").textContent = "Dil: " + dil + (b ? " · " + (b.ad[dil] || b.ad.en) : "") + " · 29 Ekim'e " + AnduvOrtak.bayramaKalanGun() + " gün";
+  AnduvOrtak.imza(document.getElementById("ana"));
+});
+</script></body></html>
