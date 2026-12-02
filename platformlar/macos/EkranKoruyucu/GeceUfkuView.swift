@@ -47,8 +47,8 @@ final class GeceUfkuView: ScreenSaverView {
         }
         // hilalin etrafında nefes alan parıltı (duvar kağıdındaki konum: x %70, y %43.5)
         let merkez = CGPoint(x: b.width * 0.70, y: b.height * (1 - 0.435))
-        let r = b.height * 0.176 * (2.1 + 0.15 * sin(faz))
-        let renkler = [NSColor(Anduv1923.al()).withAlphaComponent(0.28 + 0.12 * sin(faz)).cgColor, NSColor.clear.cgColor] as CFArray
+        let r = b.height * 0.176 * (2.1 + 0.15 * CGFloat(Foundation.sin(Double(faz))))
+        let renkler = [NSColor(Anduv1923.al()).withAlphaComponent(0.28 + 0.12 * CGFloat(Foundation.sin(Double(faz)))).cgColor, NSColor.clear.cgColor] as CFArray
         if let grad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: renkler, locations: [0, 1]) {
             ctx.drawRadialGradient(grad, startCenter: merkez, startRadius: 0, endCenter: merkez, endRadius: r, options: [])
         }
