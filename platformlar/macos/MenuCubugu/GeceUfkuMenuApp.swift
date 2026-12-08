@@ -3,12 +3,12 @@ import SwiftUI
 
 @main
 struct GeceUfkuMenuApp: App {
-    @AppStorage("dil") private var dil = ""
+    @StateObject private var sayac = GunSayaci()
     var body: some Scene {
         MenuBarExtra {
             MenuIcerik()
         } label: {
-            Text("☾ \(Takvim1923.bayramaKalanGun())")
+            Text("☾ \(sayac.kalan)")
         }
         .menuBarExtraStyle(.window)
     }
@@ -110,5 +110,35 @@ struct MenuDugme: ButtonStyle {
             )
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Anduv1923.cizgi(), lineWidth: birincil ? 0 : 1))
             .contentShape(Rectangle())
+    }
+}
+
+/// Menü çubuğundaki 29 Ekim sayacı: gün değişince, Mac uyanınca ve her 10 dakikada bir yenilenir
+/// (yalnızca açılışta hesaplanırsa Mac kapanmadığı sürece aynı sayıda kalıyordu).
+@MainActor
+final class GunSayaci: ObservableObject {
+    @Published private(set) var kalan = Takvim1923.bayramaKalanGun()
+    private var gozlemciler: [NSObjectProtocol] = []
+    private var zamanlayici: Timer?
+
+    init() {
+        let nc = NotificationCenter.default
+        gozlemciler.append(nc.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.guncelle() }
+        })
+        gozlemciler.append(nc.addObserver(forName: NSNotification.Name.NSSystemClockDidChange, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.guncelle() }
+        })
+        gozlemciler.append(NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.guncelle() }
+        })
+        zamanlayici = Timer.scheduledTimer(withTimeInterval: 600, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.guncelle() }
+        }
+    }
+
+    func guncelle() {
+        let yeni = Takvim1923.bayramaKalanGun()
+        if yeni != kalan { kalan = yeni }
     }
 }
