@@ -5,6 +5,9 @@ on:
     paths: ["platformlar/wear-os/**", ".github/workflows/wear-os.yml"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   dogrula:
     name: WFF şema doğrulaması
@@ -59,3 +62,11 @@ jobs:
           path: |
             platformlar/wear-os/watchface/build/outputs/apk/debug/*.apk
             platformlar/wear-os/watchface/build/outputs/bundle/release/*.aab
+      - name: Sürüm sayfasına yükle (wear-os-paket)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp watchface/build/outputs/apk/debug/*.apk Gece-Ufku-1923-WearOS.apk
+          gh release view wear-os-paket >/dev/null 2>&1 || gh release create wear-os-paket --title "Gece Ufku 1923 — Wear OS saat yüzü" --notes "Wear OS 4+ saatler için saat yüzü (APK). Kurulum: platformlar/wear-os/README.md"
+          gh release upload wear-os-paket Gece-Ufku-1923-WearOS.apk --clobber
