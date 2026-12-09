@@ -16,6 +16,7 @@ struct GeceUfkuMenuApp: App {
 
 struct MenuIcerik: View {
     @AppStorage("dil") private var kayitliDil = ""
+    @AppStorage("temaUygulandi") private var temaUygulandi = false
     @State private var dilOnaylandi = false
     @State private var mesaj = ""
 
@@ -28,6 +29,8 @@ struct MenuIcerik: View {
                 ForEach(Dil.allCases) { d in
                     Button {
                         kayitliDil = d.rawValue; dilOnaylandi = true
+                        // İlk kurulumda tema kendiliğinden, tek seferde uygulanır.
+                        if !temaUygulandi { temaUygulandi = true; temayiUygula(d) }
                     } label: {
                         HStack {
                             Text(d.rawValue.uppercased()).font(.system(.caption, design: .monospaced).bold())
@@ -48,7 +51,7 @@ struct MenuIcerik: View {
                     }
                 }
                 Divider()
-                Button { duvarKagidiUygula() } label: { Label(dil == .tr ? "Duvar kağıdını uygula" : "Apply wallpaper", systemImage: "photo.on.rectangle") }
+                Button { temayiUygula(dil) } label: { Label(dil == .tr ? "Temayı uygula (hepsi)" : "Apply the whole theme", systemImage: "sparkles") }
                     .buttonStyle(MenuDugme(birincil: true))
                 Button { klasorBoya() } label: { Label(dil == .tr ? "Klasörü Gece Ufku'ya boya…" : "Paint a folder…", systemImage: "folder") }
                     .buttonStyle(MenuDugme())
@@ -71,6 +74,12 @@ struct MenuIcerik: View {
     }
 
     private func kaynak(_ ad: String, _ uzanti: String) -> URL? { Bundle.main.url(forResource: ad, withExtension: uzanti) }
+
+    private func temayiUygula(_ dil: Dil) {
+        let r = TemaUygulayici.hepsi(dil: dil)
+        mesaj = (r.tamam.isEmpty ? "" : "✓ " + r.tamam.joined(separator: ", "))
+            + (r.olmadi.isEmpty ? "" : "\n✗ " + r.olmadi.joined(separator: ", "))
+    }
 
     private func duvarKagidiUygula() {
         guard let url = kaynak("Gece-Ufku-Dinamik", "heic") ?? kaynak("gece-ufku", "png") else { mesaj = "?"; return }

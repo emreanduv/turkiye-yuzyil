@@ -26,6 +26,16 @@ targets:
         INFOPLIST_KEY_LSUIElement: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Gece Ufku"
         ENABLE_HARDENED_RUNTIME: NO
+    info:
+      path: MenuCubugu/Info.plist
+      properties:
+        LSUIElement: true
+        NSAppleEventsUsageDescription: "Gece Ufku, koyu görünümü açmak için Sistem Olayları'nı kullanır."
+    dependencies:
+      - target: GeceUfkuEkranKoruyucu
+        embed: true
+        copy:
+          destination: resources
   GeceUfkuEkranKoruyucu:
     type: bundle
     platform: macOS
