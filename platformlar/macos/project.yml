@@ -22,6 +22,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.anduv.geceufku.menu
         PRODUCT_NAME: "Gece Ufku"
+        PRODUCT_MODULE_NAME: GeceUfkuMenu
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSUIElement: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Gece Ufku"
@@ -48,6 +49,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.anduv.geceufku.saver
         PRODUCT_NAME: "Gece Ufku"
+        PRODUCT_MODULE_NAME: GeceUfkuSaver
         WRAPPER_EXTENSION: saver
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSPrincipalClass: GeceUfkuView
