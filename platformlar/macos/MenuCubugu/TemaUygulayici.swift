@@ -7,12 +7,13 @@ import ServiceManagement
 enum TemaUygulayici {
     struct Sonuc { var tamam: [String] = []; var olmadi: [String] = [] }
 
-    static func hepsi(dil: Dil) -> Sonuc {
+    static func hepsi(dil: Dil, gorunum: String) -> Sonuc {
         let tr = dil == .tr
         var s = Sonuc()
         func kaydet(_ ok: Bool, _ ad: String) { ok ? s.tamam.append(ad) : s.olmadi.append(ad) }
         kaydet(duvarKagidi(), tr ? "Duvar kağıdı" : "Wallpaper")
-        kaydet(koyuGorunum(), tr ? "Koyu görünüm" : "Dark mode")
+        let gAd = ["gun": tr ? "Aydınlık görünüm" : "Light mode", "gece": tr ? "Koyu görünüm" : "Dark mode"][gorunum] ?? (tr ? "Otomatik görünüm" : "Auto appearance")
+        kaydet(gorunumUygula(gorunum), gAd)
         kaydet(kirmiziVurgu(), tr ? "Kırmızı vurgu" : "Red accent")
         kaydet(ekranKoruyucu(), tr ? "Ekran koruyucu" : "Screen saver")
         kaydet(giristeAc(), tr ? "Açılışta başlat" : "Open at login")
@@ -35,10 +36,22 @@ enum TemaUygulayici {
         return ok
     }
 
-    /// Koyu görünüm (ilk seferde macOS "System Events" izni sorar; bir kez onaylanır).
-    static func koyuGorunum() -> Bool {
+    /// Görünüm: "gun" aydınlık, "gece" koyu, "otomatik" macOS'un gün doğumu/batımına göre geçişi.
+    /// İlk seferde macOS "System Events" izni sorar; bir kez onaylanır.
+    static func gorunumUygula(_ g: String) -> Bool {
+        let otomatik = g == "otomatik"
+        _ = calistir("/usr/bin/defaults", ["write", "-g", "AppleInterfaceStyleSwitchesAutomatically", "-bool", otomatik ? "true" : "false"])
+        let koyu: Bool
+        switch g {
+        case "gece": koyu = true
+        case "gun": koyu = false
+        default:
+            // Otomatik: macOS geçişi devralana kadar saate göre hemen doğru görünüme geç.
+            let saat = Calendar.current.component(.hour, from: Date())
+            koyu = saat < 7 || saat >= 19
+        }
         var hata: NSDictionary?
-        NSAppleScript(source: "tell application \"System Events\" to tell appearance preferences to set dark mode to true")?
+        NSAppleScript(source: "tell application \"System Events\" to tell appearance preferences to set dark mode to \(koyu)")?
             .executeAndReturnError(&hata)
         return hata == nil
     }

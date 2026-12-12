@@ -5,14 +5,20 @@ import os, subprocess, tempfile
 from cabarchive import CabArchive, CabFile
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PNG = os.path.join(KOK, "mr-anduv-1923", "png", "arkaplanlar")
-CIKTI = os.path.join(KOK, "platformlar", "windows", "Mr-Anduv-1923-Gece-Ufku.deskthemepack")
-RESIMLER = ["gece-ufku-masaustu-4k", "gece-ufku-macbook", "gece-ufku-masaustu-fhd"]
+DINAMIK = os.path.join(KOK, "mr-anduv-1923", "png", "macos-dinamik")
+# (çıktı, başlık, mod, resimler [(kaynak png, ad)])
+PAKETLER = [
+    ("Mr-Anduv-1923-Gece-Ufku.deskthemepack", "Mr. Anduv! 1923 - Gece Ufku", "Dark",
+     [(os.path.join(PNG, r + ".png"), r) for r in ["gece-ufku-masaustu-4k", "gece-ufku-macbook", "gece-ufku-masaustu-fhd"]]),
+    ("Mr-Anduv-1923-Gun-Ufku.deskthemepack", "Mr. Anduv! 1923 - Gün Ufku (aydınlık)", "Light",
+     [(os.path.join(DINAMIK, "1-gun.png"), "gun-ufku"), (os.path.join(DINAMIK, "0-safak.png"), "safak-ufku")]),
+]
 TEMA = r"""; Mr. Anduv! 1923 — Gece Ufku
 [Theme]
-DisplayName=Mr. Anduv! 1923 - Gece Ufku
+DisplayName={baslik}
 
 [Control Panel\Desktop]
-Wallpaper=%ThemeDir%DesktopBackground\gece-ufku-masaustu-4k.jpg
+Wallpaper=%ThemeDir%DesktopBackground\{ilk}.jpg
 TileWallpaper=0
 WallpaperStyle=10
 Pattern=
@@ -21,9 +27,7 @@ Pattern=
 Interval=1800000
 Shuffle=0
 ImagesRootPath=%ThemeDir%DesktopBackground
-Item0Path=%ThemeDir%DesktopBackground\gece-ufku-masaustu-4k.jpg
-Item1Path=%ThemeDir%DesktopBackground\gece-ufku-macbook.jpg
-Item2Path=%ThemeDir%DesktopBackground\gece-ufku-masaustu-fhd.jpg
+{ogeler}
 
 [VisualStyles]
 Path=%SystemRoot%\resources\themes\Aero\Aero.msstyles
@@ -32,8 +36,8 @@ Size=NormalSize
 ColorizationColor=0XC4E30613
 AutoColorization=0
 Transparency=1
-SystemMode=Dark
-AppMode=Dark
+SystemMode={mod}
+AppMode={mod}
 
 [Control Panel\Cursors]
 DefaultValue=Windows Default
@@ -44,12 +48,16 @@ SchemeName=@mmres.dll,-800
 [MasterThemeSelector]
 MTSM=RJSPBS
 """
-arc = CabArchive()
-with tempfile.TemporaryDirectory() as t:
-    for r in RESIMLER:
-        j = os.path.join(t, r + ".jpg")
-        subprocess.run(["convert", os.path.join(PNG, r + ".png"), "-quality", "92", j], check=True)
-        arc[f"DesktopBackground\\{r}.jpg"] = CabFile(open(j, "rb").read())
-arc["Mr-Anduv-1923.theme"] = CabFile(TEMA.replace("\n", "\r\n").encode("utf-16"))
-open(CIKTI, "wb").write(arc.save(compress=True))
-print("tamam:", CIKTI, os.path.getsize(CIKTI) // 1024, "KB")
+for cikti, baslik, mod, resimler in PAKETLER:
+    arc = CabArchive()
+    with tempfile.TemporaryDirectory() as t:
+        for kaynak, ad in resimler:
+            j = os.path.join(t, ad + ".jpg")
+            subprocess.run(["convert", kaynak, "-quality", "92", j], check=True)
+            arc[f"DesktopBackground\\{ad}.jpg"] = CabFile(open(j, "rb").read())
+    ogeler = "\n".join(f"Item{i}Path=%ThemeDir%DesktopBackground\\{ad}.jpg" for i, (_, ad) in enumerate(resimler))
+    metin = TEMA.format(baslik=baslik, ilk=resimler[0][1], ogeler=ogeler, mod=mod)
+    arc["Mr-Anduv-1923.theme"] = CabFile(metin.replace("\n", "\r\n").encode("utf-16"))
+    yol = os.path.join(KOK, "platformlar", "windows", cikti)
+    open(yol, "wb").write(arc.save(compress=True))
+    print("tamam:", yol, os.path.getsize(yol) // 1024, "KB")

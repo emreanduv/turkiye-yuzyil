@@ -17,11 +17,15 @@ struct GeceUfkuMenuApp: App {
 struct MenuIcerik: View {
     @AppStorage("dil") private var kayitliDil = ""
     @AppStorage("temaUygulandi") private var temaUygulandi = false
+    /// "gun" aydınlık, "gece" koyu, "otomatik" macOS'un gün doğumu/batımına göre geçişi.
+    @AppStorage("gorunum") private var gorunum = "otomatik"
+    @Environment(\.colorScheme) private var sistemRengi
     @State private var dilOnaylandi = false
     @State private var mesaj = ""
 
     var body: some View {
         let dil = Dil(rawValue: kayitliDil)
+        let t: Anduv1923.Tema = sistemRengi == .dark ? .gece : .gun
         VStack(alignment: .leading, spacing: 10) {
             if !dilOnaylandi || dil == nil {
                 // İlk ekran her açılışta dil sorusudur; önceki seçim işaretli gelir.
@@ -34,10 +38,10 @@ struct MenuIcerik: View {
                     } label: {
                         HStack {
                             Text(d.rawValue.uppercased()).font(.system(.caption, design: .monospaced).bold())
-                                .foregroundStyle(Anduv1923.gok())
+                                .foregroundStyle(Anduv1923.gok(t))
                             Text(d.ad)
                             Spacer()
-                            if d == dil { Image(systemName: "checkmark").foregroundStyle(Anduv1923.al()) }
+                            if d == dil { Image(systemName: "checkmark").foregroundStyle(Anduv1923.al(t)) }
                         }
                     }.buttonStyle(.plain)
                 }
@@ -47,36 +51,45 @@ struct MenuIcerik: View {
                     VStack(alignment: .leading) {
                         Text("\(Takvim1923.bayramaKalanGun()) \(dil.metin(.gun))")
                             .font(.system(size: 22, weight: .bold).width(.condensed))
-                        Text(dil.metin(.bayram)).font(.caption).foregroundStyle(Anduv1923.murekkepSoluk())
+                        Text(dil.metin(.bayram)).font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
                     }
                 }
                 Divider()
+                Picker("", selection: $gorunum) {
+                    Text(dil == .tr ? "Aydınlık" : "Light").tag("gun")
+                    Text(dil == .tr ? "Otomatik" : "Auto").tag("otomatik")
+                    Text(dil == .tr ? "Koyu" : "Dark").tag("gece")
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .onChange(of: gorunum) { _, yeni in
+                    mesaj = TemaUygulayici.gorunumUygula(yeni) ? "✓" : "✗"
+                }
                 Button { temayiUygula(dil) } label: { Label(dil == .tr ? "Temayı uygula (hepsi)" : "Apply the whole theme", systemImage: "sparkles") }
-                    .buttonStyle(MenuDugme(birincil: true))
+                    .buttonStyle(MenuDugme(birincil: true, t: t))
                 Button { klasorBoya() } label: { Label(dil == .tr ? "Klasörü Gece Ufku'ya boya…" : "Paint a folder…", systemImage: "folder") }
-                    .buttonStyle(MenuDugme())
+                    .buttonStyle(MenuDugme(t: t))
                 HStack(spacing: 8) {
                     Button { dilOnaylandi = false } label: { Label(dil == .tr ? "Dil" : "Language", systemImage: "globe") }
-                        .buttonStyle(MenuDugme())
+                        .buttonStyle(MenuDugme(t: t))
                     Button { NSApp.terminate(nil) } label: { Label(dil == .tr ? "Çıkış" : "Quit", systemImage: "power") }
-                        .buttonStyle(MenuDugme())
+                        .buttonStyle(MenuDugme(t: t))
                 }
-                if !mesaj.isEmpty { Text(mesaj).font(.caption).foregroundStyle(Anduv1923.gok()) }
+                if !mesaj.isEmpty { Text(mesaj).font(.caption).foregroundStyle(Anduv1923.gok(t)) }
                 Divider()
-                Text("Bir Mr. Anduv! yapımıdır. · 1923").font(.caption2).foregroundStyle(Anduv1923.murekkepSoluk())
+                Text("Bir Mr. Anduv! yapımıdır. · 1923").font(.caption2).foregroundStyle(Anduv1923.murekkepSoluk(t))
             }
         }
         .padding(14)
         .frame(width: 280)
-        .background(Anduv1923.zemin())
-        .foregroundStyle(Anduv1923.murekkep())
-        .environment(\.colorScheme, .dark)
+        .background(Anduv1923.zemin(t))
+        .foregroundStyle(Anduv1923.murekkep(t))
     }
 
     private func kaynak(_ ad: String, _ uzanti: String) -> URL? { Bundle.main.url(forResource: ad, withExtension: uzanti) }
 
     private func temayiUygula(_ dil: Dil) {
-        let r = TemaUygulayici.hepsi(dil: dil)
+        let r = TemaUygulayici.hepsi(dil: dil, gorunum: gorunum)
         mesaj = (r.tamam.isEmpty ? "" : "✓ " + r.tamam.joined(separator: ", "))
             + (r.olmadi.isEmpty ? "" : "\n✗ " + r.olmadi.joined(separator: ", "))
     }
@@ -103,21 +116,22 @@ struct MenuIcerik: View {
     }
 }
 
-/// Menüdeki düğmeler: sistemin açık/koyu temasından bağımsız, her zaman okunur.
+/// Menüdeki düğmeler: aydınlık ve koyu görünümde her zaman okunur.
 struct MenuDugme: ButtonStyle {
     var birincil = false
+    var t: Anduv1923.Tema = .gece
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(Color.white)
+            .foregroundStyle(birincil ? Color.white : Anduv1923.murekkep(t))
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 12).padding(.vertical, 9)
             .background(
                 RoundedRectangle(cornerRadius: 8)
-                    .fill(birincil ? Anduv1923.al() : Anduv1923.panelUst())
+                    .fill(birincil ? Anduv1923.al(t) : Anduv1923.panelUst(t))
                     .opacity(configuration.isPressed ? 0.75 : 1)
             )
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Anduv1923.cizgi(), lineWidth: birincil ? 0 : 1))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Anduv1923.cizgi(t), lineWidth: birincil ? 0 : 1))
             .contentShape(Rectangle())
     }
 }
