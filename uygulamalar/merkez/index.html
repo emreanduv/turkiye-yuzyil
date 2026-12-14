@@ -70,7 +70,6 @@ html[data-bayram-tur="anma"] .bayram-serit,html[data-bayram-tur="ay"] .bayram-se
 .ao-kat{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(ellipse at 80% 95%,rgba(227,6,19,.35),transparent 60%),linear-gradient(160deg,#0E1428,#1E2A4F 60%,#2a1a33);color:#F2F4F8;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .25s}
 .ao-kat.ao-cik{opacity:0}
 .ao-muhur svg{display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
-.ao-muhur .ao-hilal{filter:drop-shadow(0 0 10px rgba(227,6,19,.8))}
 .ao-muhur:not(.ao-kucuk){animation:ao-nefes 1.4s ease-in-out}
 @keyframes ao-nefes{0%{opacity:0;transform:scale(.92)}35%{opacity:1;transform:scale(1)}100%{opacity:1}}
 .ao-kutu{width:min(380px,92vw);padding:20px;border-radius:16px;background:rgba(14,20,40,.72);border:1px solid #2E3F72;box-shadow:0 20px 60px rgba(0,0,0,.5)}
@@ -95,18 +94,18 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
 <header class="sahne">
   <div class="ust"><svg viewBox="0 0 256 256" aria-hidden="true">
 <defs><radialGradient id="bg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient>
-<radialGradient id="gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30A17" stop-opacity=".55"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>
-<filter id="b"><feGaussianBlur stdDeviation="5"/></filter></defs>
-<rect width="256" height="256" rx="56" fill="url(#bg)"/><rect width="256" height="256" rx="56" fill="url(#gl)"/>
+<radialGradient id="gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#E30A17" stop-opacity=".6"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>
+<linearGradient id="gun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3D"/><stop offset="1" stop-color="#E30A17"/></linearGradient>
+<clipPath id="ufuk"><rect x="0" y="0" width="256" height="132"/></clipPath>
+<filter id="b"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<rect width="256" height="256" rx="56" fill="url(#bg)"/>
+<rect x="28" y="40" width="200" height="140" fill="url(#gl)"/>
 <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-<circle cx="120" cy="112" r="78" fill="none" stroke="#27AFD9" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="80 410" stroke-linecap="round" transform="rotate(170 128 112)"/>
-<g filter="url(#b)" opacity=".75"><mask id="l1"><circle cx="108.2" cy="112" r="50" fill="#fff"/><circle cx="120.7" cy="112" r="40.0" fill="#000"/></mask>
-
-<circle cx="108.2" cy="112" r="50" fill="#E30A17" mask="url(#l1)"/></g><mask id="l2"><circle cx="108.2" cy="112" r="50" fill="#fff"/><circle cx="120.7" cy="112" r="40.0" fill="#000"/></mask>
-
-<circle cx="108.2" cy="112" r="50" fill="#E30A17" mask="url(#l2)"/>
-<polygon points="147.80,112.00 165.07,106.39 165.07,88.22 175.75,102.92 193.02,97.31 182.35,112.00 193.02,126.69 175.75,121.08 165.07,135.78 165.07,117.61" fill="#fff"/>
-<text x="128" y="222" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#FFCC00">1923</text>
+<g clip-path="url(#ufuk)"><circle cx="128" cy="132" r="58" fill="#E30A17" filter="url(#b)" opacity=".75"/><circle cx="128" cy="132" r="54" fill="url(#gun)"/></g>
+<line x1="44" y1="133" x2="212" y2="133" stroke="#27AFD9" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="70" y1="146" x2="186" y2="146" stroke="#27AFD9" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="96" y1="157" x2="160" y2="157" stroke="#27AFD9" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+<text x="128" y="214" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="44" letter-spacing="7" fill="#FFCC00">1923</text>
 </svg>
 <div><h1>Mr. Anduv<b>!</b> Merkez</h1><p id="altbaslik">Temalar, oyunlar ve saatler tek yerde</p></div></div>
   <div class="sayac" aria-live="polite"><div class="n" id="gun">—</div><div class="t"><b id="sayac-b">29 Ekim'e kalan gün</b><span id="sayac-a">Cumhuriyet'in yaşı</span></div>
@@ -137,14 +136,8 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
   function oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function yaz(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  var MUHUR = '<svg viewBox="0 0 256 256" width="128" height="128" aria-hidden="true"><defs>' +
-    '<radialGradient id="ao-bg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient>' +
-    '<radialGradient id="ao-gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30A17" stop-opacity=".55"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>' +
-    '<mask id="ao-h"><circle cx="108.2" cy="112" r="50" fill="#fff"/><circle cx="120.7" cy="112" r="40" fill="#000"/></mask></defs>' +
-    '<rect width="256" height="256" rx="56" fill="url(#ao-bg)"/><rect width="256" height="256" rx="56" fill="url(#ao-gl)"/>' +
-    '<circle class="ao-hilal" cx="108.2" cy="112" r="50" fill="#E30A17" mask="url(#ao-h)"/>' +
-    '<polygon points="147.8,112.0 165.1,106.4 165.1,88.2 175.7,102.9 193.0,97.3 182.3,112.0 193.0,126.7 175.7,121.1 165.1,135.8 165.1,117.6" fill="#fff"/>' +
-    '<text x="128" y="222" text-anchor="middle" font-family="\'Barlow Condensed\',\'Arial Narrow\',sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#FFCC00">1923</text></svg>';
+  // Marka mührü: ufuktan doğan ışık ve 1923 (ay-yıldız marka işaretinde kullanılmaz; bkz. TASARIM-SISTEMI.md)
+  var MUHUR = '<svg viewBox="0 0 256 256" width="128" height="128" aria-hidden="true"><defs><radialGradient id="ao-bg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient><radialGradient id="ao-gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#E30A17" stop-opacity=".6"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient><linearGradient id="ao-gun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3D"/><stop offset="1" stop-color="#E30A17"/></linearGradient><clipPath id="ao-ufuk"><rect x="0" y="0" width="256" height="132"/></clipPath><filter id="ao-b"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="256" height="256" rx="56" fill="url(#ao-bg)"/><rect x="28" y="40" width="200" height="140" fill="url(#ao-gl)"/><rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><g clip-path="url(#ao-ufuk)"><circle cx="128" cy="132" r="58" fill="#E30A17" filter="url(#ao-b)" opacity=".75"/><circle cx="128" cy="132" r="54" fill="url(#ao-gun)"/></g><line x1="44" y1="133" x2="212" y2="133" stroke="#27AFD9" stroke-width="3.5" stroke-linecap="round"/><line x1="70" y1="146" x2="186" y2="146" stroke="#27AFD9" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/><line x1="96" y1="157" x2="160" y2="157" stroke="#27AFD9" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><text x="128" y="214" text-anchor="middle" font-family="\'Barlow Condensed\',\'Arial Narrow\',sans-serif" font-weight="700" font-size="44" letter-spacing="7" fill="#FFCC00">1923</text></svg>';
 
   function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstChild; }
 
@@ -261,7 +254,7 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
     return Math.round((hedef - bugun) / 86400000);
   }
 
-  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, saygiDurusu: saygiDurusu, diller: DILLER, surum: "1.1.0" };
+  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, saygiDurusu: saygiDurusu, diller: DILLER, surum: "1.2.0" };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else kok.AnduvOrtak = api;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>

@@ -52,6 +52,9 @@ struct DilSecimi: View {
 struct AnaEkran: View {
     let dil: Dil
     var body: some View {
+        icerik.onAppear { if RamazanVakti.donemde() { KonumAlici.shared.iste() } }
+    }
+    private var icerik: some View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
             ZStack {
                 Image("GeceUfku").resizable().scaledToFill().ignoresSafeArea()
@@ -81,6 +84,16 @@ struct AnaEkran: View {
                     }
                     .padding(.horizontal, 10).padding(.vertical, 4)
                     .background(Anduv1923.zemin().opacity(0.7), in: RoundedRectangle(cornerRadius: 10))
+                    if let r = RamazanVakti.sayac(ctx.date) {
+                        HStack(spacing: 6) {
+                            Text(dil.metin(r.tur == .iftar ? .iftar : .sahur))
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(Anduv1923.murekkepSoluk())
+                            Text(r.hedef, style: .timer)
+                                .font(.system(size: 16, weight: .bold, design: .monospaced))
+                                .foregroundStyle(Anduv1923.yesil())
+                        }
+                    }
                     if let oz = Takvim1923.ozelGun(ctx.date) {
                         Text(oz.ad(dil))
                             .font(.system(size: 11, weight: .semibold))

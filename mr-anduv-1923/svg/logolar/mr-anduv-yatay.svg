@@ -2,18 +2,18 @@
 <rect width="520" height="140" rx="20" fill="#0E1428"/>
 <g transform="translate(22,18) scale(.4)">
 <defs><radialGradient id="wbg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient>
-<radialGradient id="wgl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30A17" stop-opacity=".55"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>
-<filter id="wb"><feGaussianBlur stdDeviation="5"/></filter></defs>
-<rect width="256" height="256" rx="56" fill="url(#wbg)"/><rect width="256" height="256" rx="56" fill="url(#wgl)"/>
+<radialGradient id="wgl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#E30A17" stop-opacity=".6"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>
+<linearGradient id="wgun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3D"/><stop offset="1" stop-color="#E30A17"/></linearGradient>
+<clipPath id="wufuk"><rect x="0" y="0" width="256" height="132"/></clipPath>
+<filter id="wb"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<rect width="256" height="256" rx="56" fill="url(#wbg)"/>
+<rect x="28" y="40" width="200" height="140" fill="url(#wgl)"/>
 <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-<circle cx="120" cy="112" r="78" fill="none" stroke="#27AFD9" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="80 410" stroke-linecap="round" transform="rotate(170 128 112)"/>
-<g filter="url(#wb)" opacity=".75"><mask id="wl1"><circle cx="108.2" cy="112" r="50" fill="#fff"/><circle cx="120.7" cy="112" r="40.0" fill="#000"/></mask>
-
-<circle cx="108.2" cy="112" r="50" fill="#E30A17" mask="url(#wl1)"/></g><mask id="wl2"><circle cx="108.2" cy="112" r="50" fill="#fff"/><circle cx="120.7" cy="112" r="40.0" fill="#000"/></mask>
-
-<circle cx="108.2" cy="112" r="50" fill="#E30A17" mask="url(#wl2)"/>
-<polygon points="147.80,112.00 165.07,106.39 165.07,88.22 175.75,102.92 193.02,97.31 182.35,112.00 193.02,126.69 175.75,121.08 165.07,135.78 165.07,117.61" fill="#fff"/>
-<text x="128" y="222" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#FFCC00">1923</text>
+<g clip-path="url(#wufuk)"><circle cx="128" cy="132" r="58" fill="#E30A17" filter="url(#wb)" opacity=".75"/><circle cx="128" cy="132" r="54" fill="url(#wgun)"/></g>
+<line x1="44" y1="133" x2="212" y2="133" stroke="#27AFD9" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="70" y1="146" x2="186" y2="146" stroke="#27AFD9" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="96" y1="157" x2="160" y2="157" stroke="#27AFD9" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+<text x="128" y="214" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="44" letter-spacing="7" fill="#FFCC00">1923</text>
 </g>
 <text x="140" y="82" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="64" fill="#F2F4F8">Mr. Anduv<tspan fill="#E30A17">!</tspan></text>
 <text x="142" y="112" font-family="Inter, Helvetica, sans-serif" font-weight="600" font-size="15" letter-spacing="2" fill="#A9B3CC">BİR MR. ANDUV! YAPIMIDIR · <tspan fill="#FFCC00">1923</tspan></text>

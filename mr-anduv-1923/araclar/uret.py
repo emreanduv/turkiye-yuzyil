@@ -175,16 +175,28 @@ s=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" 
 open("Saat/kadran-dijital-apple-watch.svg","w").write(s)
 
 # ---------- logo seal ----------
+# Marka mührü: ay-yıldız YOK (devlet amblemi; SMK m.5/1-g, ğ). Ufuktan doğan kırmızı ışık + 1923.
+# Yarım disk ufuk çizgisinin üstünde durur, iç yayı yoktur; hilal izlenimi vermez.
+# Işın çizilmez: ışınlı güneş siyasi bir amblemi çağrıştırabilir (tarafsızlık kuralı).
+ISIN = "".join(
+    f'<line x1="{128+60*math.cos(math.radians(a)):.1f}" y1="{132-60*math.sin(math.radians(a)):.1f}" '
+    f'x2="{128+(84 if i%2==0 else 74)*math.cos(math.radians(a)):.1f}" y2="{132-(84 if i%2==0 else 74)*math.sin(math.radians(a)):.1f}" '
+    f'stroke="{ALTIN}" stroke-opacity="{.9 if i%2==0 else .55}" stroke-width="{5 if i%2==0 else 3.5}" stroke-linecap="round"/>'
+    for i, a in enumerate(range(18, 163, 18)))
 s=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <defs><radialGradient id="bg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="{NAVY}"/><stop offset="1" stop-color="{NAVY0}"/></radialGradient>
-<radialGradient id="gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="{AL}" stop-opacity=".55"/><stop offset="1" stop-color="{AL}" stop-opacity="0"/></radialGradient>
-<filter id="b"><feGaussianBlur stdDeviation="5"/></filter></defs>
-<rect width="256" height="256" rx="56" fill="url(#bg)"/><rect width="256" height="256" rx="56" fill="url(#gl)"/>
+<radialGradient id="gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="{AL}" stop-opacity=".6"/><stop offset="1" stop-color="{AL}" stop-opacity="0"/></radialGradient>
+<linearGradient id="gun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3D"/><stop offset="1" stop-color="{AL}"/></linearGradient>
+<clipPath id="ufuk"><rect x="0" y="0" width="256" height="132"/></clipPath>
+<filter id="b"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<rect width="256" height="256" rx="56" fill="url(#bg)"/>
+<rect x="28" y="40" width="200" height="140" fill="url(#gl)"/>
 <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-<circle cx="120" cy="112" r="78" fill="none" stroke="{GOK}" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="80 410" stroke-linecap="round" transform="rotate(170 128 112)"/>
-<g filter="url(#b)" opacity=".75">{crescent(round(128-50*AY_ORTA,1),112,50,AL,"l1")}</g>{crescent(round(128-50*AY_ORTA,1),112,50,AL,"l2")}
-<polygon points="{ay_yildiz_yildiz(128-50*AY_ORTA,112,50)}" fill="#fff"/>
-<text x="128" y="222" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="{ALTIN}">1923</text>
+<g clip-path="url(#ufuk)"><circle cx="128" cy="132" r="58" fill="{AL}" filter="url(#b)" opacity=".75"/><circle cx="128" cy="132" r="54" fill="url(#gun)"/></g>
+<line x1="44" y1="133" x2="212" y2="133" stroke="{GOK}" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="70" y1="146" x2="186" y2="146" stroke="{GOK}" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="96" y1="157" x2="160" y2="157" stroke="{GOK}" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+<text x="128" y="214" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="44" letter-spacing="7" fill="{ALTIN}">1923</text>
 </svg>
 '''
 open("Logolar/mr-anduv-1923-muhur.svg","w").write(s)

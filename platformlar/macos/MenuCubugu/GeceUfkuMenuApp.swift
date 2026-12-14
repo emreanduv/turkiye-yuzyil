@@ -8,7 +8,7 @@ struct GeceUfkuMenuApp: App {
         MenuBarExtra {
             MenuIcerik()
         } label: {
-            Text(sayac.saygi ? "☾ 09:05" : "☾ \(sayac.kalan)")
+            Text(sayac.saygi ? "☾ 09:05" : sayac.ramazan.map { "☾ " + RamazanVakti.kisa($0) } ?? "☾ \(sayac.kalan)")
         }
         .menuBarExtraStyle(.window)
     }
@@ -54,6 +54,18 @@ struct MenuIcerik: View {
                             .font(.system(size: 22, weight: .bold).width(.condensed))
                         Text(dil.metin(.bayram)).font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
                     }
+                }
+                if let r = RamazanVakti.sayac() {
+                    HStack {
+                        Text(dil.metin(r.tur == .iftar ? .iftar : .sahur))
+                            .font(.system(size: 13, weight: .semibold))
+                        Spacer()
+                        Text(timerInterval: Date.now...r.hedef, countsDown: true)
+                            .font(.system(size: 18, weight: .bold, design: .monospaced))
+                            .foregroundStyle(Anduv1923.yesil(t))
+                    }
+                    .padding(.horizontal, 10).padding(.vertical, 6)
+                    .background(RoundedRectangle(cornerRadius: 8).fill(Anduv1923.panelUst(t)))
                 }
                 if let oz {
                     Text(oz.ad(dil))
@@ -149,10 +161,13 @@ final class GunSayaci: ObservableObject {
     @Published private(set) var kalan = Takvim1923.bayramaKalanGun()
     /// 10 Kasım 09:05 saygı duruşu dakikası.
     @Published private(set) var saygi = Takvim1923.saygiDurusu()
+    /// Ramazan'da iftar/sahur sayacı (yoksa nil).
+    @Published private(set) var ramazan = RamazanVakti.sayac()
     private var gozlemciler: [NSObjectProtocol] = []
     private var zamanlayici: Timer?
 
     init() {
+        if RamazanVakti.donemde() { KonumAlici.shared.iste() }
         let nc = NotificationCenter.default
         gozlemciler.append(nc.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.guncelle() }
@@ -173,5 +188,8 @@ final class GunSayaci: ObservableObject {
         if yeni != kalan { kalan = yeni }
         let s = Takvim1923.saygiDurusu()
         if s != saygi { saygi = s }
+        if RamazanVakti.donemde() { KonumAlici.shared.iste() }
+        let r = RamazanVakti.sayac()
+        if r != ramazan || r != nil { ramazan = r }
     }
 }

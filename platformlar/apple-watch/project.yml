@@ -10,6 +10,10 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: ""
+packages:
+  Adhan:
+    url: https://github.com/batoulapps/adhan-swift
+    from: 1.5.0
 targets:
   GeceUfku:
     type: application
@@ -21,9 +25,11 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: "Gece Ufku"
         INFOPLIST_KEY_WKWatchOnly: YES
         INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Ramazan'da iftar ve sahur vaktini bulunduğun yere göre hesaplamak için."
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     dependencies:
+      - package: Adhan
       - target: GeceUfkuKomplikasyon
   GeceUfkuKomplikasyon:
     type: app-extension
@@ -37,5 +43,8 @@ targets:
     info:
       path: Komplikasyon/Info.plist
       properties:
+        NSWidgetWantsLocation: true
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    dependencies:
+      - package: Adhan

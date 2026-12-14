@@ -1,3 +1,4 @@
+import CoreLocation
 import SwiftUI
 import WidgetKit
 
@@ -6,6 +7,7 @@ struct Giris: TimelineEntry {
     let kalan: Int
     let yas: Int
     let oran: Double
+    var ramazan: RamazanVakti.Sayac? = nil
 }
 
 struct Saglayici: TimelineProvider {
@@ -14,10 +16,22 @@ struct Saglayici: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<Giris>) -> Void) {
         let cal = Calendar.current
         let yarin = cal.startOfDay(for: cal.date(byAdding: .day, value: 1, to: .now)!)
-        completion(Timeline(entries: [giris(.now)], policy: .after(yarin)))
+        var girisler = [giris(.now)]
+        // Ramazan'da sahur → iftar → sahur geçişleri için ayrı girişler (sayaç saniyesi saniyesine akar).
+        if RamazanVakti.donemde() {
+            var t = Date.now
+            for _ in 0..<3 {
+                guard let s = RamazanVakti.sayac(t, konum) else { break }
+                t = s.hedef.addingTimeInterval(1)
+                girisler.append(giris(t))
+            }
+        }
+        completion(Timeline(entries: girisler, policy: .after(min(yarin, girisler.last!.date.addingTimeInterval(60)))))
     }
+    private var konum: CLLocationCoordinate2D { CLLocationManager().location?.coordinate ?? RamazanVakti.konum }
     private func giris(_ d: Date) -> Giris {
-        Giris(date: d, kalan: Takvim1923.bayramaKalanGun(d), yas: Takvim1923.cumhuriyetYasi(d), oran: Takvim1923.yilOrani(d))
+        Giris(date: d, kalan: Takvim1923.bayramaKalanGun(d), yas: Takvim1923.cumhuriyetYasi(d), oran: Takvim1923.yilOrani(d),
+              ramazan: RamazanVakti.sayac(d, konum))
     }
 }
 
@@ -29,6 +43,40 @@ struct KomplikasyonGorunumu: View {
     @Environment(\.widgetFamily) private var aile
     let g: Giris
     var body: some View {
+        if let r = g.ramazan { ramazanGorunumu(r) } else { normal }
+    }
+
+    /// Ramazan'da iftar/sahur sayacı.
+    @ViewBuilder private func ramazanGorunumu(_ r: RamazanVakti.Sayac) -> some View {
+        let etiket = dil.metin(r.tur == .iftar ? .iftar : .sahur)
+        switch aile {
+        case .accessoryCircular:
+            ZStack {
+                AccessoryWidgetBackground()
+                VStack(spacing: 0) {
+                    Text(r.tur == .iftar ? "☾" : "✦").font(.system(size: 11))
+                    Text(r.hedef, style: .timer).font(.system(size: 12, weight: .bold)).monospacedDigit()
+                        .multilineTextAlignment(.center)
+                }
+            }
+            .widgetAccentable()
+        case .accessoryCorner:
+            Text(r.hedef, style: .timer).font(.system(size: 12, weight: .bold)).monospacedDigit()
+                .widgetLabel { Text(etiket) }
+        case .accessoryInline:
+            Text("☾ \(etiket) ") + Text(r.hedef, style: .timer)
+        default:
+            VStack(alignment: .leading, spacing: 0) {
+                Text(etiket).font(.system(size: 13, weight: .semibold))
+                Text(r.hedef, style: .timer)
+                    .font(.system(size: 26, weight: .bold).width(.condensed)).monospacedDigit()
+                    .widgetAccentable()
+                Text(r.hedef, style: .time).font(.system(size: 11)).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    @ViewBuilder private var normal: some View {
         switch aile {
         case .accessoryCircular:
             ZStack {

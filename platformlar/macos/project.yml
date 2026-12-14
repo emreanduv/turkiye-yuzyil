@@ -9,6 +9,10 @@ settings:
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
+packages:
+  Adhan:
+    url: https://github.com/batoulapps/adhan-swift
+    from: 1.5.0
 targets:
   GeceUfkuMenu:
     type: application
@@ -32,7 +36,10 @@ targets:
       properties:
         LSUIElement: true
         NSAppleEventsUsageDescription: "Gece Ufku, koyu görünümü açmak için Sistem Olayları'nı kullanır."
+        NSLocationUsageDescription: "Ramazan'da iftar ve sahur vaktini bulunduğun yere göre hesaplamak için."
+        NSLocationWhenInUseUsageDescription: "Ramazan'da iftar ve sahur vaktini bulunduğun yere göre hesaplamak için."
     dependencies:
+      - package: Adhan
       - target: GeceUfkuEkranKoruyucu
         embed: true
         copy:
@@ -53,3 +60,5 @@ targets:
         WRAPPER_EXTENSION: saver
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSPrincipalClass: GeceUfkuView
+    dependencies:
+      - package: Adhan

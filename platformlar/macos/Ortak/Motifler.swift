@@ -112,6 +112,17 @@ extension Takvim1923 {
         let c = istanbul
         let ay = c.component(.month, from: simdi), gun = c.component(.day, from: simdi)
         if let m = milli[String(format: "%02d-%02d", ay, gun)] { return m }
+        // Diyanet'in yayımladığı yıllar listeden, diğerleri hesapla (Ümmü'l-Kurâ, ±1 gün).
+        let yil = c.component(.year, from: simdi)
+        if let liste = diyanetDiniGunler[yil] {
+            if let g = liste[String(format: "%02d-%02d", ay, gun)] { return g }
+            if RamazanVakti.orucGunu(simdi, c) {
+                let ilk = c.date(from: RamazanVakti.diyanet[yil]!.ilkOruc)!
+                let n = (c.dateComponents([.day], from: c.startOfDay(for: ilk), to: c.startOfDay(for: simdi)).day ?? 0) + 1
+                return OzelGun(anahtar: "ramazan", tr: "Ramazan'ın \(n). günü", en: "Ramadan, day \(n)", tur: .ramazan)
+            }
+            return nil
+        }
         var h = Calendar(identifier: .islamicUmmAlQura); h.timeZone = c.timeZone
         let b = h.dateComponents([.month, .day], from: simdi)
         let y = h.dateComponents([.month, .day], from: simdi.addingTimeInterval(86_400))
@@ -130,6 +141,28 @@ extension Takvim1923 {
         if ha == 9 { return OzelGun(anahtar: "ramazan", tr: "Ramazan'ın \(hg). günü", en: "Ramadan, day \(hg)", tur: .ramazan) }
         return nil
     }
+
+    /// Diyanet İşleri Başkanlığı dinî günler takvimi. Kandiller o günün akşamı başlar.
+    /// Kaynak: Diyanet 2027 takvimi (Yaşam Rehberi `ogut.js` ile aynı liste).
+    static let diyanetDiniGunler: [Int: [String: OzelGun]] = [
+        2027: [
+            "01-04": OzelGun(anahtar: "mirac", tr: "Miraç Kandili", en: "Isra and Mi'raj night", tur: .dini),
+            "01-22": OzelGun(anahtar: "berat", tr: "Berat Kandili", en: "Bara'at night", tur: .dini),
+            "03-05": OzelGun(anahtar: "kadir", tr: "Kadir Gecesi", en: "Laylat al-Qadr", tur: .dini),
+            "03-08": OzelGun(anahtar: "ramazan-arife", tr: "Ramazan Bayramı arifesi", en: "Eid al-Fitr eve", tur: .dini),
+            "03-09": OzelGun(anahtar: "ramazan-bayrami", tr: "Ramazan Bayramı", en: "Eid al-Fitr", tur: .dini),
+            "03-10": OzelGun(anahtar: "ramazan-bayrami", tr: "Ramazan Bayramı", en: "Eid al-Fitr", tur: .dini),
+            "03-11": OzelGun(anahtar: "ramazan-bayrami", tr: "Ramazan Bayramı", en: "Eid al-Fitr", tur: .dini),
+            "05-15": OzelGun(anahtar: "kurban-arife", tr: "Kurban Bayramı arifesi", en: "Eid al-Adha eve", tur: .dini),
+            "05-16": OzelGun(anahtar: "kurban-bayrami", tr: "Kurban Bayramı", en: "Eid al-Adha", tur: .dini),
+            "05-17": OzelGun(anahtar: "kurban-bayrami", tr: "Kurban Bayramı", en: "Eid al-Adha", tur: .dini),
+            "05-18": OzelGun(anahtar: "kurban-bayrami", tr: "Kurban Bayramı", en: "Eid al-Adha", tur: .dini),
+            "05-19": OzelGun(anahtar: "kurban-bayrami", tr: "Kurban Bayramı", en: "Eid al-Adha", tur: .dini),
+            "08-13": OzelGun(anahtar: "mevlid", tr: "Mevlid Kandili", en: "Mawlid night", tur: .dini),
+            "12-02": OzelGun(anahtar: "regaib", tr: "Regaib Kandili", en: "Raghaib night", tur: .dini),
+            "12-24": OzelGun(anahtar: "mirac", tr: "Miraç Kandili", en: "Isra and Mi'raj night", tur: .dini),
+        ],
+    ]
 
     /// 10 Kasım 09:05–09:06 (Türkiye saati): saygı duruşu dakikası.
     static func saygiDurusu(_ simdi: Date = .now) -> Bool {
@@ -153,9 +186,11 @@ enum Dil: String, CaseIterable, Identifiable {
         let t: [Anahtar: [Dil: String]] = [
             .gun: [.tr: "gün", .en: "days", .az: "gün", .kk: "күн", .uz: "kun", .de: "Tage"],
             .bayram: [.tr: "29 Ekim'e", .en: "to 29 Oct", .az: "29 Oktyabra", .kk: "29 қазанға", .uz: "29-oktabrga", .de: "bis 29. Okt."],
+            .iftar: [.tr: "İftara kalan", .en: "Until iftar", .az: "İftara qalan", .kk: "Ауызашарға дейін", .uz: "Iftorgacha", .de: "Bis zum Iftar"],
+            .sahur: [.tr: "Sahura kalan", .en: "Until suhoor", .az: "Səhərə qalan", .kk: "Сәресіге дейін", .uz: "Saharlikkacha", .de: "Bis zum Sahur"],
             .dilSec: [.tr: "Dil seçin", .en: "Choose language", .az: "Dil seçin", .kk: "Тілді таңдаңыз", .uz: "Tilni tanlang", .de: "Sprache wählen"],
         ]
         return t[k]?[self] ?? t[k]?[.en] ?? ""
     }
-    enum Anahtar { case gun, bayram, dilSec }
+    enum Anahtar { case gun, bayram, dilSec, iftar, sahur }
 }

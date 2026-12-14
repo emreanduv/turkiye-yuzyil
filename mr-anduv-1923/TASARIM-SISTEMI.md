@@ -72,8 +72,11 @@ Bu bölüm bütün oyun, uygulama, duvar kağıdı, saat yüzü ve tanıtım gö
 - **Dinî günler** (Ramazan ve Kurban Bayramı ve arifeleri, kandiller, Kadir Gecesi, Ramazan ayı): yalnız yazı ve yumuşak ışık; müzik, konfeti, ödül, satış kampanyası ("kandil indirimi") bağlanmaz. Ezan sesi oyunlarda ses efekti olarak kullanılmaz.
 - Hicrî tarihler Ümmü'l-Kurâ takvimiyle hesaplanır; Diyanet takvimiyle ±1 gün fark olabilir, bu yüzden kesin tarih iddiası yazılmaz.
 
-### Marka notu (karar bekliyor)
-Ay-yıldız devlet amblemi niteliğinde olduğundan, onu içeren bir işaret marka olarak tescil edilemez (6769 sayılı SMK m.5/1-g ve ğ; Paris Sözleşmesi 6 mükerrer 2). Bugünkü "Mr. Anduv! 1923" mührü ay-yıldız taşıyor. Ticari logo ve ikonlarda ay-yıldızsız bir mühür (yalnız 1923 ve hilal izlenimi veren soyut bir yay) kullanılırsa marka tescil edilebilir; ay-yıldız bayram ve anma görünümlerinde, resmî oranlarıyla kalır.
+### Marka mührü (karar: 14 Aralık 2026)
+Ay-yıldız devlet amblemi niteliğinde olduğundan, onu içeren bir işaret marka olarak tescil edilemez (6769 sayılı SMK m.5/1-g ve ğ; Paris Sözleşmesi 6 mükerrer 2). Bu yüzden **marka mührü ve uygulama ikonları ay-yıldız taşımaz**: mühür, ufuk çizgisinden doğan kırmızı ışık ve altında 1923'tür. Işın çizilmez (ışınlı güneş siyasi bir amblemi çağrıştırabilir). Ay-yıldız yalnız bayram ve anma görünümlerinde, duvar kağıtlarında ve saat kadranında, resmî oranlarıyla yer alır. Tescile gitmeden önce bir marka vekiline danışılır.
+
+### Ramazan: iftar ve sahur
+Ramazan'da Mac menü çubuğu ve Apple Watch iftar/sahur sayacı gösterir. Vakitler Yaşam Rehberi ile aynı hesaptan gelir (adhan, "Turkey" yöntemi: imsak 18°, yatsı 17°, Diyanet temkinleri), resmî takvimle 1–2 dakika fark olabilir. Konum izni yalnız Ramazan'a bir gün kala ve Ramazan içinde istenir; izin yoksa İstanbul vakitleri kullanılır. Ramazan'ın başlangıcı ve bayram, Diyanet'in yayımladığı yıllarda Diyanet listesinden alınır.
 
 ## Simgeler
 
