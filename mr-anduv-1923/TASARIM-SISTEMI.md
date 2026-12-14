@@ -72,6 +72,18 @@ Bu bölüm bütün oyun, uygulama, duvar kağıdı, saat yüzü ve tanıtım gö
 - **Dinî günler** (Ramazan ve Kurban Bayramı ve arifeleri, kandiller, Kadir Gecesi, Ramazan ayı): yalnız yazı ve yumuşak ışık; müzik, konfeti, ödül, satış kampanyası ("kandil indirimi") bağlanmaz. Ezan sesi oyunlarda ses efekti olarak kullanılmaz.
 - Hicrî tarihler Ümmü'l-Kurâ takvimiyle hesaplanır; Diyanet takvimiyle ±1 gün fark olabilir, bu yüzden kesin tarih iddiası yazılmaz.
 
+### Aynı gün millî ve dinî gün (14 Aralık 2026)
+Millî bir gün dinî bir güne denk gelirse (ör. 19 Mayıs 2027 = Kurban Bayramı'nın 4. günü) iki ad birlikte yazılır ve **daha kısıtlayıcı kural** (dinî gün: müzik, kampanya ve kutlama efekti yok) uygulanır.
+
+### Kapsanan dinî günler
+Diyanet takvimindeki bütün günler: Üç Ayların Başlangıcı, Regaib, Miraç, Berat, Ramazan başlangıcı, Kadir Gecesi, Ramazan ve Kurban bayramları (arifeleriyle), Hicri Yılbaşı, Aşure Günü, Mevlid. Diyanet'in yayımladığı yıllarda Diyanet tablosu, diğer yıllarda Ümmü'l-Kurâ hesabı kullanılır; tablo yayımlandıkça eklenir.
+
+### İstiklal Marşı
+Güftesi (Mehmet Akif Ersoy) kamu malıdır, değiştirilmeden ve tamamı/kıtası kaynaklı olarak yazılabilir. **Bestesi (Osman Zeki Üngör) kullanılmaz**: ne çalınır ne düzenlenir ne de fon müziği yapılır.
+
+### Bayrak çiziminin dayanağı
+Ay-yıldız Türk Bayrağı Tüzüğü m.4 ölçüleriyle çizilir: dış çember çapı G/2, iç çember çapı 2G/5 ve merkezi uçum yönüne G/16; yıldızın çevrel çemberi çapı G/4, bir ucu hilale bakar ve iç çemberin ekseni direk tarafında kestiği noktadan bu uca uzaklık G/3 (yıldız merkezi dış çember merkezinden 1.2833R). Tek kaynak `araclar/uret.py` ve Swift'te `AyYildizOran`.
+
 ### Marka mührü (karar: 14 Aralık 2026)
 Ay-yıldız devlet amblemi niteliğinde olduğundan, onu içeren bir işaret marka olarak tescil edilemez (6769 sayılı SMK m.5/1-g ve ğ; Paris Sözleşmesi 6 mükerrer 2). Bu yüzden **marka mührü ve uygulama ikonları ay-yıldız taşımaz**: mühür, ufuk çizgisinden doğan kırmızı ışık ve altında 1923'tür. Işın çizilmez (ışınlı güneş siyasi bir amblemi çağrıştırabilir). Ay-yıldız yalnız bayram ve anma görünümlerinde, duvar kağıtlarında ve saat kadranında, resmî oranlarıyla yer alır. Tescile gitmeden önce bir marka vekiline danışılır.
 

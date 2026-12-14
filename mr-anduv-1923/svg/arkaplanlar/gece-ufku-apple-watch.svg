@@ -61,15 +61,15 @@
 <circle cx="208.0" cy="198.4" r="153.9" fill="none" stroke="#fff" stroke-opacity="0.07" stroke-width="0.83"/>
 <circle cx="208.0" cy="198.4" r="183.0" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="0.83"/>
 <path d="M 79.0 198.4 A 129.0 129.0 0 0 1 208.0 69.4" fill="none" stroke="#27AFD9" stroke-opacity=".55" stroke-width="1.66" stroke-linecap="round"/>
-<g filter="url(#blur)" opacity=".7"><mask id="m1"><circle cx="175.1" cy="198.4" r="83.2" fill="#fff"/><circle cx="195.9" cy="198.4" r="66.56" fill="#000"/></mask>
+<g filter="url(#blur)" opacity=".7"><mask id="m1"><circle cx="175.4" cy="198.4" r="83.2" fill="#fff"/><circle cx="196.20000000000002" cy="198.4" r="66.56" fill="#000"/></mask>
 
-<circle cx="175.1" cy="198.4" r="83.2" fill="#E30A17" mask="url(#m1)"/></g>
-<mask id="m2"><circle cx="175.1" cy="198.4" r="83.2" fill="#fff"/><circle cx="195.9" cy="198.4" r="66.56" fill="#000"/></mask>
+<circle cx="175.4" cy="198.4" r="83.2" fill="#E30A17" mask="url(#m1)"/></g>
+<mask id="m2"><circle cx="175.4" cy="198.4" r="83.2" fill="#fff"/><circle cx="196.20000000000002" cy="198.4" r="66.56" fill="#000"/></mask>
 
-<circle cx="175.1" cy="198.4" r="83.2" fill="#E30A17" mask="url(#m2)"/>
-<polygon points="240.94,198.40 269.68,189.06 269.68,158.84 287.45,183.29 316.19,173.95 298.43,198.40 316.19,222.85 287.45,213.51 269.68,237.96 269.68,207.74" fill="#E30A17" filter="url(#blur)" opacity=".8"/>
-<polygon points="240.94,198.40 269.68,189.06 269.68,158.84 287.45,183.29 316.19,173.95 298.43,198.40 316.19,222.85 287.45,213.51 269.68,237.96 269.68,207.74" fill="#fff"/>
-<path d="M 94.4 215.0 A 83.2 83.2 0 0 1 191.7 116.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.25" stroke-linecap="round"/>
+<circle cx="175.4" cy="198.4" r="83.2" fill="#E30A17" mask="url(#m2)"/>
+<polygon points="240.59,198.40 269.33,189.06 269.33,158.84 287.10,183.29 315.84,173.95 298.08,198.40 315.84,222.85 287.10,213.51 269.33,237.96 269.33,207.74" fill="#E30A17" filter="url(#blur)" opacity=".8"/>
+<polygon points="240.59,198.40 269.33,189.06 269.33,158.84 287.10,183.29 315.84,173.95 298.08,198.40 315.84,222.85 287.10,213.51 269.33,237.96 269.33,207.74" fill="#fff"/>
+<path d="M 94.7 215.0 A 83.2 83.2 0 0 1 192.1 116.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.25" stroke-linecap="round"/>
 </g>
 <text x="208.0" y="456.3" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="124.8" fill="#fff" fill-opacity="0.07" letter-spacing="2.5">1923</text>
 </svg>

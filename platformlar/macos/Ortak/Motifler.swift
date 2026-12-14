@@ -2,10 +2,11 @@ import SwiftUI
 
 /// Resmî Türk Bayrağı oranları (2893 sayılı Kanun ve Tüzüğü), R = dış çember yarıçapı = bayrak eninin 1/4'ü:
 /// iç çember yarıçapı 0.8R, merkezi uçum yönüne 0.25R kaymış; yıldızın çevrel çemberi yarıçapı 0.5R,
-/// merkezi dış çember merkezinden 1.2917R uzakta, bir ucu hilale bakar. Toplam genişlik 2.7917R.
+/// bir ucu hilale bakar; iç çemberin ekseni direk tarafında kestiği noktadan (−0.55R) bu uca uzaklık 1/3 G = 4/3 R,
+/// yani yıldız merkezi dış çember merkezinden 1.2833R uzakta (Türk Bayrağı Tüzüğü m.4). Toplam genişlik 2.7833R.
 enum AyYildizOran {
-    static let icYaricap = 0.8, icKayma = 0.25, yildizKayma = 1.2917, yildizYaricap = 0.5
-    static let genislik = 2.7917, ortaKayma = 0.3958
+    static let icYaricap = 0.8, icKayma = 0.25, yildizKayma = 1.28333, yildizYaricap = 0.5
+    static let genislik = 2.78333, ortaKayma = 0.391667
 }
 
 /// Hilal: dış daire eksi iç daire (iç daire dışarı taşan kısmıyla birlikte çıkarılır).
@@ -62,28 +63,33 @@ struct HilalYildiz: View {
 
 /// Cumhuriyet Bayramı'na (29 Ekim) kalan gün; bugün 29 Ekim ise 0.
 enum Takvim1923 {
-    static func bayramaKalanGun(_ simdi: Date = .now, _ cal: Calendar = .current) -> Int {
+    /// Millî ve dinî günler her yerde Türkiye saatine göre (kullanıcı yurt dışında olsa da).
+    static var tr: Calendar {
+        var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "Europe/Istanbul")!; return c
+    }
+    static func bayramaKalanGun(_ simdi: Date = .now, _ cal: Calendar = Takvim1923.tr) -> Int {
         let bugun = cal.startOfDay(for: simdi)
         let yil = cal.component(.year, from: bugun)
         var hedef = cal.date(from: DateComponents(year: yil, month: 10, day: 29))!
         if hedef < bugun { hedef = cal.date(from: DateComponents(year: yil + 1, month: 10, day: 29))! }
         return cal.dateComponents([.day], from: bugun, to: hedef).day ?? 0
     }
-    static func cumhuriyetYasi(_ simdi: Date = .now, _ cal: Calendar = .current) -> Int {
+    static func cumhuriyetYasi(_ simdi: Date = .now, _ cal: Calendar = Takvim1923.tr) -> Int {
         let y = cal.component(.year, from: simdi)
         let gecti = bayramaKalanGun(simdi, cal) == 0 || cal.component(.month, from: simdi) > 10
             || (cal.component(.month, from: simdi) == 10 && cal.component(.day, from: simdi) >= 29)
         return y - 1923 - (gecti ? 0 : 1)
     }
     /// Yılın geçen oranı (0...1) — köşe göstergesi için.
-    static func yilOrani(_ simdi: Date = .now, _ cal: Calendar = .current) -> Double {
+    static func yilOrani(_ simdi: Date = .now, _ cal: Calendar = Takvim1923.tr) -> Double {
         guard let aralik = cal.dateInterval(of: .year, for: simdi) else { return 0 }
         return simdi.timeIntervalSince(aralik.start) / aralik.duration
     }
 }
 
 /// Özel günler: millî bayramlar, anma günleri ve dinî günler.
-/// Millî günler Türkiye saatine göre; dinî günler Ümmü'l-Kurâ takvimiyle hesaplanır (Diyanet takvimiyle ±1 gün fark olabilir).
+/// Hepsi Türkiye saatine göre. Dinî günler: Diyanet'in yayımladığı yıllarda Diyanet tablosu, diğer yıllarda Ümmü'l-Kurâ hesabı
+/// (±1 gün fark olabilir; 2028 için örnek kontrolde Diyanet'le örtüştü).
 /// Saygı kuralı: bayramda altın vurgu, anma gününde sade ve sessiz görünüm; dinî günlerde yalnız yazı ve ışık, hiçbir tasvir yok.
 struct OzelGun: Equatable {
     enum Tur { case milli, anma, dini, ramazan }
@@ -111,7 +117,19 @@ extension Takvim1923 {
     static func ozelGun(_ simdi: Date = .now) -> OzelGun? {
         let c = istanbul
         let ay = c.component(.month, from: simdi), gun = c.component(.day, from: simdi)
-        if let m = milli[String(format: "%02d-%02d", ay, gun)] { return m }
+        let m = milli[String(format: "%02d-%02d", ay, gun)]
+        let d = diniGun(simdi)
+        // Aynı gün millî ve dinî gün (ör. 19 Mayıs 2027 = Kurban Bayramı 4. günü): iki ad birlikte, dinî kural (müzik/kampanya yok) geçerli.
+        if let m, let d, d.tur != .ramazan {
+            return OzelGun(anahtar: d.anahtar, tr: "\(m.tr) · \(d.tr)", en: "\(m.en) · \(d.en)", tur: .dini)
+        }
+        return m ?? d
+    }
+
+    /// Yalnız dinî gün (Ramazan günleri dahil)
+    static func diniGun(_ simdi: Date) -> OzelGun? {
+        let c = istanbul
+        let ay = c.component(.month, from: simdi), gun = c.component(.day, from: simdi)
         // Diyanet'in yayımladığı yıllar listeden, diğerleri hesapla (Ümmü'l-Kurâ, ±1 gün).
         let yil = c.component(.year, from: simdi)
         if let liste = diyanetDiniGunler[yil] {
@@ -138,6 +156,9 @@ extension Takvim1923 {
         if ya == 7 && yg <= 7 && c.component(.weekday, from: simdi.addingTimeInterval(86_400)) == 6 {
             return OzelGun(anahtar: "regaib", tr: "Regaib Kandili", en: "Raghaib night", tur: .dini)
         }
+        if ha == 1 && hg == 1 { return OzelGun(anahtar: "hicri-yilbasi", tr: "Hicri Yılbaşı", en: "Islamic New Year", tur: .dini) }
+        if ha == 1 && hg == 10 { return OzelGun(anahtar: "asure", tr: "Aşure Günü", en: "Day of Ashura", tur: .dini) }
+        if ha == 7 && hg == 1 { return OzelGun(anahtar: "uc-aylar", tr: "Üç Ayların Başlangıcı", en: "Start of the three holy months", tur: .dini) }
         if ha == 9 { return OzelGun(anahtar: "ramazan", tr: "Ramazan'ın \(hg). günü", en: "Ramadan, day \(hg)", tur: .ramazan) }
         return nil
     }
@@ -158,7 +179,10 @@ extension Takvim1923 {
             "05-17": OzelGun(anahtar: "kurban-bayrami", tr: "Kurban Bayramı", en: "Eid al-Adha", tur: .dini),
             "05-18": OzelGun(anahtar: "kurban-bayrami", tr: "Kurban Bayramı", en: "Eid al-Adha", tur: .dini),
             "05-19": OzelGun(anahtar: "kurban-bayrami", tr: "Kurban Bayramı", en: "Eid al-Adha", tur: .dini),
+            "06-06": OzelGun(anahtar: "hicri-yilbasi", tr: "Hicri Yılbaşı", en: "Islamic New Year", tur: .dini),
+            "06-15": OzelGun(anahtar: "asure", tr: "Aşure Günü", en: "Day of Ashura", tur: .dini),
             "08-13": OzelGun(anahtar: "mevlid", tr: "Mevlid Kandili", en: "Mawlid night", tur: .dini),
+            "11-29": OzelGun(anahtar: "uc-aylar", tr: "Üç Ayların Başlangıcı", en: "Start of the three holy months", tur: .dini),
             "12-02": OzelGun(anahtar: "regaib", tr: "Regaib Kandili", en: "Raghaib night", tur: .dini),
             "12-24": OzelGun(anahtar: "mirac", tr: "Miraç Kandili", en: "Isra and Mi'raj night", tur: .dini),
         ],
@@ -197,6 +221,7 @@ extension Takvim1923 {
             onceki = oz.anahtar
             if ayni || oz.anahtar.contains("arife") { continue }
             if oz.tur == .ramazan {
+                if RamazanVakti.orucGunu(d.addingTimeInterval(-86_400), c) { continue }
                 return SiradakiGun(gun: OzelGun(anahtar: "ramazan-baslangic", tr: "Ramazan başlangıcı", en: "Start of Ramadan", tur: .dini), kalan: i)
             }
             return SiradakiGun(gun: oz, kalan: i)
@@ -226,6 +251,9 @@ extension OzelGun {
         case "30-agustos": return tr ? "30 Ağustos" : "30 Aug"
         case "29-ekim", "29-ekim-arife": return tr ? "29 Ekim" : "29 Oct"
         case "10-kasim": return tr ? "10 Kasım" : "10 Nov"
+        case "hicri-yilbasi": return tr ? "Hicri Yılbaşı" : "Hijri New Year"
+        case "asure": return tr ? "Aşure" : "Ashura"
+        case "uc-aylar": return tr ? "Üç Aylar" : "Holy months"
         default: return ad(dil)
         }
     }
@@ -240,6 +268,12 @@ enum Dil: String, CaseIterable, Identifiable {
         case .tr: return "Türkçe"; case .en: return "English"; case .az: return "Azərbaycanca"
         case .kk: return "Қазақша"; case .uz: return "Oʻzbekcha"; case .de: return "Deutsch"
         }
+    }
+    /// "21 gün" / "1 day" / "21 days"
+    func gun(_ n: Int) -> String {
+        if self == .en { return n == 1 ? "1 day" : "\(n) days" }
+        if self == .de { return n == 1 ? "1 Tag" : "\(n) Tage" }
+        return "\(n) \(metin(.gun))"
     }
     func metin(_ k: Anahtar) -> String {
         let t: [Anahtar: [Dil: String]] = [

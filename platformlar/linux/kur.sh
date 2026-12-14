@@ -2,26 +2,61 @@
 # Gece Ufku 1923 — Linux (GNOME, XFCE, Cinnamon, MATE, KDE Plasma) tek komutla kurulum.
 # Kullanım: bash kur.sh            (koyu, Gece Ufku)
 #           bash kur.sh --aydinlik  (aydınlık görünüm)
-#           bash kur.sh --kaldir    (önceki duvar kağıdına döner)
+#           bash kur.sh --kaldir    (kurulumdan önceki bütün ayarlara döner)
 # Yönetici yetkisi istemez; yalnız kendi kullanıcının ayarlarını değiştirir.
-set -euo pipefail
+# Kurulumdan önce değiştirilecek her ayarın eski değeri bir veri dosyasına yazılır (betik olarak çalıştırılmaz);
+# --kaldir her ayarı tek tek geri yükler ve sonucu denetler.
+set -uo pipefail
 BURASI="$(cd "$(dirname "$0")" && pwd)"
 HEDEF="${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds/gece-ufku"
-YEDEK="$HEDEF/onceki-ayarlar"
+YEDEK="$HEDEF/onceki-ayarlar.tsv"
 mkdir -p "$HEDEF"
+chmod 700 "$HEDEF"
 
 kip="koyu"
 case "${1:-}" in --aydinlik) kip="aydinlik";; --kaldir) kip="kaldir";; esac
 
+var() { command -v "$1" >/dev/null 2>&1; }
+gs_var() { var gsettings && gsettings list-schemas 2>/dev/null | grep -qx "$1"; }
+gs_anahtar_var() { gs_var "$1" && gsettings list-keys "$1" 2>/dev/null | grep -qx "$2"; }
+
+# Yedek satırı: tür<TAB>şema/kanal<TAB>anahtar<TAB>eski değer (değer olduğu gibi, tırnaklarıyla)
+yedekle() {
+  local tur="$1" yer="$2" anahtar="$3" deger
+  # Aynı ayar iki kez kurulursa ilk (asıl) değer korunur
+  grep -qF "$tur	$yer	$anahtar	" "$YEDEK" 2>/dev/null && return 0
+  case "$tur" in
+    gs) deger="$(gsettings get "$yer" "$anahtar" 2>/dev/null)" || return 0 ;;
+    xf) deger="$(xfconf-query -c "$yer" -p "$anahtar" 2>/dev/null)" || deger="__YOK__" ;;
+    kde) deger="$anahtar" ;;
+  esac
+  printf '%s\t%s\t%s\t%s\n' "$tur" "$yer" "$anahtar" "$deger" >> "$YEDEK"
+}
+gs_kur() { gs_anahtar_var "$1" "$2" || return 0; yedekle gs "$1" "$2"; gsettings set "$1" "$2" "$3"; }
+xf_kur() { yedekle xf "$1" "$2"; xfconf-query -c "$1" -p "$2" -s "$3" 2>/dev/null || xfconf-query -c "$1" -p "$2" -n -t string -s "$3"; }
+
 if [ "$kip" = "kaldir" ]; then
-  if [ -f "$YEDEK" ]; then
-    # shellcheck disable=SC1090
-    . "$YEDEK"
-    command -v gsettings >/dev/null && [ -n "${ONCEKI_GNOME:-}" ] && gsettings set org.gnome.desktop.background picture-uri "$ONCEKI_GNOME" || true
-    command -v gsettings >/dev/null && [ -n "${ONCEKI_GNOME_KOYU:-}" ] && gsettings set org.gnome.desktop.background picture-uri-dark "$ONCEKI_GNOME_KOYU" || true
-    echo "Önceki duvar kağıdına dönüldü."
+  if [ ! -s "$YEDEK" ]; then echo "Kaydedilmiş önceki ayar yok; geri alınacak bir şey bulunmadı."; exit 0; fi
+  hata=0
+  while IFS=$'\t' read -r tur yer anahtar deger; do
+    case "$tur" in
+      gs)
+        gsettings set "$yer" "$anahtar" "$deger" 2>/dev/null || { echo "✗ geri alınamadı: $yer $anahtar"; hata=1; continue; }
+        [ "$(gsettings get "$yer" "$anahtar" 2>/dev/null)" = "$deger" ] || { echo "✗ doğrulanamadı: $yer $anahtar"; hata=1; } ;;
+      xf)
+        if [ "$deger" = "__YOK__" ]; then xfconf-query -c "$yer" -p "$anahtar" -r 2>/dev/null || true
+        else xfconf-query -c "$yer" -p "$anahtar" -s "$deger" 2>/dev/null || { echo "✗ geri alınamadı: $yer $anahtar"; hata=1; }; fi ;;
+      kde)
+        # KDE Plasma eski duvar kâğıdını dışarıdan okumaya izin vermez; renk şeması geri alınır, duvar kâğıdı Plasma ayarından seçilir.
+        if [ "$yer" = "renk" ] && var plasma-apply-colorscheme; then plasma-apply-colorscheme "$anahtar" >/dev/null 2>&1 || hata=1; fi ;;
+    esac
+  done < "$YEDEK"
+  if [ "$hata" = 0 ]; then
+    mv "$YEDEK" "$YEDEK.geri-alindi"
+    echo "Önceki ayarlara dönüldü."
   else
-    echo "Kaydedilmiş önceki ayar yok."
+    echo "Bazı ayarlar geri alınamadı (yukarıda). Yedek dosyası korunuyor: $YEDEK"
+    exit 1
   fi
   exit 0
 fi
@@ -30,48 +65,41 @@ cp -f "$BURASI"/duvar/*.png "$HEDEF"/
 RESIM="$HEDEF/gece-ufku-masaustu-4k.png"
 masaustu="${XDG_CURRENT_DESKTOP:-}${DESKTOP_SESSION:-}"
 masaustu="${masaustu,,}"
-uygulandi=""
+uygulanan=()
 
-if command -v gsettings >/dev/null 2>&1 && gsettings list-schemas | grep -qx org.gnome.desktop.background; then
-  [ -f "$YEDEK" ] || {
-    echo "ONCEKI_GNOME='$(gsettings get org.gnome.desktop.background picture-uri | tr -d "'")'" > "$YEDEK"
-    echo "ONCEKI_GNOME_KOYU='$(gsettings get org.gnome.desktop.background picture-uri-dark 2>/dev/null | tr -d "'")'" >> "$YEDEK"
-  }
-  gsettings set org.gnome.desktop.background picture-uri "file://$RESIM"
-  gsettings set org.gnome.desktop.background picture-uri-dark "file://$RESIM" 2>/dev/null || true
-  gsettings set org.gnome.desktop.background picture-options zoom
-  if [ "$kip" = "koyu" ]; then
-    gsettings set org.gnome.desktop.interface color-scheme prefer-dark 2>/dev/null || true
-  else
-    gsettings set org.gnome.desktop.interface color-scheme default 2>/dev/null || true
-  fi
-  # GNOME 47+: kırmızı vurgu rengi
-  gsettings set org.gnome.desktop.interface accent-color red 2>/dev/null || true
-  # Cinnamon ve MATE
-  gsettings set org.cinnamon.desktop.background picture-uri "file://$RESIM" 2>/dev/null || true
-  gsettings set org.mate.background picture-filename "$RESIM" 2>/dev/null || true
-  uygulandi="GNOME"
+if gs_var org.gnome.desktop.background; then
+  gs_kur org.gnome.desktop.background picture-uri "'file://$RESIM'"
+  gs_kur org.gnome.desktop.background picture-uri-dark "'file://$RESIM'"
+  gs_kur org.gnome.desktop.background picture-options "'zoom'"
+  if [ "$kip" = "koyu" ]; then gs_kur org.gnome.desktop.interface color-scheme "'prefer-dark'"
+  else gs_kur org.gnome.desktop.interface color-scheme "'default'"; fi
+  gs_kur org.gnome.desktop.interface accent-color "'red'"   # GNOME 47+
+  uygulanan+=("GNOME")
 fi
-
-if command -v xfconf-query >/dev/null 2>&1 && [[ "$masaustu" == *xfce* ]]; then
-  for ozellik in $(xfconf-query -c xfce4-desktop -l | grep -E 'last-image$'); do
-    xfconf-query -c xfce4-desktop -p "$ozellik" -s "$RESIM"
-  done
-  if [ "$kip" = "koyu" ]; then
-    xfconf-query -c xsettings -p /Net/ThemeName -s "Adwaita-dark" 2>/dev/null || true
-  fi
-  uygulandi="XFCE"
+if gs_var org.cinnamon.desktop.background; then
+  gs_kur org.cinnamon.desktop.background picture-uri "'file://$RESIM'"; uygulanan+=("Cinnamon")
 fi
-
-if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
+if gs_var org.mate.background; then
+  gs_kur org.mate.background picture-filename "'$RESIM'"; uygulanan+=("MATE")
+fi
+if var xfconf-query && [[ "$masaustu" == *xfce* ]]; then
+  # Her ekran ve çalışma alanının duvar kâğıdı ayrı ayrı yedeklenir
+  while read -r ozellik; do xf_kur xfce4-desktop "$ozellik" "$RESIM"; done < <(xfconf-query -c xfce4-desktop -l | grep -E 'last-image$')
+  [ "$kip" = "koyu" ] && xf_kur xsettings /Net/ThemeName "Adwaita-dark"
+  uygulanan+=("XFCE")
+fi
+if var plasma-apply-wallpaperimage; then
+  eski="$(kreadconfig5 --file kdeglobals --group General --key ColorScheme 2>/dev/null || kreadconfig6 --file kdeglobals --group General --key ColorScheme 2>/dev/null || true)"
+  [ -n "$eski" ] && yedekle kde renk "$eski"
   plasma-apply-wallpaperimage "$RESIM" >/dev/null
   if [ "$kip" = "koyu" ]; then plasma-apply-colorscheme BreezeDark >/dev/null 2>&1 || true
   else plasma-apply-colorscheme BreezeLight >/dev/null 2>&1 || true; fi
-  uygulandi="KDE Plasma"
+  uygulanan+=("KDE Plasma")
 fi
 
-if [ -n "$uygulandi" ]; then
-  echo "Gece Ufku uygulandı ($uygulandi, $kip). Geri almak için: bash kur.sh --kaldir"
+[ -f "$YEDEK" ] && chmod 600 "$YEDEK"
+if [ "${#uygulanan[@]}" -gt 0 ]; then
+  echo "Gece Ufku uygulandı (${uygulanan[*]}, $kip). Geri almak için: bash kur.sh --kaldir"
 else
-  echo "Masaüstü tanınmadı. Duvar kağıtları burada: $HEDEF"
+  echo "Masaüstü tanınmadı. Duvar kâğıtları burada: $HEDEF"
 fi
