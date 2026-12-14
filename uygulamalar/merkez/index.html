@@ -202,7 +202,41 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
   }
   function gunEkle(t, n) { return new Date(t.getTime() + n * 86400000); }
   /** Dinî günler Ümmü'l-Kurâ takvimiyle hesaplanır; Diyanet takvimiyle ±1 gün fark olabilir. Kandiller, gecesi o akşam olan gün döner. */
+  // Diyanet İşleri Başkanlığı dinî günler takvimi (yayımlanan yıllar). Listede olan yıl için hesap yerine liste kullanılır.
+  var DIYANET = {
+    2027: {
+      ramazan: ["2027-02-08", "2027-03-09"],
+      gunler: {
+        "01-04": ["mirac-kandili", "Miraç Kandili", "Isra and Mi'raj night"],
+        "01-22": ["berat-kandili", "Berat Kandili", "Bara'at night"],
+        "03-05": ["kadir-gecesi", "Kadir Gecesi", "Laylat al-Qadr"],
+        "03-08": ["ramazan-arife", "Ramazan Bayramı arifesi", "Eid al-Fitr eve"],
+        "03-09": ["ramazan-bayrami", "Ramazan Bayramı", "Eid al-Fitr"],
+        "03-10": ["ramazan-bayrami", "Ramazan Bayramı", "Eid al-Fitr"],
+        "03-11": ["ramazan-bayrami", "Ramazan Bayramı", "Eid al-Fitr"],
+        "05-15": ["kurban-arife", "Kurban Bayramı arifesi", "Eid al-Adha eve"],
+        "05-16": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
+        "05-17": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
+        "05-18": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
+        "05-19": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
+        "08-13": ["mevlid-kandili", "Mevlid Kandili", "Mawlid night"],
+        "12-02": ["regaib-kandili", "Regaib Kandili", "Raghaib night"],
+        "12-24": ["mirac-kandili", "Miraç Kandili", "Isra and Mi'raj night"]
+      }
+    }
+  };
+  function istGun(t) { var i = new Date(t.toLocaleString("en-US", { timeZone: "Europe/Istanbul" })); return { y: i.getFullYear(), md: ikiHane(i.getMonth() + 1) + "-" + ikiHane(i.getDate()), iso: i.getFullYear() + "-" + ikiHane(i.getMonth() + 1) + "-" + ikiHane(i.getDate()) }; }
   function dini(t) {
+    var ig = istGun(t), dy = DIYANET[ig.y];
+    if (dy) {
+      var g = dy.gunler[ig.md];
+      if (g) return { anahtar: g[0], ad: { tr: g[1], en: g[2] } };
+      if (ig.iso >= dy.ramazan[0] && ig.iso < dy.ramazan[1]) {
+        var n = Math.round((Date.parse(ig.iso) - Date.parse(dy.ramazan[0])) / 86400000) + 1;
+        return { anahtar: "ramazan", tur: "ay", gun: n, ad: { tr: "Ramazan'ın " + n + ". günü", en: "Ramadan, day " + n } };
+      }
+      return null;
+    }
     var h = hicri(t); if (!h) return null;
     var y = hicri(gunEkle(t, 1)) || {};
     if (h.ay === 10 && h.gun <= 3) return { anahtar: "ramazan-bayrami", ad: { tr: "Ramazan Bayramı", en: "Eid al-Fitr" } };
