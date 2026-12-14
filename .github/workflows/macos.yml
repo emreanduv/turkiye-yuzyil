@@ -27,6 +27,44 @@ jobs:
             xcodebuild -project GeceUfkuMac.xcodeproj -scheme "$s" -configuration Release \
               -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" build
           done
+      - name: Developer ID ile imzala ve Apple onayından geçir (notarization)
+        # Sırlar yoksa atlanır ve paket ad-hoc imzalı kalır. Gerekli sırlar (repo ayarları > Secrets):
+        # MAC_DEVELOPER_ID_P12 (Developer ID Application sertifikasının .p12'si, base64), MAC_DEVELOPER_ID_SIFRE, ASC_KEY_P8
+        env:
+          P12: ${{ secrets.MAC_DEVELOPER_ID_P12 }}
+          P12_SIFRE: ${{ secrets.MAC_DEVELOPER_ID_SIFRE }}
+          ASC_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: DJSHKK6T3P
+          ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
+        run: |
+          if [ -z "$P12" ] || [ -z "$ASC_P8" ]; then
+            echo "::notice::Developer ID sırları yok; paket ad-hoc imzalı kalıyor (açarken sağ tık > Aç gerekir)."
+            exit 0
+          fi
+          KC=$RUNNER_TEMP/imza.keychain-db; KS=$(uuidgen)
+          echo "$P12" | base64 --decode > $RUNNER_TEMP/imza.p12
+          security create-keychain -p "$KS" "$KC"
+          security set-keychain-settings -lut 3600 "$KC"
+          security unlock-keychain -p "$KS" "$KC"
+          security import $RUNNER_TEMP/imza.p12 -k "$KC" -P "$P12_SIFRE" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KS" "$KC" >/dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          KIM=$(security find-identity -v -p codesigning "$KC" | grep -o '"Developer ID Application[^"]*"' | head -1 | tr -d '"')
+          [ -n "$KIM" ] || { echo "::error::Developer ID Application sertifikası bulunamadı"; exit 1; }
+          P=build/Build/Products/Release
+          imzala() { codesign --force --options runtime --timestamp --sign "$KIM" "$1"; }
+          find "$P/Gece Ufku.app/Contents" -name "*.saver" -maxdepth 3 | while read -r s; do imzala "$s"; done
+          imzala "$P/Gece Ufku.app"
+          imzala "$P/Gece Ufku.saver"
+          printf '%s' "$ASC_P8" > $RUNNER_TEMP/AuthKey.p8
+          for x in "Gece Ufku.app" "Gece Ufku.saver"; do
+            ditto -c -k --keepParent "$P/$x" "$RUNNER_TEMP/onay.zip"
+            xcrun notarytool submit "$RUNNER_TEMP/onay.zip" --key $RUNNER_TEMP/AuthKey.p8 --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" --wait --timeout 30m
+            xcrun stapler staple "$P/$x"
+          done
+          spctl -a -vv "$P/Gece Ufku.app"
+          rm -f $RUNNER_TEMP/imza.p12 $RUNNER_TEMP/AuthKey.p8
+          security delete-keychain "$KC"
       - name: Paketle
         run: |
           mkdir -p cikti
