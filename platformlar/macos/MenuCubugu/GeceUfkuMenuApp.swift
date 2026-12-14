@@ -54,25 +54,30 @@ struct MenuIcerik: View {
                     HilalYildiz(renk: oz?.tur == .anma ? Anduv1923.murekkepSoluk(t) : Anduv1923.al(t)).frame(width: 48, height: 34)
                     VStack(alignment: .leading) {
                         if let b = bugunku {
-                            Text(dil == .tr ? "Bugün" : "Today").font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
+                            Text(dil.cevir("Bugün")).font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
                             Text(b.ad(dil)).font(.system(size: 18, weight: .bold).width(.condensed)).fixedSize(horizontal: false, vertical: true)
                         } else if let s = sira {
-                            Text("\(s.kalan) \(dil.metin(.gun))")
+                            Text(dil.gun(s.kalan))
                                 .font(.system(size: 22, weight: .bold).width(.condensed))
                             Text(s.gun.ad(dil)).font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
                         }
                     }
                 }
                 if let s = sira, bugunku != nil {
-                    satir(s.gun.ad(dil), "\(s.kalan) \(dil.metin(.gun))", t)
+                    satir(s.gun.ad(dil), dil.gun(s.kalan), t)
                 }
                 if bayramaKalan > 0, sira?.gun.anahtar != "29-ekim" || bugunku != nil {
-                    satir(dil == .tr ? "29 Ekim" : "29 October", "\(bayramaKalan) \(dil.metin(.gun))", t)
+                    satir(dil.cevir("29 Ekim"), dil.gun(bayramaKalan), t)
                 }
                 if let r = RamazanVakti.sayac() {
                     HStack {
-                        Text(dil.metin(r.tur == .iftar ? .iftar : .sahur))
-                            .font(.system(size: 13, weight: .semibold))
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(dil.metin(r.tur == .iftar ? .iftar : .sahur))
+                                .font(.system(size: 13, weight: .semibold))
+                            if RamazanVakti.istanbulda {
+                                Text(dil.cevir("İstanbul vakti")).font(.caption2).foregroundStyle(Anduv1923.murekkepSoluk(t))
+                            }
+                        }
                         Spacer()
                         Text(timerInterval: Date.now...r.hedef, countsDown: true)
                             .font(.system(size: 18, weight: .bold, design: .monospaced))
@@ -88,23 +93,23 @@ struct MenuIcerik: View {
                 }
                 Divider()
                 Picker("", selection: $gorunum) {
-                    Text(dil == .tr ? "Aydınlık" : "Light").tag("gun")
-                    Text(dil == .tr ? "Otomatik" : "Auto").tag("otomatik")
-                    Text(dil == .tr ? "Koyu" : "Dark").tag("gece")
+                    Text(dil.cevir("Aydınlık")).tag("gun")
+                    Text(dil.cevir("Otomatik")).tag("otomatik")
+                    Text(dil.cevir("Koyu")).tag("gece")
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 .onChange(of: gorunum) { _, yeni in
                     mesaj = TemaUygulayici.gorunumUygula(yeni) ? "✓" : "✗"
                 }
-                Button { temayiUygula(dil) } label: { Label(dil == .tr ? "Temayı uygula (hepsi)" : "Apply the whole theme", systemImage: "sparkles") }
+                Button { temayiUygula(dil) } label: { Label(dil.cevir("Temayı uygula (hepsi)"), systemImage: "sparkles") }
                     .buttonStyle(MenuDugme(birincil: true, t: t))
-                Button { klasorBoya() } label: { Label(dil == .tr ? "Klasörü Gece Ufku'ya boya…" : "Paint a folder…", systemImage: "folder") }
+                Button { klasorBoya() } label: { Label(dil.cevir("Klasörü Gece Ufku'ya boya…"), systemImage: "folder") }
                     .buttonStyle(MenuDugme(t: t))
                 HStack(spacing: 8) {
-                    Button { dilOnaylandi = false } label: { Label(dil == .tr ? "Dil" : "Language", systemImage: "globe") }
+                    Button { dilOnaylandi = false } label: { Label(dil.cevir("Dil"), systemImage: "globe") }
                         .buttonStyle(MenuDugme(t: t))
-                    Button { NSApp.terminate(nil) } label: { Label(dil == .tr ? "Çıkış" : "Quit", systemImage: "power") }
+                    Button { NSApp.terminate(nil) } label: { Label(dil.cevir("Çıkış"), systemImage: "power") }
                         .buttonStyle(MenuDugme(t: t))
                 }
                 if !mesaj.isEmpty { Text(mesaj).font(.caption).foregroundStyle(Anduv1923.gok(t)) }
@@ -176,7 +181,7 @@ struct MenuDugme: ButtonStyle {
     }
 }
 
-/// Menü çubuğundaki 29 Ekim sayacı: gün değişince, Mac uyanınca ve her 10 dakikada bir yenilenir
+/// Menü çubuğu yazısı: gün değişince, saat değişince, Mac uyanınca ve her dakika başında yenilenir
 /// (yalnızca açılışta hesaplanırsa Mac kapanmadığı sürece aynı sayıda kalıyordu). Yarım dakikada bir bakılır ki saygı duruşu dakikası kaçmasın.
 @MainActor
 final class GunSayaci: ObservableObject {
@@ -188,7 +193,7 @@ final class GunSayaci: ObservableObject {
     /// Bugünün özel günü (Ramazan'ın sıradan günleri hariç) ve en yakın özel gün.
     @Published private(set) var bugun = GunSayaci.bugunku()
     @Published private(set) var siradaki = Takvim1923.siradaki()
-    private var gunDamgasi = Calendar.current.startOfDay(for: .now)
+    private var gunDamgasi = Takvim1923.tr.startOfDay(for: .now)
 
     static func bugunku() -> OzelGun? {
         guard let oz = Takvim1923.ozelGun(), oz.tur != .ramazan else { return nil }
@@ -219,9 +224,15 @@ final class GunSayaci: ObservableObject {
         gozlemciler.append(NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.guncelle() }
         })
-        zamanlayici = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+        // Dakika başlarında (hh:mm:00) yenilenir: 10 Kasım 09:05:00'da saygı duruşu tam zamanında başlar, sayaç dakikayı kaçırmaz.
+        let simdi = Date()
+        let dakikaBasi = Date(timeIntervalSince1970: (simdi.timeIntervalSince1970 / 60).rounded(.down) * 60 + 60)
+        let t = Timer(fire: dakikaBasi, interval: 60, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.guncelle() }
         }
+        t.tolerance = 0.2
+        RunLoop.main.add(t, forMode: .common)
+        zamanlayici = t
     }
 
     func guncelle() {
@@ -232,7 +243,7 @@ final class GunSayaci: ObservableObject {
         if RamazanVakti.donemde() { KonumAlici.shared.iste() }
         let r = RamazanVakti.sayac()
         if r != ramazan || r != nil { ramazan = r }
-        let g = Calendar.current.startOfDay(for: .now)
+        let g = Takvim1923.tr.startOfDay(for: .now)
         if g != gunDamgasi {
             gunDamgasi = g
             bugun = GunSayaci.bugunku()

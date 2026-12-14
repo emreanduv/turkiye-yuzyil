@@ -61,15 +61,15 @@
 <circle cx="2419.2" cy="939.6" r="703.3" fill="none" stroke="#fff" stroke-opacity="0.07" stroke-width="4.32"/>
 <circle cx="2419.2" cy="939.6" r="836.4" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="4.32"/>
 <path d="M 1830.0 939.6 A 589.2 589.2 0 0 1 2419.2 350.4" fill="none" stroke="#27AFD9" stroke-opacity=".55" stroke-width="8.64" stroke-linecap="round"/>
-<g filter="url(#blur)" opacity=".7"><mask id="m1"><circle cx="2268.7" cy="939.6" r="380.2" fill="#fff"/><circle cx="2363.75" cy="939.6" r="304.16" fill="#000"/></mask>
+<g filter="url(#blur)" opacity=".7"><mask id="m1"><circle cx="2270.3" cy="939.6" r="380.2" fill="#fff"/><circle cx="2365.3500000000004" cy="939.6" r="304.16" fill="#000"/></mask>
 
-<circle cx="2268.7" cy="939.6" r="380.2" fill="#E30A17" mask="url(#m1)"/></g>
-<mask id="m2"><circle cx="2268.7" cy="939.6" r="380.2" fill="#fff"/><circle cx="2363.75" cy="939.6" r="304.16" fill="#000"/></mask>
+<circle cx="2270.3" cy="939.6" r="380.2" fill="#E30A17" mask="url(#m1)"/></g>
+<mask id="m2"><circle cx="2270.3" cy="939.6" r="380.2" fill="#fff"/><circle cx="2365.3500000000004" cy="939.6" r="304.16" fill="#000"/></mask>
 
-<circle cx="2268.7" cy="939.6" r="380.2" fill="#E30A17" mask="url(#m2)"/>
-<polygon points="2569.71,939.60 2701.04,896.92 2701.05,758.82 2782.22,870.54 2913.56,827.87 2832.40,939.60 2913.56,1051.33 2782.22,1008.66 2701.05,1120.38 2701.04,982.28" fill="#E30A17" filter="url(#blur)" opacity=".8"/>
-<polygon points="2569.71,939.60 2701.04,896.92 2701.05,758.82 2782.22,870.54 2913.56,827.87 2832.40,939.60 2913.56,1051.33 2782.22,1008.66 2701.05,1120.38 2701.04,982.28" fill="#fff"/>
-<path d="M 1900.0 1015.6 A 380.2 380.2 0 0 1 2344.8 567.0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6.48" stroke-linecap="round"/>
+<circle cx="2270.3" cy="939.6" r="380.2" fill="#E30A17" mask="url(#m2)"/>
+<polygon points="2568.10,939.60 2699.43,896.92 2699.44,758.82 2780.61,870.54 2911.95,827.87 2830.79,939.60 2911.95,1051.33 2780.61,1008.66 2699.44,1120.38 2699.43,982.28" fill="#E30A17" filter="url(#blur)" opacity=".8"/>
+<polygon points="2568.10,939.60 2699.43,896.92 2699.44,758.82 2780.61,870.54 2911.95,827.87 2830.79,939.60 2911.95,1051.33 2780.61,1008.66 2699.44,1120.38 2699.43,982.28" fill="#fff"/>
+<path d="M 1901.5 1015.6 A 380.2 380.2 0 0 1 2346.3 567.0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6.48" stroke-linecap="round"/>
 </g>
 <text x="1728.0" y="2008.8" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="842.4" fill="#fff" fill-opacity="0.09" letter-spacing="16.8">1923</text>
 </svg>

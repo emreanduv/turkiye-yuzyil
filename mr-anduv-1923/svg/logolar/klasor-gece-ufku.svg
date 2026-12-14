@@ -10,11 +10,11 @@
 <rect x="96" y="340" width="832" height="544" rx="44" fill="url(#on)"/>
 <rect x="96" y="340" width="832" height="544" rx="44" fill="url(#pr)"/>
 <rect x="98" y="342" width="828" height="540" rx="42" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>
-<g opacity=".7" filter="url(#g)"><mask id="kk1"><circle cx="447.0" cy="600" r="145" fill="#fff"/><circle cx="483.25" cy="600" r="116.0" fill="#000"/></mask>
+<g opacity=".7" filter="url(#g)"><mask id="kk1"><circle cx="447.3" cy="600" r="145" fill="#fff"/><circle cx="483.55" cy="600" r="116.0" fill="#000"/></mask>
 
-<circle cx="447.0" cy="600" r="145" fill="#E30A17" mask="url(#kk1)"/></g><mask id="kk2"><circle cx="447.0" cy="600" r="145" fill="#fff"/><circle cx="483.25" cy="600" r="116.0" fill="#000"/></mask>
+<circle cx="447.3" cy="600" r="145" fill="#E30A17" mask="url(#kk1)"/></g><mask id="kk2"><circle cx="447.3" cy="600" r="145" fill="#fff"/><circle cx="483.55" cy="600" r="116.0" fill="#000"/></mask>
 
-<circle cx="447.0" cy="600" r="145" fill="#E30A17" mask="url(#kk2)"/>
-<polygon points="561.84,600.00 611.93,583.72 611.94,531.05 642.90,573.66 692.99,557.39 662.04,600.00 692.99,642.61 642.90,626.34 611.94,668.95 611.93,616.28" fill="#fff"/>
+<circle cx="447.3" cy="600" r="145" fill="#E30A17" mask="url(#kk2)"/>
+<polygon points="560.87,600.00 610.96,583.72 610.96,531.05 641.92,573.66 692.02,557.39 661.06,600.00 692.02,642.61 641.92,626.34 610.96,668.95 610.96,616.28" fill="#fff"/>
 <text x="860" y="850" text-anchor="end" font-family="Barlow Condensed" font-weight="700" font-size="64" letter-spacing="8" fill="#FFCC00" fill-opacity=".9">1923</text>
 </svg>

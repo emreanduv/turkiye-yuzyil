@@ -10,13 +10,14 @@ def crescent(cx,cy,R,fill,idp):
     return f'<mask id="{idp}"><circle cx="{cx}" cy="{cy}" r="{R}" fill="#fff"/><circle cx="{cx+R*0.25}" cy="{cy}" r="{R*0.8}" fill="#000"/></mask><circle cx="{cx}" cy="{cy}" r="{R}" fill="{fill}" mask="url(#{idp})"/>'
 
 # Resmî Türk Bayrağı oranları (2893 sayılı Kanun ve Tüzük; G = bayrak eni, R = dış çember yarıçapı = G/4):
-#   iç çember: çap 2/5 G = 0.8R, merkezi dışarıdan uçum yönüne 1/16 G = 0.25R
-#   yıldız çevrel çemberi: çap 1/4 G = R (yarıçap 0.5R), merkezi dış çember merkezinden 1.2917R uzakta,
-#   bir ucu hilale (direğe) bakar. Hilal + yıldız toplam genişlik: -R ... +1.7917R (orta nokta +0.3958R).
-AY_ORTA = 0.3958
+#   iç çember: çap 2/5 G (yarıçap 0.8R), merkezi dışarıdan uçum yönüne 1/16 G = 0.25R
+#   yıldız çevrel çemberi: çap 1/4 G = R (yarıçap 0.5R); bir ucu hilale (direğe) bakar ve iç çemberin ekseni
+#   direk tarafında kestiği noktadan (-0.55R) bu uca uzaklık 1/3 G = 4/3 R (Tüzük m.4/G) → yıldız merkezi +1.2833R.
+#   Hilal + yıldız toplam genişlik: -R ... +1.7833R (orta nokta +0.3917R).
+AY_ORTA = 0.391667
 def ay_yildiz_yildiz(cx, cy, R):
     """Hilalin dış çember merkezi (cx,cy) ve yarıçapı R için resmî yıldız noktaları."""
-    return star(cx + R*1.2917, cy, R*0.5, rot=180)
+    return star(cx + R*(-0.55 + 4/3 + 0.5), cy, R*0.5, rot=180)
 def streaks(n,seed):
     rnd=random.Random(seed); o=[]
     for i in range(n):

@@ -92,11 +92,11 @@
 <line x1="159.8" y1="24.3" x2="162.0" y2="31.0" stroke="#A9B3CC" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
 <line x1="181.1" y1="18.6" x2="182.6" y2="25.5" stroke="#A9B3CC" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
 <line x1="202.9" y1="15.2" x2="203.7" y2="22.1" stroke="#A9B3CC" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
-<g transform="translate(0,-8)"><g filter="url(#b)" opacity=".7"><mask id="k1"><circle cx="214.7092" cy="118" r="26" fill="#fff"/><circle cx="221.2092" cy="118" r="20.8" fill="#000"/></mask>
+<g transform="translate(0,-8)"><g filter="url(#b)" opacity=".7"><mask id="k1"><circle cx="214.816658" cy="118" r="26" fill="#fff"/><circle cx="221.316658" cy="118" r="20.8" fill="#000"/></mask>
 
-<circle cx="214.7092" cy="118" r="26" fill="#E30A17" mask="url(#k1)"/></g><mask id="k2"><circle cx="214.7092" cy="118" r="26" fill="#fff"/><circle cx="221.2092" cy="118" r="20.8" fill="#000"/></mask>
+<circle cx="214.816658" cy="118" r="26" fill="#E30A17" mask="url(#k1)"/></g><mask id="k2"><circle cx="214.816658" cy="118" r="26" fill="#fff"/><circle cx="221.316658" cy="118" r="20.8" fill="#000"/></mask>
 
-<circle cx="214.7092" cy="118" r="26" fill="#E30A17" mask="url(#k2)"/><polygon points="235.29,118.00 244.28,115.08 244.28,105.64 249.83,113.28 258.81,110.36 253.26,118.00 258.81,125.64 249.83,122.72 244.28,130.36 244.28,120.92" fill="#fff"/></g>
+<circle cx="214.816658" cy="118" r="26" fill="#E30A17" mask="url(#k2)"/><polygon points="235.18,118.00 244.17,115.08 244.17,105.64 249.72,113.28 258.70,110.36 253.15,118.00 258.70,125.64 249.72,122.72 244.17,130.36 244.17,120.92" fill="#fff"/></g>
 <g><circle cx="122" cy="225" r="40" fill="#0E1428" fill-opacity=".55" stroke="#2E3F72"/>
 <circle cx="122" cy="225" r="34" fill="none" stroke="#2E3F72" stroke-width="5"/>
 <circle cx="122" cy="225" r="34" fill="none" stroke="#27AFD9" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.2 213.6" transform="rotate(-90 122 225)"/>

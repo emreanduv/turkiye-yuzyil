@@ -97,17 +97,17 @@ struct KomplikasyonGorunumu: View {
                         .tint(Anduv1923.al())
                 }
         case .accessoryInline:
-            Text("★ 1923 · \(g.kalan) \(dil.metin(.gun)) \(dil.metin(.bayram))")
+            Text("★ 1923 · \(dil.gun(g.kalan)) \(dil.metin(.bayram))")
         default: // accessoryRectangular
             HStack(spacing: 8) {
                 HilalYildiz(renk: Takvim1923.ozelGun(g.date)?.tur == .anma ? .gray : Anduv1923.al()).frame(width: 42, height: 30)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("\(g.kalan) \(dil.metin(.gun))")
+                    Text(dil.gun(g.kalan))
                         .font(.system(size: 20, weight: .bold).width(.condensed))
                         .widgetAccentable()
                     Text(dil.metin(.bayram)).font(.system(size: 12, weight: .semibold))
                     if let s = g.siradaki, s.gun.anahtar != "29-ekim" {
-                        Text("\(s.gun.kisa(dil)) · \(s.kalan) \(dil.metin(.gun))").font(.system(size: 11, weight: .semibold))
+                        Text("\(s.gun.kisa(dil)) · \(dil.gun(s.kalan))").font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(Anduv1923.altin()).lineLimit(1).minimumScaleFactor(0.7)
                     } else {
                         Text("★ 1923 · \(g.yas)").font(.system(size: 11, weight: .semibold))
