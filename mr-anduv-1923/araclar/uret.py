@@ -11,7 +11,7 @@ for d in ["svg/arkaplanlar","svg/saat","svg/logolar","svg/simgeler","png/arkapla
     os.makedirs(d, exist_ok=True)
 import random, math
 random.seed(1923)
-NAVY0="#0E1428"; NAVY="#1E2A4F"; NAVY2="#2E3F72"; AL="#E30613"; BORDO="#A11E2F"; GOK="#27AFD9"; ALTIN="#FFCC00"
+NAVY0="#0E1428"; NAVY="#1E2A4F"; NAVY2="#2E3F72"; AL="#E30A17"; BORDO="#A11E2F"; GOK="#27AFD9"; ALTIN="#FFCC00"
 
 def star(cx,cy,R,r=None,rot=-90):
     r = r or R*0.382
@@ -22,9 +22,19 @@ def star(cx,cy,R,r=None,rot=-90):
     return " ".join(pts)
 
 def crescent(cx,cy,R,fill,idp):
-    # outer circle minus offset inner circle (flag proportions approx: inner 0.8R offset 0.25R*2)
+    # dış çember eksi iç çember (resmî oran: iç çap 0.8R, merkez kayması 0.25R)
     return f'''<mask id="{idp}"><circle cx="{cx}" cy="{cy}" r="{R}" fill="#fff"/><circle cx="{cx+R*0.25}" cy="{cy}" r="{R*0.8}" fill="#000"/></mask>
+
 <circle cx="{cx}" cy="{cy}" r="{R}" fill="{fill}" mask="url(#{idp})"/>'''
+
+# Resmî Türk Bayrağı oranları (2893 sayılı Kanun ve Tüzük; G = bayrak eni, R = dış çember yarıçapı = G/4):
+#   iç çember: çap 2/5 G = 0.8R, merkezi dışarıdan uçum yönüne 1/16 G = 0.25R
+#   yıldız çevrel çemberi: çap 1/4 G = R (yarıçap 0.5R), merkezi dış çember merkezinden 1.2917R uzakta,
+#   bir ucu hilale (direğe) bakar. Hilal + yıldız toplam genişlik: -R ... +1.7917R (orta nokta +0.3958R).
+AY_ORTA = 0.3958
+def ay_yildiz_yildiz(cx, cy, R):
+    """Hilalin dış çember merkezi (cx,cy) ve yarıçapı R için resmî yıldız noktaları."""
+    return star(cx + R*1.2917, cy, R*0.5, rot=180)
 
 def streaks(w,h,n,seed):
     rnd=random.Random(seed); out=[]
@@ -64,12 +74,13 @@ def wallpaper(w,h,name,sahne="gece",klasor="svg/arkaplanlar"):
     for rr,op in [(1.55,.10),(1.85,.07),(2.2,.05)]:
         svg+=f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R*rr:.1f}" fill="none" stroke="#fff" stroke-opacity="{op}" stroke-width="{s*0.002:.2f}"/>\n'
     svg+=f'<path d="M {cx-R*1.55:.1f} {cy:.1f} A {R*1.55:.1f} {R*1.55:.1f} 0 0 1 {cx:.1f} {cy-R*1.55:.1f}" fill="none" stroke="{GOK}" stroke-opacity=".55" stroke-width="{s*0.004:.2f}" stroke-linecap="round"/>\n'
-    svg+=f'<g filter="url(#blur)" opacity=".7">{crescent(round(cx,1),round(cy,1),round(R,1),AL,"m1")}</g>\n'
-    svg+=crescent(round(cx,1),round(cy,1),round(R,1),AL,"m2")+"\n"
+    ax = cx - R*AY_ORTA   # hilal+yıldız birlikte ortalansın
+    svg+=f'<g filter="url(#blur)" opacity=".7">{crescent(round(ax,1),round(cy,1),round(R,1),AL,"m1")}</g>\n'
+    svg+=crescent(round(ax,1),round(cy,1),round(R,1),AL,"m2")+"\n"
     sx=cx+R*0.62
-    svg+=f'<polygon points="{star(sx,cy,R*0.25,rot=-18)}" fill="{AL}" filter="url(#blur)" opacity=".8"/>\n'
-    svg+=f'<polygon points="{star(sx,cy,R*0.25,rot=-18)}" fill="#fff"/>\n'
-    svg+=f'<path d="M {cx-R*0.97:.1f} {cy+R*0.2:.1f} A {R:.1f} {R:.1f} 0 0 1 {cx+R*0.2:.1f} {cy-R*0.98:.1f}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="{s*0.003:.2f}" stroke-linecap="round"/>\n'
+    svg+=f'<polygon points="{ay_yildiz_yildiz(ax,cy,R)}" fill="{AL}" filter="url(#blur)" opacity=".8"/>\n'
+    svg+=f'<polygon points="{ay_yildiz_yildiz(ax,cy,R)}" fill="#fff"/>\n'
+    svg+=f'<path d="M {ax-R*0.97:.1f} {cy+R*0.2:.1f} A {R:.1f} {R:.1f} 0 0 1 {ax+R*0.2:.1f} {cy-R*0.98:.1f}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="{s*0.003:.2f}" stroke-linecap="round"/>\n'
     svg+='</g>\n'
     svg+=f'<text x="{w*0.5:.1f}" y="{numy:.1f}" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="{numsize:.1f}" fill="#fff" fill-opacity="{P['rakam']}" letter-spacing="{numsize*0.02:.1f}">1923</text>\n</svg>\n'
     open(f"{klasor}/{name}.svg","w").write(svg)
@@ -109,7 +120,7 @@ for i in range(60):
     col = AL if i==0 else ("#F2F4F8" if big else "#A9B3CC")
     s+=f'<line x1="{c+r1*math.cos(a):.1f}" y1="{c+r1*math.sin(a):.1f}" x2="{c+r2*math.cos(a):.1f}" y2="{c+r2*math.sin(a):.1f}" stroke="{col}" stroke-width="{4 if big else 1.5}" stroke-linecap="round" stroke-opacity="{1 if big else .7}"/>\n'
 # 19-23 arc on top? subtle crescent+star at 12 below
-s+=f'<g transform="translate(0,-8)"><g filter="url(#b)" opacity=".7">{crescent(c-6,118,30,AL,"k1")}</g>{crescent(c-6,118,30,AL,"k2")}<polygon points="{star(c-6+30*0.62,118,30*0.25,rot=-18)}" fill="#fff"/></g>\n'
+s+=f'<g transform="translate(0,-8)"><g filter="url(#b)" opacity=".7">{crescent(c-26*AY_ORTA,118,26,AL,"k1")}</g>{crescent(c-26*AY_ORTA,118,26,AL,"k2")}<polygon points="{ay_yildiz_yildiz(c-26*AY_ORTA,118,26)}" fill="#fff"/></g>\n'
 # complications: left battery ring, right date, bottom step
 def comp(x,y,label,val,col,frac):
     r=34; L=2*math.pi*r
@@ -170,9 +181,9 @@ s=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" 
 <filter id="b"><feGaussianBlur stdDeviation="5"/></filter></defs>
 <rect width="256" height="256" rx="56" fill="url(#bg)"/><rect width="256" height="256" rx="56" fill="url(#gl)"/>
 <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-<circle cx="120" cy="112" r="78" fill="none" stroke="{GOK}" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="80 410" stroke-linecap="round" transform="rotate(170 120 112)"/>
-<g filter="url(#b)" opacity=".75">{crescent(112,112,58,AL,"l1")}</g>{crescent(112,112,58,AL,"l2")}
-<polygon points="{star(112+58*0.62,112,58*0.25,rot=-18)}" fill="#fff"/>
+<circle cx="120" cy="112" r="78" fill="none" stroke="{GOK}" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="80 410" stroke-linecap="round" transform="rotate(170 128 112)"/>
+<g filter="url(#b)" opacity=".75">{crescent(round(128-50*AY_ORTA,1),112,50,AL,"l1")}</g>{crescent(round(128-50*AY_ORTA,1),112,50,AL,"l2")}
+<polygon points="{ay_yildiz_yildiz(128-50*AY_ORTA,112,50)}" fill="#fff"/>
 <text x="128" y="222" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="{ALTIN}">1923</text>
 </svg>
 '''
@@ -205,6 +216,25 @@ for a,b in [("Saat","saat"),("Logolar","logolar"),("Simgeler","simgeler")]:
     os.rmdir(a)
 shutil.rmtree("Arkaplanlar")
 os.chdir("..")
+# macOS klasör ikonu (menü uygulamasının "Klasörü boya" özelliği)
+KX=470-58*AY_ORTA
+open("svg/logolar/klasor-gece-ufku.svg","w").write(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="arka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22305A"/><stop offset="1" stop-color="#121A33"/></linearGradient>
+<linearGradient id="on" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#3A1B33"/></linearGradient>
+<radialGradient id="pr" cx=".82" cy=".9" r=".6"><stop offset="0" stop-color="{AL}" stop-opacity=".55"/><stop offset="1" stop-color="{AL}" stop-opacity="0"/></radialGradient>
+<filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<path d="M96 250 q0-40 40-40 h250 q28 0 44 22 l40 52 h418 q40 0 40 40 v520 q0 40-40 40 H136 q-40 0-40-40z" fill="url(#arka)" filter="url(#sh)"/>
+<rect x="96" y="340" width="832" height="544" rx="44" fill="url(#on)"/>
+<rect x="96" y="340" width="832" height="544" rx="44" fill="url(#pr)"/>
+<rect x="98" y="342" width="828" height="540" rx="42" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>
+<g opacity=".7" filter="url(#g)">{crescent(round(KX,1),600,145,AL,"kk1")}</g>{crescent(round(KX,1),600,145,AL,"kk2")}
+<polygon points="{ay_yildiz_yildiz(KX,600,145)}" fill="#fff"/>
+<text x="860" y="850" text-anchor="end" font-family="Barlow Condensed" font-weight="700" font-size="64" letter-spacing="8" fill="#FFCC00" fill-opacity=".9">1923</text>
+</svg>''')
+
 # PNG çıktıları
 def png(svg, out, w=None):
     cmd=["rsvg-convert", svg, "-o", out] + (["-w",str(w)] if w else [])
@@ -215,5 +245,6 @@ for f in sorted(os.listdir("svg/saat")): png(f"svg/saat/{f}", f"png/saat/{f[:-4]
 for f in sorted(os.listdir("svg/logolar")):
     png(f"svg/logolar/{f}", f"png/logolar/{f[:-4]}.png", 1024)
 png("svg/logolar/mr-anduv-1923-muhur.svg","png/logolar/mr-anduv-1923-muhur-512.png",512)
+shutil.copy("png/logolar/klasor-gece-ufku.png", "../platformlar/macos/Kaynaklar/klasor-gece-ufku.png")
 for f in sorted(os.listdir("svg/simgeler")): png(f"svg/simgeler/{f}", f"png/simgeler/{f[:-4]}.png", 96)
 print("tamam")

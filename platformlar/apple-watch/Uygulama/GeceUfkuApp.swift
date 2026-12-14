@@ -81,6 +81,12 @@ struct AnaEkran: View {
                     }
                     .padding(.horizontal, 10).padding(.vertical, 4)
                     .background(Anduv1923.zemin().opacity(0.7), in: RoundedRectangle(cornerRadius: 10))
+                    if let oz = Takvim1923.ozelGun(ctx.date) {
+                        Text(oz.ad(dil))
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(oz.tur == .milli ? Anduv1923.altin() : oz.tur == .anma ? Anduv1923.murekkepSoluk() : Anduv1923.yesil())
+                            .multilineTextAlignment(.center)
+                    }
                     Text("Bir Mr. Anduv! yapımıdır.")
                         .font(.system(size: 9, weight: .semibold))
                         .foregroundStyle(Anduv1923.murekkepSoluk())

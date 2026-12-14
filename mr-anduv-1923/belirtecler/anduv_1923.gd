@@ -8,7 +8,7 @@ const GECE := {
 	"panel-ust": Color("#22305A"),
 	"cizgi": Color("#2E3F72"),
 	"lacivert": Color("#1E2A4F"),
-	"al": Color("#E30613"),
+	"al": Color("#E30A17"),
 	"al-ustu": Color("#FFFFFF"),
 	"al-metin": Color("#FF6B6B"),
 	"bordo": Color("#A11E2F"),

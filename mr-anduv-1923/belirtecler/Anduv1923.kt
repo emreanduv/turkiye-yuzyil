@@ -10,7 +10,7 @@ object Anduv1923Gece {
     val panelUst = Color(0xFF22305A) // Tablo başlık satırları, seçili satır, sekme çubuğu zemini.
     val cizgi = Color(0xFF2E3F72) // Panel kenarları ve satır ayırıcıları (dekoratif; metin taşımaz).
     val lacivert = Color(0xFF1E2A4F) // Kimlik rengi — kaynak duvar kağıdının gece laciverti. Büyük alanlar, kapaklar, s
-    val al = Color(0xFFE30613) // Kimlik rengi — bayrak kırmızısı. Birincil buton, canlı skor, aktif sekme çizgisi
+    val al = Color(0xFFE30A17) // Kimlik rengi — Türk bayrağının resmî kırmızısı (#E30A17). Birincil buton, canlı 
     val alUstu = Color(0xFFFFFFFF) // Al ve bordo dolguların üstündeki metin ve ikon.
     val alMetin = Color(0xFFFF6B6B) // Kırmızı METİN (yenilgi, hata, kırmızı kart) panel üstünde; gece 5.6:1, gün 5.9:1
     val bordo = Color(0xFFA11E2F) // Kimlik rengi — haritanın gölge tonu. Başlık bantları, ikincil vurgu dolguları; ü
@@ -28,7 +28,7 @@ object Anduv1923Gun {
     val panelUst = Color(0xFFE8EBF2) // Tablo başlık satırları, seçili satır, sekme çubuğu zemini.
     val cizgi = Color(0xFFCDD3E0) // Panel kenarları ve satır ayırıcıları (dekoratif; metin taşımaz).
     val lacivert = Color(0xFF1E2A4F) // Kimlik rengi — kaynak duvar kağıdının gece laciverti. Büyük alanlar, kapaklar, s
-    val al = Color(0xFFC8102E) // Kimlik rengi — bayrak kırmızısı. Birincil buton, canlı skor, aktif sekme çizgisi
+    val al = Color(0xFFC8102E) // Kimlik rengi — Türk bayrağının resmî kırmızısı (#E30A17). Birincil buton, canlı 
     val alUstu = Color(0xFFFFFFFF) // Al ve bordo dolguların üstündeki metin ve ikon.
     val alMetin = Color(0xFFC8102E) // Kırmızı METİN (yenilgi, hata, kırmızı kart) panel üstünde; gece 5.6:1, gün 5.9:1
     val bordo = Color(0xFFA11E2F) // Kimlik rengi — haritanın gölge tonu. Başlık bantları, ikincil vurgu dolguları; ü

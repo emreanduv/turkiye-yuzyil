@@ -45,6 +45,36 @@ Tüm metin çiftleri iki temada da en az 4.5:1 kontrastlıdır; değerler `token
 - **Köşe parıltısı:** sağ altta al/bordo radyal ışık.
 - **1923:** gösteri yazısıyla, altın renkte ya da duvar kağıtlarında %7 opaklıkla dev boyutta.
 
+## Millî ve dinî hassasiyet kuralları
+
+Bu bölüm bütün oyun, uygulama, duvar kağıdı, saat yüzü ve tanıtım görsellerinde geçerlidir. Tema yazıyla söylenmez, hissettirilir; ama bir değere dokunduğu yerde o değerin kuralına uyar.
+
+### Ay-yıldız ve bayrak
+- **Resmî oranlar** (2893 sayılı Türk Bayrağı Kanunu ve Tüzüğü), dış çember yarıçapı R = bayrak eninin 1/4'ü: iç çember yarıçapı 0,8R ve merkezi uçum yönüne 0,25R kaymış; yıldızın çevrel çemberi yarıçapı 0,5R, merkezi dış çember merkezinden 1,2917R uzakta, **bir ucu hilale bakar**. Bütün üreticiler (`araclar/uret.py`, Wear OS, Swift `AyYildizOran`, `ortak/anduv-ortak.js`) bu oranlarla çizer; elle "yaklaşık" ay-yıldız çizilmez.
+- **Renk:** bayrak kırmızısı `#E30A17`, ay-yıldız beyaz. Anma günlerinde kırmızı yerine sade gri.
+- Ay-yıldız **ters, yan, kesik, yarım, eğri** çizilmez; üzerine yazı, logo, sayı ya da arayüz öğesi bindirilmez.
+- Oyunlarda ay-yıldız ve bayrak **hedef, vurulan, kırılan, yanan, ezilen, yere düşen** bir nesne olmaz; zemin dokusu, halı, paspas, ayakkabı gibi ayak altı yüzeylerde kullanılmaz; satılan eşya, kozmetik ya da ganimet olmaz.
+- Bayrak, markanın zemini ya da fonu olarak kullanılmaz (2893 sayılı Kanun). Bayrak gerekiyorsa tam ve resmî haliyle, gönderde ya da saygın bir yerde durur.
+
+### Takvim: bayram, anma, saygı duruşu
+- **Bayramlar** (23 Nisan, 19 Mayıs, 30 Ağustos, 28–29 Ekim): altın vurgu ve şerit, kutlama havası serbest.
+- **Anma günleri** (12 Mart İstiklal Marşı'nın Kabulü, 18 Mart Çanakkale, 15 Temmuz Demokrasi ve Millî Birlik Günü, 10 Kasım): sade görünüm; kırmızı parıltı, konfeti, kutlama efekti, hareketli müzik yok; ay-yıldız gri.
+- **10 Kasım 09:05:** saygı duruşu dakikası. Oyunlar sesi kısar ve bir dakika durur (`AnduvOrtak.saygiDurusu()`, Swift `Takvim1923.saygiDurusu()`); menü çubuğunda "☾ 09:05", ekran koruyucu durur.
+- Günler resmî adlarıyla anılır; siyasi parti, siyasetçi görseli ya da yorum yok.
+
+### Atatürk ve millî metinler
+- Atatürk yalnız saygın ve resmî biçimde yer alır: karikatür, mizah, oyun karakteri, yapay zekâ ile değiştirilmiş görüntü ya da ses yok (5816 sayılı Kanun). Sözleri doğrulanmış kaynaktan, değiştirilmeden alınır.
+- İstiklal Marşı süs ya da arka plan metni olarak, kısaltılarak veya değiştirilerek kullanılmaz.
+
+### Dinî değerler
+- Peygamberimiz, ehl-i beyt ve sahabe tasvir edilmez; Allah ve kutsal sayılan varlıklar beden olarak çizilmez; kutsal mekân ve eşya dövüşmez, kırılmaz, satılmaz (evren kuralı).
+- **Ayet, hadis, besmele, Allah lafzı** duvar kağıdı, ekran koruyucu, ikon, zemin, kıyafet, oyun içi nesne gibi silinip atılabilecek, yere düşebilecek yerlerde süs olarak kullanılmaz. Bu metinler yalnız okumak için, Yaşam Rehberi'nde metin olarak yer alır.
+- **Dinî günler** (Ramazan ve Kurban Bayramı ve arifeleri, kandiller, Kadir Gecesi, Ramazan ayı): yalnız yazı ve yumuşak ışık; müzik, konfeti, ödül, satış kampanyası ("kandil indirimi") bağlanmaz. Ezan sesi oyunlarda ses efekti olarak kullanılmaz.
+- Hicrî tarihler Ümmü'l-Kurâ takvimiyle hesaplanır; Diyanet takvimiyle ±1 gün fark olabilir, bu yüzden kesin tarih iddiası yazılmaz.
+
+### Marka notu (karar bekliyor)
+Ay-yıldız devlet amblemi niteliğinde olduğundan, onu içeren bir işaret marka olarak tescil edilemez (6769 sayılı SMK m.5/1-g ve ğ; Paris Sözleşmesi 6 mükerrer 2). Bugünkü "Mr. Anduv! 1923" mührü ay-yıldız taşıyor. Ticari logo ve ikonlarda ay-yıldızsız bir mühür (yalnız 1923 ve hilal izlenimi veren soyut bir yay) kullanılırsa marka tescil edilebilir; ay-yıldız bayram ve anma görünümlerinde, resmî oranlarıyla kalır.
+
 ## Simgeler
 
 24px çizgi simgeler, 1.75 çizgi kalınlığı, yuvarlak uçlar, `gok` mürekkep (`assets/Simgeler`). Yeni simge aynı ızgarada çizilir.

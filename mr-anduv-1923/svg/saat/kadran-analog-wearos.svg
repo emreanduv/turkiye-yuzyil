@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 450" width="450" height="450">
 <defs>
 <radialGradient id="bg" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#22305A"/><stop offset=".7" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient>
-<radialGradient id="gl" cx=".78" cy=".85" r=".6"><stop offset="0" stop-color="#E30613" stop-opacity=".5"/><stop offset="1" stop-color="#E30613" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl" cx=".78" cy=".85" r=".6"><stop offset="0" stop-color="#E30A17" stop-opacity=".5"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>
 <filter id="b"><feGaussianBlur stdDeviation="4"/></filter>
 <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".55"/></filter>
 <clipPath id="cl"><circle cx="225" cy="225" r="225"/></clipPath>
@@ -32,7 +32,7 @@
 <line x1="24.7" y1="470.0" x2="111.7" y2="311.7" stroke="#fff" stroke-opacity="0.06" stroke-width="0.93" stroke-linecap="round" transform="translate(0,-227.8)"/>
 </g>
 <circle cx="225" cy="225" r="222" fill="none" stroke="#2E3F72" stroke-width="2"/>
-<line x1="225.0" y1="14.0" x2="225.0" y2="32.0" stroke="#E30613" stroke-width="4" stroke-linecap="round" stroke-opacity="1"/>
+<line x1="225.0" y1="14.0" x2="225.0" y2="32.0" stroke="#E30A17" stroke-width="4" stroke-linecap="round" stroke-opacity="1"/>
 <line x1="247.1" y1="15.2" x2="246.3" y2="22.1" stroke="#A9B3CC" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
 <line x1="268.9" y1="18.6" x2="267.4" y2="25.5" stroke="#A9B3CC" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
 <line x1="290.2" y1="24.3" x2="288.0" y2="31.0" stroke="#A9B3CC" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
@@ -92,9 +92,11 @@
 <line x1="159.8" y1="24.3" x2="162.0" y2="31.0" stroke="#A9B3CC" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
 <line x1="181.1" y1="18.6" x2="182.6" y2="25.5" stroke="#A9B3CC" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
 <line x1="202.9" y1="15.2" x2="203.7" y2="22.1" stroke="#A9B3CC" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
-<g transform="translate(0,-8)"><g filter="url(#b)" opacity=".7"><mask id="k1"><circle cx="219" cy="118" r="30" fill="#fff"/><circle cx="226.5" cy="118" r="24.0" fill="#000"/></mask>
-<circle cx="219" cy="118" r="30" fill="#E30613" mask="url(#k1)"/></g><mask id="k2"><circle cx="219" cy="118" r="30" fill="#fff"/><circle cx="226.5" cy="118" r="24.0" fill="#000"/></mask>
-<circle cx="219" cy="118" r="30" fill="#E30613" mask="url(#k2)"/><polygon points="244.73,115.68 240.32,118.89 242.01,124.07 237.60,120.86 233.19,124.07 234.88,118.89 230.47,115.68 235.92,115.68 237.60,110.50 239.28,115.68" fill="#fff"/></g>
+<g transform="translate(0,-8)"><g filter="url(#b)" opacity=".7"><mask id="k1"><circle cx="214.7092" cy="118" r="26" fill="#fff"/><circle cx="221.2092" cy="118" r="20.8" fill="#000"/></mask>
+
+<circle cx="214.7092" cy="118" r="26" fill="#E30A17" mask="url(#k1)"/></g><mask id="k2"><circle cx="214.7092" cy="118" r="26" fill="#fff"/><circle cx="221.2092" cy="118" r="20.8" fill="#000"/></mask>
+
+<circle cx="214.7092" cy="118" r="26" fill="#E30A17" mask="url(#k2)"/><polygon points="235.29,118.00 244.28,115.08 244.28,105.64 249.83,113.28 258.81,110.36 253.26,118.00 258.81,125.64 249.83,122.72 244.28,130.36 244.28,120.92" fill="#fff"/></g>
 <g><circle cx="122" cy="225" r="40" fill="#0E1428" fill-opacity=".55" stroke="#2E3F72"/>
 <circle cx="122" cy="225" r="34" fill="none" stroke="#2E3F72" stroke-width="5"/>
 <circle cx="122" cy="225" r="34" fill="none" stroke="#27AFD9" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.2 213.6" transform="rotate(-90 122 225)"/>
@@ -106,11 +108,11 @@
 <text x="328" y="228" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-weight="700" font-size="17" fill="#F2F4F8">7.4K</text>
 <text x="328" y="244" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-weight="600" font-size="9" letter-spacing=".8" fill="#A9B3CC">ADIM</text></g>
 <g><rect x="163" y="292" width="124" height="44" rx="16" fill="#0E1428" fill-opacity=".6" stroke="#2E3F72"/>
-<text x="225" y="313" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="20" fill="#F2F4F8">KMC  2 <tspan fill="#E30613">–</tspan> 1  DST</text>
+<text x="225" y="313" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="20" fill="#F2F4F8">KMC  2 <tspan fill="#E30A17">–</tspan> 1  DST</text>
 <text x="225" y="328" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-weight="600" font-size="9" letter-spacing=".8" fill="#27AFD9">CANLI · 67'</text></g>
 <text x="225" y="372" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="#FFCC00" fill-opacity=".85">1923</text>
 <line x1="239.8" y1="235.2" x2="138.5" y2="165.5" stroke="#F2F4F8" stroke-width="9" stroke-linecap="round" filter="url(#sh)"/>
 <line x1="209.9" y1="234.8" x2="363.4" y2="135.1" stroke="#F2F4F8" stroke-width="6" stroke-linecap="round" filter="url(#sh)"/>
-<line x1="225.0" y1="195.0" x2="225.0" y2="405.0" stroke="#E30613" stroke-width="8.5" stroke-linecap="round" opacity=".5" filter="url(#b)"/><line x1="225.0" y1="195.0" x2="225.0" y2="405.0" stroke="#E30613" stroke-width="2.5" stroke-linecap="round" filter="url(#sh)"/>
-<circle cx="225" cy="225" r="9" fill="#E30613" filter="url(#sh)"/><circle cx="225" cy="225" r="3.5" fill="#fff"/>
+<line x1="225.0" y1="195.0" x2="225.0" y2="405.0" stroke="#E30A17" stroke-width="8.5" stroke-linecap="round" opacity=".5" filter="url(#b)"/><line x1="225.0" y1="195.0" x2="225.0" y2="405.0" stroke="#E30A17" stroke-width="2.5" stroke-linecap="round" filter="url(#sh)"/>
+<circle cx="225" cy="225" r="9" fill="#E30A17" filter="url(#sh)"/><circle cx="225" cy="225" r="3.5" fill="#fff"/>
 </svg>

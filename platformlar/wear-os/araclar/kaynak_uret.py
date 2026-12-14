@@ -2,12 +2,21 @@
 """Wear OS saat yüzü için PNG kaynaklarını üretir (arka plan, ibreler, ambiyans çerçevesi, önizleme)."""
 import math, os, random, subprocess, tempfile
 HERE=os.path.dirname(os.path.abspath(__file__)); RES=os.path.join(HERE,"..","watchface","src","main","res","drawable-nodpi")
-NAVY0="#0E1428"; NAVY="#1E2A4F"; NAVY2="#2E3F72"; AL="#E30613"; GOK="#27AFD9"; ALTIN="#FFCC00"
+NAVY0="#0E1428"; NAVY="#1E2A4F"; NAVY2="#2E3F72"; AL="#E30A17"; GOK="#27AFD9"; ALTIN="#FFCC00"
 W=450; c=225
 def star(cx,cy,R,rot=-18):
     r=R*0.382; return " ".join(f"{cx+(R if i%2==0 else r)*math.cos(math.radians(rot+i*36)):.2f},{cy+(R if i%2==0 else r)*math.sin(math.radians(rot+i*36)):.2f}" for i in range(10))
 def crescent(cx,cy,R,fill,idp):
     return f'<mask id="{idp}"><circle cx="{cx}" cy="{cy}" r="{R}" fill="#fff"/><circle cx="{cx+R*0.25}" cy="{cy}" r="{R*0.8}" fill="#000"/></mask><circle cx="{cx}" cy="{cy}" r="{R}" fill="{fill}" mask="url(#{idp})"/>'
+
+# Resmî Türk Bayrağı oranları (2893 sayılı Kanun ve Tüzük; G = bayrak eni, R = dış çember yarıçapı = G/4):
+#   iç çember: çap 2/5 G = 0.8R, merkezi dışarıdan uçum yönüne 1/16 G = 0.25R
+#   yıldız çevrel çemberi: çap 1/4 G = R (yarıçap 0.5R), merkezi dış çember merkezinden 1.2917R uzakta,
+#   bir ucu hilale (direğe) bakar. Hilal + yıldız toplam genişlik: -R ... +1.7917R (orta nokta +0.3958R).
+AY_ORTA = 0.3958
+def ay_yildiz_yildiz(cx, cy, R):
+    """Hilalin dış çember merkezi (cx,cy) ve yarıçapı R için resmî yıldız noktaları."""
+    return star(cx + R*1.2917, cy, R*0.5, rot=180)
 def streaks(n,seed):
     rnd=random.Random(seed); o=[]
     for i in range(n):
@@ -29,7 +38,7 @@ def plate(x,y,r): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{NAVY0}" fill
 bg_defs=f'<radialGradient id="bg" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#22305A"/><stop offset=".7" stop-color="{NAVY}"/><stop offset="1" stop-color="{NAVY0}"/></radialGradient><radialGradient id="gl" cx=".78" cy=".85" r=".6"><stop offset="0" stop-color="{AL}" stop-opacity=".5"/><stop offset="1" stop-color="{AL}" stop-opacity="0"/></radialGradient><clipPath id="cl"><circle cx="{c}" cy="{c}" r="{c}"/></clipPath>'
 bg=(f'<g clip-path="url(#cl)"><rect width="{W}" height="{W}" fill="url(#bg)"/><rect width="{W}" height="{W}" fill="url(#gl)"/>{streaks(22,"saat")}</g>'
     f'<circle cx="{c}" cy="{c}" r="{c-3}" fill="none" stroke="{NAVY2}" stroke-width="2"/>{ticks()}'
-    f'<g transform="translate(0,-8)"><g filter="url(#b)" opacity=".7">{crescent(c-6,118,30,AL,"k1")}</g>{crescent(c-6,118,30,AL,"k2")}<polygon points="{star(c-6+30*.62,118,30*.25)}" fill="#fff"/></g>'
+    f'<g transform="translate(0,-8)"><g filter="url(#b)" opacity=".7">{crescent(c-26*AY_ORTA,118,26,AL,"k1")}</g>{crescent(c-26*AY_ORTA,118,26,AL,"k2")}<polygon points="{ay_yildiz_yildiz(c-26*AY_ORTA,118,26)}" fill="#fff"/></g>'
     f'{plate(122,c,40)}{plate(328,c,40)}<rect x="{c-62}" y="292" width="124" height="44" rx="16" fill="{NAVY0}" fill-opacity=".6" stroke="{NAVY2}"/>'
     f'<text x="{c}" y="372" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="13" letter-spacing="3" fill="{ALTIN}" fill-opacity=".85">1923</text>')
 amb=f'{ticks(True)}<text x="{c}" y="372" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="13" letter-spacing="3" fill="#A9B3CC">1923</text>'

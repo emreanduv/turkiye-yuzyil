@@ -23,6 +23,8 @@ final class GeceUfkuView: ScreenSaverView {
     }
 
     override func animateOneFrame() {
+        // 10 Kasım 09:05: saygı duruşu; her şey bir dakika durur.
+        if Takvim1923.saygiDurusu() { setNeedsDisplay(bounds); return }
         faz += 0.02
         for i in cizgiler.indices {
             cizgiler[i].y += cizgiler[i].hiz
@@ -46,9 +48,13 @@ final class GeceUfkuView: ScreenSaverView {
             ctx.strokePath()
         }
         // hilalin etrafında nefes alan parıltı (duvar kağıdındaki konum: x %70, y %43.5)
-        let merkez = CGPoint(x: b.width * 0.70, y: b.height * (1 - 0.435))
+        let oz = Takvim1923.ozelGun()
+        let sade = oz?.tur == .anma || Takvim1923.saygiDurusu()
+        let merkez = CGPoint(x: b.width * 0.70 - b.height * 0.176 * CGFloat(AyYildizOran.ortaKayma), y: b.height * (1 - 0.435))
         let r = b.height * 0.176 * (2.1 + 0.15 * CGFloat(Foundation.sin(Double(faz))))
-        let renkler = [NSColor(Anduv1923.al()).withAlphaComponent(0.28 + 0.12 * CGFloat(Foundation.sin(Double(faz)))).cgColor, NSColor.clear.cgColor] as CFArray
+        let parilti = oz?.tur == .milli ? NSColor(Anduv1923.altin()) : NSColor(Anduv1923.al())
+        let guc: CGFloat = sade ? 0 : 0.28 + 0.12 * CGFloat(Foundation.sin(Double(faz)))
+        let renkler = [parilti.withAlphaComponent(guc).cgColor, NSColor.clear.cgColor] as CFArray
         if let grad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: renkler, locations: [0, 1]) {
             ctx.drawRadialGradient(grad, startCenter: merkez, startRadius: 0, endCenter: merkez, endRadius: r, options: [])
         }
@@ -61,7 +67,8 @@ final class GeceUfkuView: ScreenSaverView {
         ])
         let s = yazi.size()
         yazi.draw(at: CGPoint(x: b.width * 0.08, y: b.height * 0.12 + s.height * 0.35))
-        let imza = NSAttributedString(string: "Bir Mr. Anduv! yapımıdır.  ·  1923", attributes: [
+        let gunAdi = oz.map { "  ·  " + $0.tr } ?? ""
+        let imza = NSAttributedString(string: "Bir Mr. Anduv! yapımıdır.  ·  1923" + gunAdi, attributes: [
             .font: NSFont.systemFont(ofSize: boy * 0.16, weight: .semibold),
             .foregroundColor: NSColor(Anduv1923.murekkepSoluk()),
         ])

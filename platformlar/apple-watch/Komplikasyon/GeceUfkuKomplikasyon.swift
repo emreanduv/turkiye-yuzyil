@@ -34,14 +34,14 @@ struct KomplikasyonGorunumu: View {
             ZStack {
                 AccessoryWidgetBackground()
                 VStack(spacing: 0) {
-                    HilalYildiz().frame(width: 18, height: 18)
+                    HilalYildiz(renk: Takvim1923.ozelGun(g.date)?.tur == .anma ? .gray : Anduv1923.al()).frame(width: 25, height: 18)
                     Text("\(g.kalan)").font(.system(size: 16, weight: .bold).width(.condensed)).monospacedDigit()
                     Text("29.10").font(.system(size: 8, weight: .semibold)).opacity(0.75)
                 }
             }
             .widgetAccentable()
         case .accessoryCorner:
-            HilalYildiz()
+            HilalYildiz(renk: Takvim1923.ozelGun(g.date)?.tur == .anma ? .gray : Anduv1923.al())
                 .padding(6)
                 .widgetLabel {
                     Gauge(value: g.oran) { Text("1923") }
@@ -51,7 +51,7 @@ struct KomplikasyonGorunumu: View {
             Text("★ 1923 · \(g.kalan) \(dil.metin(.gun)) \(dil.metin(.bayram))")
         default: // accessoryRectangular
             HStack(spacing: 8) {
-                HilalYildiz().frame(width: 30, height: 30)
+                HilalYildiz(renk: Takvim1923.ozelGun(g.date)?.tur == .anma ? .gray : Anduv1923.al()).frame(width: 42, height: 30)
                 VStack(alignment: .leading, spacing: 0) {
                     Text("\(g.kalan) \(dil.metin(.gun))")
                         .font(.system(size: 20, weight: .bold).width(.condensed))

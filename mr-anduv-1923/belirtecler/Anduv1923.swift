@@ -14,8 +14,8 @@ public enum Anduv1923 {
     public static func cizgi(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 0.1804, green: 0.2471, blue: 0.4471) : Color(red: 0.8039, green: 0.8275, blue: 0.8784) }
     /// Kimlik rengi — kaynak duvar kağıdının gece laciverti. Büyük alanlar, kapaklar, saat kadranı zemini. Üstünde metin: murekkep-ters.
     public static func lacivert(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 0.1176, green: 0.1647, blue: 0.3098) : Color(red: 0.1176, green: 0.1647, blue: 0.3098) }
-    /// Kimlik rengi — bayrak kırmızısı. Birincil buton, canlı skor, aktif sekme çizgisi. Üstünde metin: al-ustu (4.8:1 / 5.9:1).
-    public static func al(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 0.8902, green: 0.0235, blue: 0.0745) : Color(red: 0.7843, green: 0.0627, blue: 0.1804) }
+    /// Kimlik rengi — Türk bayrağının resmî kırmızısı (#E30A17). Birincil buton, canlı skor, aktif sekme çizgisi, hilal-yıldız. Üstünde metin: al-ustu.
+    public static func al(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 0.8902, green: 0.0392, blue: 0.0902) : Color(red: 0.7843, green: 0.0627, blue: 0.1804) }
     /// Al ve bordo dolguların üstündeki metin ve ikon.
     public static func alUstu(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 1.0000, green: 1.0000, blue: 1.0000) : Color(red: 1.0000, green: 1.0000, blue: 1.0000) }
     /// Kırmızı METİN (yenilgi, hata, kırmızı kart) panel üstünde; gece 5.6:1, gün 5.9:1.

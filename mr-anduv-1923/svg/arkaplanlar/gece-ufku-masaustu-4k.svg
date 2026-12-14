@@ -2,7 +2,7 @@
 <defs>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1428"/><stop offset=".55" stop-color="#1E2A4F"/><stop offset="1" stop-color="#3A1B33"/></linearGradient>
 <radialGradient id="glowR" cx=".85" cy=".92" r=".75"><stop offset="0" stop-color="#E30613" stop-opacity=".75"/><stop offset=".45" stop-color="#A11E2F" stop-opacity=".35"/><stop offset="1" stop-color="#A11E2F" stop-opacity="0"/></radialGradient>
-<radialGradient id="glowC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E30613" stop-opacity=".55"/><stop offset="1" stop-color="#E30613" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E30A17" stop-opacity=".55"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>
 <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="25.9"/></filter>
 <pattern id="dots" width="64.8" height="64.8" patternUnits="userSpaceOnUse"><circle cx="32.4" cy="32.4" r="3.46" fill="#fff" fill-opacity="0.1"/></pattern>
 </defs>
@@ -61,13 +61,15 @@
 <circle cx="2688.0" cy="939.6" r="703.3" fill="none" stroke="#fff" stroke-opacity="0.07" stroke-width="4.32"/>
 <circle cx="2688.0" cy="939.6" r="836.4" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="4.32"/>
 <path d="M 2098.8 939.6 A 589.2 589.2 0 0 1 2688.0 350.4" fill="none" stroke="#27AFD9" stroke-opacity=".55" stroke-width="8.64" stroke-linecap="round"/>
-<g filter="url(#blur)" opacity=".7"><mask id="m1"><circle cx="2688.0" cy="939.6" r="380.2" fill="#fff"/><circle cx="2783.05" cy="939.6" r="304.16" fill="#000"/></mask>
-<circle cx="2688.0" cy="939.6" r="380.2" fill="#E30613" mask="url(#m1)"/></g>
-<mask id="m2"><circle cx="2688.0" cy="939.6" r="380.2" fill="#fff"/><circle cx="2783.05" cy="939.6" r="304.16" fill="#000"/></mask>
-<circle cx="2688.0" cy="939.6" r="380.2" fill="#E30613" mask="url(#m2)"/>
-<polygon points="3014.09,910.23 2958.23,950.82 2979.56,1016.49 2923.70,975.91 2867.84,1016.49 2889.17,950.82 2833.31,910.23 2902.36,910.23 2923.70,844.56 2945.04,910.23" fill="#E30613" filter="url(#blur)" opacity=".8"/>
-<polygon points="3014.09,910.23 2958.23,950.82 2979.56,1016.49 2923.70,975.91 2867.84,1016.49 2889.17,950.82 2833.31,910.23 2902.36,910.23 2923.70,844.56 2945.04,910.23" fill="#fff"/>
-<path d="M 2319.2 1015.6 A 380.2 380.2 0 0 1 2764.0 567.0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6.48" stroke-linecap="round"/>
+<g filter="url(#blur)" opacity=".7"><mask id="m1"><circle cx="2537.5" cy="939.6" r="380.2" fill="#fff"/><circle cx="2632.55" cy="939.6" r="304.16" fill="#000"/></mask>
+
+<circle cx="2537.5" cy="939.6" r="380.2" fill="#E30A17" mask="url(#m1)"/></g>
+<mask id="m2"><circle cx="2537.5" cy="939.6" r="380.2" fill="#fff"/><circle cx="2632.55" cy="939.6" r="304.16" fill="#000"/></mask>
+
+<circle cx="2537.5" cy="939.6" r="380.2" fill="#E30A17" mask="url(#m2)"/>
+<polygon points="2838.51,939.60 2969.84,896.92 2969.85,758.82 3051.02,870.54 3182.36,827.87 3101.20,939.60 3182.36,1051.33 3051.02,1008.66 2969.85,1120.38 2969.84,982.28" fill="#E30A17" filter="url(#blur)" opacity=".8"/>
+<polygon points="2838.51,939.60 2969.84,896.92 2969.85,758.82 3051.02,870.54 3182.36,827.87 3101.20,939.60 3182.36,1051.33 3051.02,1008.66 2969.85,1120.38 2969.84,982.28" fill="#fff"/>
+<path d="M 2168.8 1015.6 A 380.2 380.2 0 0 1 2613.6 567.0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6.48" stroke-linecap="round"/>
 </g>
 <text x="1920.0" y="2008.8" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="842.4" fill="#fff" fill-opacity="0.07" letter-spacing="16.8">1923</text>
 </svg>

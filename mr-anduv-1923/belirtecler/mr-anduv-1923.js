@@ -11,7 +11,7 @@ export const Anduv1923 = {
       "panel-ust": "#22305A",
       "cizgi": "#2E3F72",
       "lacivert": "#1E2A4F",
-      "al": "#E30613",
+      "al": "#E30A17",
       "al-ustu": "#FFFFFF",
       "al-metin": "#FF6B6B",
       "bordo": "#A11E2F",

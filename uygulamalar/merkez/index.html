@@ -9,7 +9,7 @@
    PICTURE: üstte Gece Ufku sahnesi + 29 Ekim sayacı; altta panel listeleri
    COLOUR and TYPE: Mr. Anduv! 1923 belirteçleri; Barlow Condensed / Inter / JetBrains Mono
    LAYOUT: tek sütun, alt sekme çubuğu (konumunu korur), 720px üstünde iki sütun */
-:root{--zemin:#0E1428;--panel:#182241;--ust:#22305A;--cizgi:#2E3F72;--lac:#1E2A4F;--al:#E30613;--alm:#FF6B6B;--bordo:#A11E2F;--gok:#27AFD9;--altin:#FFCC00;--yesil:#3CC79B;--ink:#F2F4F8;--sol:#A9B3CC;color-scheme:dark}
+:root{--zemin:#0E1428;--panel:#182241;--ust:#22305A;--cizgi:#2E3F72;--lac:#1E2A4F;--al:#E30A17;--alm:#FF6B6B;--bordo:#A11E2F;--gok:#27AFD9;--altin:#FFCC00;--yesil:#3CC79B;--ink:#F2F4F8;--sol:#A9B3CC;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--zemin);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
 a{color:var(--gok)}
@@ -61,7 +61,7 @@ nav.sekme button.on{color:var(--ink);background:var(--panel);border-bottom-color
 nav.sekme button:focus-visible{outline:2px solid var(--gok);outline-offset:-2px}
 .imza-yer{display:flex;justify-content:center;margin:8px 0 4px}
 .bayram-serit{display:none}
-html[data-bayram] .bayram-serit{display:block;text-align:center;padding:7px;font:700 13px/1.2 Inter,sans-serif;background:linear-gradient(90deg,#A11E2F,#E30613 50%,#A11E2F);color:#fff;box-shadow:inset 0 -2px 0 #FFCC00}
+html[data-bayram] .bayram-serit{display:block;text-align:center;padding:7px;font:700 13px/1.2 Inter,sans-serif;background:linear-gradient(90deg,#A11E2F,#E30A17 50%,#A11E2F);color:#fff;box-shadow:inset 0 -2px 0 #FFCC00}
 html[data-bayram-tur="dini"] .bayram-serit{background:linear-gradient(90deg,#14321f,#1d4d36 50%,#14321f)}
 html[data-bayram-tur="anma"] .bayram-serit,html[data-bayram-tur="ay"] .bayram-serit{background:#121A33;color:#C9D1E3;box-shadow:none}
 @media(min-width:760px){.cift{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}}
@@ -80,7 +80,7 @@ html[data-bayram-tur="anma"] .bayram-serit,html[data-bayram-tur="ay"] .bayram-se
 .ao-dil{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px;border-radius:8px;border:1px solid #2E3F72;background:rgba(14,20,40,.55);color:#F2F4F8;font:500 14px/1.2 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
 .ao-dil:hover{border-color:#27AFD9}
 .ao-dil:focus-visible{outline:2px solid #27AFD9;outline-offset:2px}
-.ao-secili{border-color:#E30613;box-shadow:inset 0 0 0 1px #E30613}
+.ao-secili{border-color:#E30A17;box-shadow:inset 0 0 0 1px #E30A17}
 .ao-kod{font:700 11px/1 "JetBrains Mono",ui-monospace,monospace;color:#27AFD9}
 .ao-imza{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.3px;color:#A9B3CC}
 .ao-imza b{color:#FF6B6B}
@@ -95,15 +95,17 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
 <header class="sahne">
   <div class="ust"><svg viewBox="0 0 256 256" aria-hidden="true">
 <defs><radialGradient id="bg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient>
-<radialGradient id="gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30613" stop-opacity=".55"/><stop offset="1" stop-color="#E30613" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30A17" stop-opacity=".55"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>
 <filter id="b"><feGaussianBlur stdDeviation="5"/></filter></defs>
 <rect width="256" height="256" rx="56" fill="url(#bg)"/><rect width="256" height="256" rx="56" fill="url(#gl)"/>
 <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-<circle cx="120" cy="112" r="78" fill="none" stroke="#27AFD9" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="80 410" stroke-linecap="round" transform="rotate(170 120 112)"/>
-<g filter="url(#b)" opacity=".75"><mask id="l1"><circle cx="112" cy="112" r="58" fill="#fff"/><circle cx="126.5" cy="112" r="46.400000000000006" fill="#000"/></mask>
-<circle cx="112" cy="112" r="58" fill="#E30613" mask="url(#l1)"/></g><mask id="l2"><circle cx="112" cy="112" r="58" fill="#fff"/><circle cx="126.5" cy="112" r="46.400000000000006" fill="#000"/></mask>
-<circle cx="112" cy="112" r="58" fill="#E30613" mask="url(#l2)"/>
-<polygon points="161.75,107.52 153.23,113.71 156.48,123.73 147.96,117.54 139.44,123.73 142.69,113.71 134.17,107.52 144.70,107.52 147.96,97.50 151.22,107.52" fill="#fff"/>
+<circle cx="120" cy="112" r="78" fill="none" stroke="#27AFD9" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="80 410" stroke-linecap="round" transform="rotate(170 128 112)"/>
+<g filter="url(#b)" opacity=".75"><mask id="l1"><circle cx="108.2" cy="112" r="50" fill="#fff"/><circle cx="120.7" cy="112" r="40.0" fill="#000"/></mask>
+
+<circle cx="108.2" cy="112" r="50" fill="#E30A17" mask="url(#l1)"/></g><mask id="l2"><circle cx="108.2" cy="112" r="50" fill="#fff"/><circle cx="120.7" cy="112" r="40.0" fill="#000"/></mask>
+
+<circle cx="108.2" cy="112" r="50" fill="#E30A17" mask="url(#l2)"/>
+<polygon points="147.80,112.00 165.07,106.39 165.07,88.22 175.75,102.92 193.02,97.31 182.35,112.00 193.02,126.69 175.75,121.08 165.07,135.78 165.07,117.61" fill="#fff"/>
 <text x="128" y="222" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Helvetica, sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#FFCC00">1923</text>
 </svg>
 <div><h1>Mr. Anduv<b>!</b> Merkez</h1><p id="altbaslik">Temalar, oyunlar ve saatler tek yerde</p></div></div>
@@ -119,7 +121,7 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
 <nav class="sekme" id="sekme" role="tablist"></nav>
 <script>/* Mr. Anduv! ortak modül — açılış mührü, dil sorusu, imza ve bayram modu.
    Tek dosya, bağımlılık yok. Kullanım:
-     <link rel="stylesheet" href="anduv-ortak.css"><script src="anduv-ortak.js"><\/script>
+     <link rel="stylesheet" href="anduv-ortak.css"> + <script src="anduv-ortak.js"> (betik etiketi)
      AnduvOrtak.acilis({ diller: ["tr","en"] }).then(dil => oyunuBaslat(dil));
      AnduvOrtak.imza(document.querySelector("#ana-ekran"));
      const b = AnduvOrtak.bayram(); // { anahtar, ad, tur } ya da null
@@ -137,11 +139,11 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
 
   var MUHUR = '<svg viewBox="0 0 256 256" width="128" height="128" aria-hidden="true"><defs>' +
     '<radialGradient id="ao-bg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient>' +
-    '<radialGradient id="ao-gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30613" stop-opacity=".55"/><stop offset="1" stop-color="#E30613" stop-opacity="0"/></radialGradient>' +
-    '<mask id="ao-h"><circle cx="112" cy="112" r="58" fill="#fff"/><circle cx="126.5" cy="112" r="46.4" fill="#000"/></mask></defs>' +
+    '<radialGradient id="ao-gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30A17" stop-opacity=".55"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>' +
+    '<mask id="ao-h"><circle cx="108.2" cy="112" r="50" fill="#fff"/><circle cx="120.7" cy="112" r="40" fill="#000"/></mask></defs>' +
     '<rect width="256" height="256" rx="56" fill="url(#ao-bg)"/><rect width="256" height="256" rx="56" fill="url(#ao-gl)"/>' +
-    '<circle class="ao-hilal" cx="112" cy="112" r="58" fill="#E30613" mask="url(#ao-h)"/>' +
-    '<polygon points="148.0,107.5 151.4,117.4 161.8,117.6 153.5,123.9 156.5,133.9 148.0,127.9 139.5,133.9 142.5,123.9 134.2,117.6 144.6,117.4" fill="#fff" transform="translate(0,-10)"/>' +
+    '<circle class="ao-hilal" cx="108.2" cy="112" r="50" fill="#E30A17" mask="url(#ao-h)"/>' +
+    '<polygon points="147.8,112.0 165.1,106.4 165.1,88.2 175.7,102.9 193.0,97.3 182.3,112.0 193.0,126.7 175.7,121.1 165.1,135.8 165.1,117.6" fill="#fff"/>' +
     '<text x="128" y="222" text-anchor="middle" font-family="\'Barlow Condensed\',\'Arial Narrow\',sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#FFCC00">1923</text></svg>';
 
   function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstChild; }
@@ -187,6 +189,9 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
 
   // ---- Bayram takvimi ----
   var MILLI = {
+    "03-12": { anahtar: "12-mart", tur: "anma", ad: { tr: "İstiklal Marşı'nın Kabulü", en: "Adoption of the National Anthem" } },
+    "03-18": { anahtar: "18-mart", tur: "anma", ad: { tr: "Çanakkale Zaferi ve Şehitleri Anma Günü", en: "Çanakkale Victory and Martyrs' Day" } },
+    "07-15": { anahtar: "15-temmuz", tur: "anma", ad: { tr: "Demokrasi ve Millî Birlik Günü", en: "Democracy and National Unity Day" } },
     "04-23": { anahtar: "23-nisan", ad: { tr: "Ulusal Egemenlik ve Çocuk Bayramı", en: "National Sovereignty and Children's Day" } },
     "05-19": { anahtar: "19-mayis", ad: { tr: "Atatürk'ü Anma, Gençlik ve Spor Bayramı", en: "Commemoration of Atatürk, Youth and Sports Day" } },
     "08-30": { anahtar: "30-agustos", ad: { tr: "Zafer Bayramı", en: "Victory Day" } },
@@ -217,7 +222,7 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
     if (y.ay === 9 && y.gun === 27) return { anahtar: "kadir-gecesi", ad: { tr: "Kadir Gecesi", en: "Laylat al-Qadr" } };
     // Regaib: Recep ayının ilk cumasından önceki perşembe gecesi
     if (y.ay === 7 && y.gun <= 7 && gunEkle(t, 1).getDay() === 5) return { anahtar: "regaib-kandili", ad: { tr: "Regaib Kandili", en: "Raghaib night" } };
-    if (h.ay === 9) return { anahtar: "ramazan", tur: "ay", ad: { tr: "Ramazan", en: "Ramadan" } };
+    if (h.ay === 9) return { anahtar: "ramazan", tur: "ay", gun: h.gun, ad: { tr: "Ramazan'ın " + h.gun + ". günü", en: "Ramadan, day " + h.gun } };
     return null;
   }
   function ikiHane(n) { return (n < 10 ? "0" : "") + n; }
@@ -240,6 +245,12 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
     else { h.removeAttribute("data-bayram"); h.removeAttribute("data-bayram-tur"); }
     return b;
   }
+  /** 10 Kasım 09:05–09:06 (Türkiye saati): saygı duruşu dakikası. Oyunlar bu dakikada sesi kısar, animasyonu durdurur. */
+  function saygiDurusu(t) {
+    t = t || new Date();
+    var ist = new Date(t.toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+    return ist.getMonth() === 10 && ist.getDate() === 10 && ist.getHours() === 9 && ist.getMinutes() === 5;
+  }
   /** 29 Ekim'e kalan gün (bugün 29 Ekim ise 0). */
   function bayramaKalanGun(t) {
     t = t || new Date();
@@ -250,7 +261,7 @@ html[data-bayram-tur="anma"] .ao-imza b{color:#A9B3CC}
     return Math.round((hedef - bugun) / 86400000);
   }
 
-  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, diller: DILLER, surum: "1.0.0" };
+  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, saygiDurusu: saygiDurusu, diller: DILLER, surum: "1.1.0" };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else kok.AnduvOrtak = api;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>

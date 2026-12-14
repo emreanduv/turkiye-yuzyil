@@ -1,23 +1,30 @@
 import SwiftUI
 
-/// Bayrak oranlarına yakın hilal (iç daire %80, sağa %20 kaydırılmış; çift-tek dolgu).
+/// Resmî Türk Bayrağı oranları (2893 sayılı Kanun ve Tüzüğü), R = dış çember yarıçapı = bayrak eninin 1/4'ü:
+/// iç çember yarıçapı 0.8R, merkezi uçum yönüne 0.25R kaymış; yıldızın çevrel çemberi yarıçapı 0.5R,
+/// merkezi dış çember merkezinden 1.2917R uzakta, bir ucu hilale bakar. Toplam genişlik 2.7917R.
+enum AyYildizOran {
+    static let icYaricap = 0.8, icKayma = 0.25, yildizKayma = 1.2917, yildizYaricap = 0.5
+    static let genislik = 2.7917, ortaKayma = 0.3958
+}
+
+/// Hilal: dış daire eksi iç daire (iç daire dışarı taşan kısmıyla birlikte çıkarılır).
 struct Hilal: Shape {
     func path(in r: CGRect) -> Path {
         let R = min(r.width, r.height) / 2
         let c = CGPoint(x: r.midX, y: r.midY)
-        var p = Path()
-        p.addEllipse(in: CGRect(x: c.x - R, y: c.y - R, width: 2 * R, height: 2 * R))
-        let ri = R * 0.8, cx = c.x + R * 0.2
-        p.addEllipse(in: CGRect(x: cx - ri, y: c.y - ri, width: 2 * ri, height: 2 * ri))
-        return p
+        let dis = Path(ellipseIn: CGRect(x: c.x - R, y: c.y - R, width: 2 * R, height: 2 * R))
+        let ri = R * AyYildizOran.icYaricap, cx = c.x + R * AyYildizOran.icKayma
+        let ic = Path(ellipseIn: CGRect(x: cx - ri, y: c.y - ri, width: 2 * ri, height: 2 * ri))
+        return dis.subtracting(ic)
     }
 }
 
-/// Beş köşeli yıldız.
+/// Beş köşeli yıldız; varsayılan yönde bir ucu sola (hilale) bakar.
 struct Yildiz: Shape {
-    var donus: Double = -18
+    var donus: Double = 180
     func path(in r: CGRect) -> Path {
-        let R = min(r.width, r.height) / 2, ic = R * 0.382
+        let R = min(r.width, r.height) / 2, ic = R * 0.381966
         let c = CGPoint(x: r.midX, y: r.midY)
         var p = Path()
         for i in 0..<10 {
@@ -31,18 +38,22 @@ struct Yildiz: Shape {
     }
 }
 
-/// Hilal + yıldız rozeti.
+/// Hilal + yıldız, resmî oranlarla ve verilen alana ortalanmış.
 struct HilalYildiz: View {
     var renk: Color = Anduv1923.al()
+    var yildizRengi: Color = .white
     var body: some View {
         GeometryReader { g in
-            let s = min(g.size.width, g.size.height)
-            ZStack {
-                Hilal().fill(renk, style: FillStyle(eoFill: true))
-                    .frame(width: s, height: s)
-                Yildiz().fill(.white)
-                    .frame(width: s * 0.25, height: s * 0.25)
-                    .offset(x: s * 0.31)
+            let R = min(g.size.width / AyYildizOran.genislik, g.size.height / 2)
+            let ox = g.size.width / 2 - R * AyYildizOran.ortaKayma
+            let oy = g.size.height / 2
+            ZStack(alignment: .topLeading) {
+                Hilal().fill(renk)
+                    .frame(width: 2 * R, height: 2 * R)
+                    .position(x: ox, y: oy)
+                Yildiz().fill(yildizRengi)
+                    .frame(width: R, height: R)
+                    .position(x: ox + R * AyYildizOran.yildizKayma, y: oy)
             }
             .frame(width: g.size.width, height: g.size.height)
         }
@@ -68,6 +79,63 @@ enum Takvim1923 {
     static func yilOrani(_ simdi: Date = .now, _ cal: Calendar = .current) -> Double {
         guard let aralik = cal.dateInterval(of: .year, for: simdi) else { return 0 }
         return simdi.timeIntervalSince(aralik.start) / aralik.duration
+    }
+}
+
+/// Özel günler: millî bayramlar, anma günleri ve dinî günler.
+/// Millî günler Türkiye saatine göre; dinî günler Ümmü'l-Kurâ takvimiyle hesaplanır (Diyanet takvimiyle ±1 gün fark olabilir).
+/// Saygı kuralı: bayramda altın vurgu, anma gününde sade ve sessiz görünüm; dinî günlerde yalnız yazı ve ışık, hiçbir tasvir yok.
+struct OzelGun: Equatable {
+    enum Tur { case milli, anma, dini, ramazan }
+    let anahtar: String, tr: String, en: String, tur: Tur
+    func ad(_ dil: Dil) -> String { dil == .tr || dil == .az ? tr : en }
+}
+
+extension Takvim1923 {
+    private static var istanbul: Calendar {
+        var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "Europe/Istanbul")!; return c
+    }
+    private static let milli: [String: OzelGun] = [
+        "03-12": OzelGun(anahtar: "12-mart", tr: "İstiklal Marşı'nın Kabulü", en: "Adoption of the National Anthem", tur: .anma),
+        "03-18": OzelGun(anahtar: "18-mart", tr: "Çanakkale Zaferi ve Şehitleri Anma Günü", en: "Çanakkale Victory and Martyrs' Day", tur: .anma),
+        "04-23": OzelGun(anahtar: "23-nisan", tr: "Ulusal Egemenlik ve Çocuk Bayramı", en: "National Sovereignty and Children's Day", tur: .milli),
+        "05-19": OzelGun(anahtar: "19-mayis", tr: "Atatürk'ü Anma, Gençlik ve Spor Bayramı", en: "Commemoration of Atatürk, Youth and Sports Day", tur: .milli),
+        "07-15": OzelGun(anahtar: "15-temmuz", tr: "Demokrasi ve Millî Birlik Günü", en: "Democracy and National Unity Day", tur: .anma),
+        "08-30": OzelGun(anahtar: "30-agustos", tr: "Zafer Bayramı", en: "Victory Day", tur: .milli),
+        "10-28": OzelGun(anahtar: "29-ekim-arife", tr: "Cumhuriyet Bayramı arifesi", en: "Republic Day eve", tur: .milli),
+        "10-29": OzelGun(anahtar: "29-ekim", tr: "Cumhuriyet Bayramı", en: "Republic Day", tur: .milli),
+        "11-10": OzelGun(anahtar: "10-kasim", tr: "Atatürk'ü Anma Günü", en: "Atatürk Memorial Day", tur: .anma),
+    ]
+
+    /// Bugünün özel günü (yoksa nil). Millî günler dinî günlerden önce gelir.
+    static func ozelGun(_ simdi: Date = .now) -> OzelGun? {
+        let c = istanbul
+        let ay = c.component(.month, from: simdi), gun = c.component(.day, from: simdi)
+        if let m = milli[String(format: "%02d-%02d", ay, gun)] { return m }
+        var h = Calendar(identifier: .islamicUmmAlQura); h.timeZone = c.timeZone
+        let b = h.dateComponents([.month, .day], from: simdi)
+        let y = h.dateComponents([.month, .day], from: simdi.addingTimeInterval(86_400))
+        guard let ha = b.month, let hg = b.day, let ya = y.month, let yg = y.day else { return nil }
+        if ha == 10 && hg <= 3 { return OzelGun(anahtar: "ramazan-bayrami", tr: "Ramazan Bayramı", en: "Eid al-Fitr", tur: .dini) }
+        if ha == 12 && (10...13).contains(hg) { return OzelGun(anahtar: "kurban-bayrami", tr: "Kurban Bayramı", en: "Eid al-Adha", tur: .dini) }
+        if ha == 9 && ya == 10 { return OzelGun(anahtar: "ramazan-arife", tr: "Ramazan Bayramı arifesi", en: "Eid al-Fitr eve", tur: .dini) }
+        if ha == 12 && hg == 9 { return OzelGun(anahtar: "kurban-arife", tr: "Kurban Bayramı arifesi", en: "Eid al-Adha eve", tur: .dini) }
+        if ya == 3 && yg == 12 { return OzelGun(anahtar: "mevlid", tr: "Mevlid Kandili", en: "Mawlid night", tur: .dini) }
+        if ya == 7 && yg == 27 { return OzelGun(anahtar: "mirac", tr: "Miraç Kandili", en: "Isra and Mi'raj night", tur: .dini) }
+        if ya == 8 && yg == 15 { return OzelGun(anahtar: "berat", tr: "Berat Kandili", en: "Bara'at night", tur: .dini) }
+        if ya == 9 && yg == 27 { return OzelGun(anahtar: "kadir", tr: "Kadir Gecesi", en: "Laylat al-Qadr", tur: .dini) }
+        if ya == 7 && yg <= 7 && c.component(.weekday, from: simdi.addingTimeInterval(86_400)) == 6 {
+            return OzelGun(anahtar: "regaib", tr: "Regaib Kandili", en: "Raghaib night", tur: .dini)
+        }
+        if ha == 9 { return OzelGun(anahtar: "ramazan", tr: "Ramazan'ın \(hg). günü", en: "Ramadan, day \(hg)", tur: .ramazan) }
+        return nil
+    }
+
+    /// 10 Kasım 09:05–09:06 (Türkiye saati): saygı duruşu dakikası.
+    static func saygiDurusu(_ simdi: Date = .now) -> Bool {
+        let c = istanbul
+        let p = c.dateComponents([.month, .day, .hour, .minute], from: simdi)
+        return p.month == 11 && p.day == 10 && p.hour == 9 && p.minute == 5
     }
 }
 

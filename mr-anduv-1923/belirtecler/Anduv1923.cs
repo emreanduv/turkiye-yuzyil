@@ -16,8 +16,8 @@ namespace MrAnduv.Tasarim
         public static Color Cizgi(Tema t = Tema.Gece) => t == Tema.Gece ? new Color32(46, 63, 114, 255) : new Color32(205, 211, 224, 255);
         /// <summary>Kimlik rengi — kaynak duvar kağıdının gece laciverti. Büyük alanlar, kapaklar, saat kadranı zemini. Üstünde metin: murekkep-ters.</summary>
         public static Color Lacivert(Tema t = Tema.Gece) => t == Tema.Gece ? new Color32(30, 42, 79, 255) : new Color32(30, 42, 79, 255);
-        /// <summary>Kimlik rengi — bayrak kırmızısı. Birincil buton, canlı skor, aktif sekme çizgisi. Üstünde metin: al-ustu (4.8:1 / 5.9:1).</summary>
-        public static Color Al(Tema t = Tema.Gece) => t == Tema.Gece ? new Color32(227, 6, 19, 255) : new Color32(200, 16, 46, 255);
+        /// <summary>Kimlik rengi — Türk bayrağının resmî kırmızısı (#E30A17). Birincil buton, canlı skor, aktif sekme çizgisi, hilal-yıldız. Üstünde metin: al-ustu.</summary>
+        public static Color Al(Tema t = Tema.Gece) => t == Tema.Gece ? new Color32(227, 10, 23, 255) : new Color32(200, 16, 46, 255);
         /// <summary>Al ve bordo dolguların üstündeki metin ve ikon.</summary>
         public static Color AlUstu(Tema t = Tema.Gece) => t == Tema.Gece ? new Color32(255, 255, 255, 255) : new Color32(255, 255, 255, 255);
         /// <summary>Kırmızı METİN (yenilgi, hata, kırmızı kart) panel üstünde; gece 5.6:1, gün 5.9:1.</summary>

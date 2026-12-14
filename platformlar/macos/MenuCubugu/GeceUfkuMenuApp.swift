@@ -8,7 +8,7 @@ struct GeceUfkuMenuApp: App {
         MenuBarExtra {
             MenuIcerik()
         } label: {
-            Text("☾ \(sayac.kalan)")
+            Text(sayac.saygi ? "☾ 09:05" : "☾ \(sayac.kalan)")
         }
         .menuBarExtraStyle(.window)
     }
@@ -46,13 +46,19 @@ struct MenuIcerik: View {
                     }.buttonStyle(.plain)
                 }
             } else if let dil {
+                let oz = Takvim1923.ozelGun()
                 HStack(spacing: 10) {
-                    HilalYildiz().frame(width: 34, height: 34)
+                    HilalYildiz(renk: oz?.tur == .anma ? Anduv1923.murekkepSoluk(t) : Anduv1923.al(t)).frame(width: 48, height: 34)
                     VStack(alignment: .leading) {
                         Text("\(Takvim1923.bayramaKalanGun()) \(dil.metin(.gun))")
                             .font(.system(size: 22, weight: .bold).width(.condensed))
                         Text(dil.metin(.bayram)).font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
                     }
+                }
+                if let oz {
+                    Text(oz.ad(dil))
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(oz.tur == .milli ? Anduv1923.altin(t) : oz.tur == .anma ? Anduv1923.murekkepSoluk(t) : Anduv1923.yesil(t))
                 }
                 Divider()
                 Picker("", selection: $gorunum) {
@@ -137,10 +143,12 @@ struct MenuDugme: ButtonStyle {
 }
 
 /// Menü çubuğundaki 29 Ekim sayacı: gün değişince, Mac uyanınca ve her 10 dakikada bir yenilenir
-/// (yalnızca açılışta hesaplanırsa Mac kapanmadığı sürece aynı sayıda kalıyordu).
+/// (yalnızca açılışta hesaplanırsa Mac kapanmadığı sürece aynı sayıda kalıyordu). Yarım dakikada bir bakılır ki saygı duruşu dakikası kaçmasın.
 @MainActor
 final class GunSayaci: ObservableObject {
     @Published private(set) var kalan = Takvim1923.bayramaKalanGun()
+    /// 10 Kasım 09:05 saygı duruşu dakikası.
+    @Published private(set) var saygi = Takvim1923.saygiDurusu()
     private var gozlemciler: [NSObjectProtocol] = []
     private var zamanlayici: Timer?
 
@@ -155,7 +163,7 @@ final class GunSayaci: ObservableObject {
         gozlemciler.append(NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.guncelle() }
         })
-        zamanlayici = Timer.scheduledTimer(withTimeInterval: 600, repeats: true) { [weak self] _ in
+        zamanlayici = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.guncelle() }
         }
     }
@@ -163,5 +171,7 @@ final class GunSayaci: ObservableObject {
     func guncelle() {
         let yeni = Takvim1923.bayramaKalanGun()
         if yeni != kalan { kalan = yeni }
+        let s = Takvim1923.saygiDurusu()
+        if s != saygi { saygi = s }
     }
 }
