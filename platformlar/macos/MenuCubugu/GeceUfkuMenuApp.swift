@@ -54,7 +54,7 @@ struct MenuIcerik: View {
                     HilalYildiz(renk: oz?.tur == .anma ? Anduv1923.murekkepSoluk(t) : Anduv1923.al(t)).frame(width: 48, height: 34)
                     VStack(alignment: .leading) {
                         if let b = bugunku {
-                            Text(dil == .tr ? "Bugün" : "Today").font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
+                            Text(dil.cevir("Bugün")).font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
                             Text(b.ad(dil)).font(.system(size: 18, weight: .bold).width(.condensed)).fixedSize(horizontal: false, vertical: true)
                         } else if let s = sira {
                             Text(dil.gun(s.kalan))
@@ -67,7 +67,7 @@ struct MenuIcerik: View {
                     satir(s.gun.ad(dil), dil.gun(s.kalan), t)
                 }
                 if bayramaKalan > 0, sira?.gun.anahtar != "29-ekim" || bugunku != nil {
-                    satir(dil == .tr ? "29 Ekim" : "29 October", dil.gun(bayramaKalan), t)
+                    satir(dil.cevir("29 Ekim"), dil.gun(bayramaKalan), t)
                 }
                 if let r = RamazanVakti.sayac() {
                     HStack {
@@ -75,7 +75,7 @@ struct MenuIcerik: View {
                             Text(dil.metin(r.tur == .iftar ? .iftar : .sahur))
                                 .font(.system(size: 13, weight: .semibold))
                             if RamazanVakti.istanbulda {
-                                Text(dil == .tr ? "İstanbul vakti" : "Istanbul time").font(.caption2).foregroundStyle(Anduv1923.murekkepSoluk(t))
+                                Text(dil.cevir("İstanbul vakti")).font(.caption2).foregroundStyle(Anduv1923.murekkepSoluk(t))
                             }
                         }
                         Spacer()
@@ -93,23 +93,23 @@ struct MenuIcerik: View {
                 }
                 Divider()
                 Picker("", selection: $gorunum) {
-                    Text(dil == .tr ? "Aydınlık" : "Light").tag("gun")
-                    Text(dil == .tr ? "Otomatik" : "Auto").tag("otomatik")
-                    Text(dil == .tr ? "Koyu" : "Dark").tag("gece")
+                    Text(dil.cevir("Aydınlık")).tag("gun")
+                    Text(dil.cevir("Otomatik")).tag("otomatik")
+                    Text(dil.cevir("Koyu")).tag("gece")
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 .onChange(of: gorunum) { _, yeni in
                     mesaj = TemaUygulayici.gorunumUygula(yeni) ? "✓" : "✗"
                 }
-                Button { temayiUygula(dil) } label: { Label(dil == .tr ? "Temayı uygula (hepsi)" : "Apply the whole theme", systemImage: "sparkles") }
+                Button { temayiUygula(dil) } label: { Label(dil.cevir("Temayı uygula (hepsi)"), systemImage: "sparkles") }
                     .buttonStyle(MenuDugme(birincil: true, t: t))
-                Button { klasorBoya() } label: { Label(dil == .tr ? "Klasörü Gece Ufku'ya boya…" : "Paint a folder…", systemImage: "folder") }
+                Button { klasorBoya() } label: { Label(dil.cevir("Klasörü Gece Ufku'ya boya…"), systemImage: "folder") }
                     .buttonStyle(MenuDugme(t: t))
                 HStack(spacing: 8) {
-                    Button { dilOnaylandi = false } label: { Label(dil == .tr ? "Dil" : "Language", systemImage: "globe") }
+                    Button { dilOnaylandi = false } label: { Label(dil.cevir("Dil"), systemImage: "globe") }
                         .buttonStyle(MenuDugme(t: t))
-                    Button { NSApp.terminate(nil) } label: { Label(dil == .tr ? "Çıkış" : "Quit", systemImage: "power") }
+                    Button { NSApp.terminate(nil) } label: { Label(dil.cevir("Çıkış"), systemImage: "power") }
                         .buttonStyle(MenuDugme(t: t))
                 }
                 if !mesaj.isEmpty { Text(mesaj).font(.caption).foregroundStyle(Anduv1923.gok(t)) }

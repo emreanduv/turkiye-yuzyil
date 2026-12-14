@@ -94,7 +94,18 @@ enum Takvim1923 {
 struct OzelGun: Equatable {
     enum Tur { case milli, anma, dini, ramazan }
     let anahtar: String, tr: String, en: String, tur: Tur
-    func ad(_ dil: Dil) -> String { dil == .tr || dil == .az ? tr : en }
+    func ad(_ dil: Dil) -> String {
+        switch dil {
+        case .tr: return tr
+        case .en: return en
+        default:
+            if anahtar == "ramazan", let n = Int(tr.filter(\.isNumber)) {
+                switch dil { case .az: return "Ramazan, \(n)-ci gün"; case .kk: return "Рамазан, \(n)-күн"; case .uz: return "Ramazon, \(n)-kun"; default: return "Ramadan, Tag \(n)" }
+            }
+            let c = dil.cevir(tr)
+            return c == tr ? en : c
+        }
+    }
 }
 
 extension Takvim1923 {
@@ -233,7 +244,10 @@ extension Takvim1923 {
 extension OzelGun {
     /// Menü çubuğuna sığan kısa ad
     func kisa(_ dil: Dil) -> String {
-        let tr = dil == .tr || dil == .az
+        if dil != .tr && dil != .en, let k = Dil.kisaSozluk[anahtar] {
+            switch dil { case .az: return k[0]; case .kk: return k[1]; case .uz: return k[2]; default: return k[3] }
+        }
+        let tr = dil == .tr
         switch anahtar {
         case "mirac": return tr ? "Miraç" : "Mi'raj"
         case "berat": return tr ? "Berat" : "Bara'at"
@@ -286,4 +300,73 @@ enum Dil: String, CaseIterable, Identifiable {
         return t[k]?[self] ?? t[k]?[.en] ?? ""
     }
     enum Anahtar { case gun, bayram, dilSec, iftar, sahur }
+}
+
+// MARK: - Altı dilde özel gün adları ve arayüz yazıları (az, kk, uz, de; tr ve en yerinde)
+extension Dil {
+    /// Türkçe metnin bu dildeki karşılığı (tablo: Turkce → [az, kk, uz, de, en]). Bulunamazsa Türkçe döner.
+    func cevir(_ tr: String) -> String {
+        if self == .tr { return tr }
+        // "Millî gün · Dinî gün" birleşik adlar parça parça çevrilir
+        if tr.contains(" · ") { return tr.components(separatedBy: " · ").map { cevir($0) }.joined(separator: " · ") }
+        guard let s = Dil.sozluk[tr] else { return tr }
+        switch self {
+        case .az: return s[0]; case .kk: return s[1]; case .uz: return s[2]; case .de: return s[3]; case .en: return s[4]
+        case .tr: return tr
+        }
+    }
+
+    static let sozluk: [String: [String]] = [
+        // Millî günler
+        "İstiklal Marşı'nın Kabulü": ["İstiqlal Marşının qəbulu", "Истиклал маршының қабылдануы", "Istiqlol marshining qabul qilinishi", "Annahme der Nationalhymne", "Adoption of the National Anthem"],
+        "Çanakkale Zaferi ve Şehitleri Anma Günü": ["Çanaqqala Zəfəri və Şəhidləri Anma Günü", "Шанаққала жеңісі және шейіттерді еске алу күні", "Chanaqqalʼa gʻalabasi va shahidlarni yodlash kuni", "Tag des Sieges von Çanakkale und Gedenken an die Gefallenen", "Çanakkale Victory and Martyrs' Day"],
+        "Ulusal Egemenlik ve Çocuk Bayramı": ["Milli Suverenlik və Uşaq Bayramı", "Ұлттық егемендік және балалар мерекесі", "Milliy suverenitet va bolalar bayrami", "Tag der nationalen Souveränität und des Kindes", "National Sovereignty and Children's Day"],
+        "Atatürk'ü Anma, Gençlik ve Spor Bayramı": ["Atatürkü Anma, Gənclik və İdman Bayramı", "Ататүрікті еске алу, жастар және спорт мерекесі", "Otaturkni yodlash, yoshlar va sport bayrami", "Gedenken an Atatürk, Tag der Jugend und des Sports", "Commemoration of Atatürk, Youth and Sports Day"],
+        "Demokrasi ve Millî Birlik Günü": ["Demokratiya və Milli Birlik Günü", "Демократия және ұлттық бірлік күні", "Demokratiya va milliy birlik kuni", "Tag der Demokratie und der nationalen Einheit", "Democracy and National Unity Day"],
+        "Zafer Bayramı": ["Zəfər Bayramı", "Жеңіс мерекесі", "Gʻalaba bayrami", "Tag des Sieges", "Victory Day"],
+        "Cumhuriyet Bayramı arifesi": ["Cümhuriyyət Bayramı ərəfəsi", "Республика күнінің қарсаңы", "Respublika bayrami arafasi", "Vorabend des Tags der Republik", "Republic Day eve"],
+        "Cumhuriyet Bayramı": ["Cümhuriyyət Bayramı", "Республика күні", "Respublika bayrami", "Tag der Republik", "Republic Day"],
+        "Atatürk'ü Anma Günü": ["Atatürkü Anma Günü", "Ататүрікті еске алу күні", "Otaturkni yodlash kuni", "Atatürk-Gedenktag", "Atatürk Memorial Day"],
+        // Dinî günler (Diyanet adlarıyla)
+        "Üç Ayların Başlangıcı": ["Üç ayların başlanğıcı", "Үш айдың басталуы", "Uch oy boshlanishi", "Beginn der drei heiligen Monate", "Start of the three holy months"],
+        "Regaib Kandili": ["Rəğaib gecəsi", "Рағайып түні", "Ragʻoib kechasi", "Regaib-Nacht", "Raghaib night"],
+        "Miraç Kandili": ["Merac gecəsi", "Миғраж түні", "Meʼroj kechasi", "Nacht der Himmelfahrt (Miraç)", "Isra and Mi'raj night"],
+        "Berat Kandili": ["Bərat gecəsi", "Бараат түні", "Baroat kechasi", "Nacht der Vergebung (Berat)", "Bara'at night"],
+        "Ramazan başlangıcı": ["Ramazanın başlanğıcı", "Ораза айының басталуы", "Ramazon boshlanishi", "Beginn des Ramadan", "Start of Ramadan"],
+        "Kadir Gecesi": ["Qədr gecəsi", "Қадір түні", "Qadr kechasi", "Nacht der Bestimmung (Kadir)", "Laylat al-Qadr"],
+        "Ramazan Bayramı arifesi": ["Ramazan bayramı ərəfəsi", "Ораза айт қарсаңы", "Ramazon hayiti arafasi", "Vorabend des Ramadanfests", "Eid al-Fitr eve"],
+        "Ramazan Bayramı": ["Ramazan bayramı", "Ораза айт", "Ramazon hayiti", "Ramadanfest", "Eid al-Fitr"],
+        "Kurban Bayramı arifesi": ["Qurban bayramı ərəfəsi", "Құрбан айт қарсаңы", "Qurbon hayiti arafasi", "Vorabend des Opferfests", "Eid al-Adha eve"],
+        "Kurban Bayramı": ["Qurban bayramı", "Құрбан айт", "Qurbon hayiti", "Opferfest", "Eid al-Adha"],
+        "Hicri Yılbaşı": ["Hicri yeni il", "Һижри жаңа жыл", "Hijriy yangi yil", "Islamisches Neujahr", "Islamic New Year"],
+        "Aşure Günü": ["Aşura günü", "Ашура күні", "Ashuro kuni", "Aschura-Tag", "Day of Ashura"],
+        "Mevlid Kandili": ["Mövlud gecəsi", "Мәулід түні", "Mavlud kechasi", "Mevlid-Nacht", "Mawlid night"],
+        // Arayüz
+        "Bugün": ["Bu gün", "Бүгін", "Bugun", "Heute", "Today"],
+        "29 Ekim": ["29 Oktyabr", "29 қазан", "29-oktabr", "29. Oktober", "29 October"],
+        "İstanbul vakti": ["İstanbul vaxtı", "Стамбул уақыты", "Istanbul vaqti", "Istanbuler Zeit", "Istanbul time"],
+        "Aydınlık": ["İşıqlı", "Жарық", "Yorugʻ", "Hell", "Light"],
+        "Otomatik": ["Avtomatik", "Автоматты", "Avtomatik", "Automatisch", "Auto"],
+        "Koyu": ["Tünd", "Қараңғы", "Qorongʻi", "Dunkel", "Dark"],
+        "Temayı uygula (hepsi)": ["Temanı tətbiq et (hamısı)", "Тақырыпты қолдану (барлығы)", "Mavzuni qoʻllash (hammasi)", "Ganzes Design anwenden", "Apply the whole theme"],
+        "Klasörü Gece Ufku'ya boya…": ["Qovluğu Gece Ufku rənginə boya…", "Қалтаны Gece Ufku түсіне бояу…", "Jildni Gece Ufku rangiga boʻyash…", "Ordner im Gece-Ufku-Stil färben…", "Paint a folder…"],
+        "Dil": ["Dil", "Тіл", "Til", "Sprache", "Language"],
+        "Çıkış": ["Çıxış", "Шығу", "Chiqish", "Beenden", "Quit"],
+        "Saygı duruşu": ["Hörmət sükutu", "Құрмет кідірісі", "Hurmat sukuti", "Schweigeminute", "A minute of silence"],
+    ]
+
+    /// Menü çubuğu için kısa adlar (az, kk, uz, de)
+    static let kisaSozluk: [String: [String]] = [
+        "mirac": ["Merac", "Миғраж", "Meʼroj", "Miraç"], "berat": ["Bərat", "Бараат", "Baroat", "Berat"],
+        "kadir": ["Qədr", "Қадір", "Qadr", "Kadir"], "mevlid": ["Mövlud", "Мәулід", "Mavlud", "Mevlid"],
+        "regaib": ["Rəğaib", "Рағайып", "Ragʻoib", "Regaib"], "ramazan": ["Ramazan", "Ораза", "Ramazon", "Ramadan"],
+        "ramazan-baslangic": ["Ramazan", "Ораза", "Ramazon", "Ramadan"], "ramazan-bayrami": ["Bayram", "Айт", "Hayit", "Fest"],
+        "kurban-bayrami": ["Qurban", "Құрбан", "Qurbon", "Opferfest"], "hicri-yilbasi": ["Hicri il", "Һижри жыл", "Hijriy yil", "Neujahr"],
+        "asure": ["Aşura", "Ашура", "Ashuro", "Aschura"], "uc-aylar": ["Üç ay", "Үш ай", "Uch oy", "3 Monate"],
+        "12-mart": ["12 Mart", "12 наурыз", "12-mart", "12. März"], "18-mart": ["18 Mart", "18 наурыз", "18-mart", "18. März"],
+        "23-nisan": ["23 Aprel", "23 сәуір", "23-aprel", "23. Apr"], "19-mayis": ["19 May", "19 мамыр", "19-may", "19. Mai"],
+        "15-temmuz": ["15 İyul", "15 шілде", "15-iyul", "15. Juli"], "30-agustos": ["30 Avqust", "30 тамыз", "30-avgust", "30. Aug"],
+        "29-ekim": ["29 Oktyabr", "29 қазан", "29-oktabr", "29. Okt"], "29-ekim-arife": ["29 Oktyabr", "29 қазан", "29-oktabr", "29. Okt"],
+        "10-kasim": ["10 Noyabr", "10 қараша", "10-noyabr", "10. Nov"],
+    ]
 }
