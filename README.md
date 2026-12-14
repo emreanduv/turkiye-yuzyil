@@ -1,5 +1,7 @@
 # Türkiye Yüzyılı — Mr. Anduv! 1923 tema paketi
 
+**İndir / Download:** https://emreanduv.github.io/turkiye-yuzyil/ (Mac, Windows, Linux, Wear OS, duvar kağıtları)
+
 Pardus'un yüzyıl masaüstü temasının çatalı ve onun üzerine kurulan **Mr. Anduv! 1923** çoklu platform tema paketi: telefon, tablet, akıllı saat ve masaüstü için duvar kağıtları, saat yüzleri, komplikasyonlar, masaüstü temaları ve oyunlar için tasarım belirteçleri.
 
 ![Gece Ufku](mr-anduv-1923/png/arkaplanlar/gece-ufku-masaustu-fhd.png)
