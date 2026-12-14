@@ -94,6 +94,12 @@ struct AnaEkran: View {
                                 .foregroundStyle(Anduv1923.yesil())
                         }
                     }
+                    if Takvim1923.ozelGun(ctx.date) == nil, let s = Takvim1923.siradaki(ctx.date) {
+                        Text("\(s.gun.ad(dil)) · \(s.kalan) \(dil.metin(.gun))")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(Anduv1923.murekkepSoluk())
+                            .multilineTextAlignment(.center)
+                    }
                     if let oz = Takvim1923.ozelGun(ctx.date) {
                         Text(oz.ad(dil))
                             .font(.system(size: 11, weight: .semibold))

@@ -172,6 +172,65 @@ extension Takvim1923 {
     }
 }
 
+/// En yakın özel gün (bugün hariç): millî bayram, anma günü, kandil, bayram ya da Ramazan başlangıcı.
+struct SiradakiGun: Equatable { let gun: OzelGun; let kalan: Int }
+
+extension Takvim1923 {
+    /// Gün başına bir kez hesaplanır (saat ekranı her saniye çizilir).
+    private static var onbellek: (gun: Date, sonuc: SiradakiGun?)?
+
+    static func siradaki(_ simdi: Date = .now) -> SiradakiGun? {
+        var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "Europe/Istanbul")!
+        let bugun = c.startOfDay(for: simdi)
+        if let o = onbellek, o.gun == bugun { return o.sonuc }
+        let sonuc = hesaplaSiradaki(simdi, c, bugun)
+        onbellek = (bugun, sonuc)
+        return sonuc
+    }
+
+    private static func hesaplaSiradaki(_ simdi: Date, _ c: Calendar, _ bugun: Date) -> SiradakiGun? {
+        var onceki = ozelGun(simdi)?.anahtar
+        for i in 1...400 {
+            let d = c.date(byAdding: .day, value: i, to: bugun)!.addingTimeInterval(12 * 3600)
+            guard let oz = ozelGun(d) else { onceki = nil; continue }
+            let ayni = oz.anahtar == onceki
+            onceki = oz.anahtar
+            if ayni || oz.anahtar.contains("arife") { continue }
+            if oz.tur == .ramazan {
+                return SiradakiGun(gun: OzelGun(anahtar: "ramazan-baslangic", tr: "Ramazan başlangıcı", en: "Start of Ramadan", tur: .dini), kalan: i)
+            }
+            return SiradakiGun(gun: oz, kalan: i)
+        }
+        return nil
+    }
+}
+
+extension OzelGun {
+    /// Menü çubuğuna sığan kısa ad
+    func kisa(_ dil: Dil) -> String {
+        let tr = dil == .tr || dil == .az
+        switch anahtar {
+        case "mirac": return tr ? "Miraç" : "Mi'raj"
+        case "berat": return tr ? "Berat" : "Bara'at"
+        case "kadir": return tr ? "Kadir" : "Qadr"
+        case "mevlid": return tr ? "Mevlid" : "Mawlid"
+        case "regaib": return tr ? "Regaib" : "Raghaib"
+        case "ramazan-baslangic", "ramazan": return tr ? "Ramazan" : "Ramadan"
+        case "ramazan-bayrami": return tr ? "Bayram" : "Eid"
+        case "kurban-bayrami": return tr ? "Kurban" : "Eid al-Adha"
+        case "12-mart": return tr ? "12 Mart" : "12 Mar"
+        case "18-mart": return tr ? "18 Mart" : "18 Mar"
+        case "23-nisan": return tr ? "23 Nisan" : "23 Apr"
+        case "19-mayis": return tr ? "19 Mayıs" : "19 May"
+        case "15-temmuz": return tr ? "15 Temmuz" : "15 Jul"
+        case "30-agustos": return tr ? "30 Ağustos" : "30 Aug"
+        case "29-ekim", "29-ekim-arife": return tr ? "29 Ekim" : "29 Oct"
+        case "10-kasim": return tr ? "10 Kasım" : "10 Nov"
+        default: return ad(dil)
+        }
+    }
+}
+
 /// Uygulamanın dilleri; ilk açılışta sorulur.
 enum Dil: String, CaseIterable, Identifiable {
     case tr, en, az, kk, uz, de

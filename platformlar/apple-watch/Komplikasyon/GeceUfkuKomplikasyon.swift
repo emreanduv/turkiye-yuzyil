@@ -8,6 +8,7 @@ struct Giris: TimelineEntry {
     let yas: Int
     let oran: Double
     var ramazan: RamazanVakti.Sayac? = nil
+    var siradaki: SiradakiGun? = nil
 }
 
 struct Saglayici: TimelineProvider {
@@ -31,7 +32,7 @@ struct Saglayici: TimelineProvider {
     private var konum: CLLocationCoordinate2D { CLLocationManager().location?.coordinate ?? RamazanVakti.konum }
     private func giris(_ d: Date) -> Giris {
         Giris(date: d, kalan: Takvim1923.bayramaKalanGun(d), yas: Takvim1923.cumhuriyetYasi(d), oran: Takvim1923.yilOrani(d),
-              ramazan: RamazanVakti.sayac(d, konum))
+              ramazan: RamazanVakti.sayac(d, konum), siradaki: Takvim1923.siradaki(d))
     }
 }
 
@@ -105,8 +106,13 @@ struct KomplikasyonGorunumu: View {
                         .font(.system(size: 20, weight: .bold).width(.condensed))
                         .widgetAccentable()
                     Text(dil.metin(.bayram)).font(.system(size: 12, weight: .semibold))
-                    Text("★ 1923 · \(g.yas)").font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(Anduv1923.altin())
+                    if let s = g.siradaki, s.gun.anahtar != "29-ekim" {
+                        Text("\(s.gun.kisa(dil)) · \(s.kalan) \(dil.metin(.gun))").font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(Anduv1923.altin()).lineLimit(1).minimumScaleFactor(0.7)
+                    } else {
+                        Text("★ 1923 · \(g.yas)").font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(Anduv1923.altin())
+                    }
                 }
                 Spacer(minLength: 0)
             }

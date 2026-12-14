@@ -8,7 +8,7 @@ struct GeceUfkuMenuApp: App {
         MenuBarExtra {
             MenuIcerik()
         } label: {
-            Text(sayac.saygi ? "☾ 09:05" : sayac.ramazan.map { "☾ " + RamazanVakti.kisa($0) } ?? "☾ \(sayac.kalan)")
+            Text(sayac.etiket)
         }
         .menuBarExtraStyle(.window)
     }
@@ -47,13 +47,27 @@ struct MenuIcerik: View {
                 }
             } else if let dil {
                 let oz = Takvim1923.ozelGun()
+                let bugunku = GunSayaci.bugunku()
+                let sira = Takvim1923.siradaki()
+                let bayramaKalan = Takvim1923.bayramaKalanGun()
                 HStack(spacing: 10) {
                     HilalYildiz(renk: oz?.tur == .anma ? Anduv1923.murekkepSoluk(t) : Anduv1923.al(t)).frame(width: 48, height: 34)
                     VStack(alignment: .leading) {
-                        Text("\(Takvim1923.bayramaKalanGun()) \(dil.metin(.gun))")
-                            .font(.system(size: 22, weight: .bold).width(.condensed))
-                        Text(dil.metin(.bayram)).font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
+                        if let b = bugunku {
+                            Text(dil == .tr ? "Bugün" : "Today").font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
+                            Text(b.ad(dil)).font(.system(size: 18, weight: .bold).width(.condensed)).fixedSize(horizontal: false, vertical: true)
+                        } else if let s = sira {
+                            Text("\(s.kalan) \(dil.metin(.gun))")
+                                .font(.system(size: 22, weight: .bold).width(.condensed))
+                            Text(s.gun.ad(dil)).font(.caption).foregroundStyle(Anduv1923.murekkepSoluk(t))
+                        }
                     }
+                }
+                if let s = sira, bugunku != nil {
+                    satir(s.gun.ad(dil), "\(s.kalan) \(dil.metin(.gun))", t)
+                }
+                if bayramaKalan > 0, sira?.gun.anahtar != "29-ekim" || bugunku != nil {
+                    satir(dil == .tr ? "29 Ekim" : "29 October", "\(bayramaKalan) \(dil.metin(.gun))", t)
                 }
                 if let r = RamazanVakti.sayac() {
                     HStack {
@@ -67,10 +81,10 @@ struct MenuIcerik: View {
                     .padding(.horizontal, 10).padding(.vertical, 6)
                     .background(RoundedRectangle(cornerRadius: 8).fill(Anduv1923.panelUst(t)))
                 }
-                if let oz {
+                if let oz, oz.tur == .ramazan {
                     Text(oz.ad(dil))
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(oz.tur == .milli ? Anduv1923.altin(t) : oz.tur == .anma ? Anduv1923.murekkepSoluk(t) : Anduv1923.yesil(t))
+                        .foregroundStyle(Anduv1923.yesil(t))
                 }
                 Divider()
                 Picker("", selection: $gorunum) {
@@ -102,6 +116,14 @@ struct MenuIcerik: View {
         .frame(width: 280)
         .background(Anduv1923.zemin(t))
         .foregroundStyle(Anduv1923.murekkep(t))
+    }
+
+    private func satir(_ ad: String, _ deger: String, _ t: Anduv1923.Tema) -> some View {
+        HStack {
+            Text(ad).font(.system(size: 12, weight: .semibold)).foregroundStyle(Anduv1923.murekkepSoluk(t))
+            Spacer()
+            Text(deger).font(.system(size: 12, weight: .bold, design: .monospaced))
+        }
     }
 
     private func kaynak(_ ad: String, _ uzanti: String) -> URL? { Bundle.main.url(forResource: ad, withExtension: uzanti) }
@@ -163,6 +185,25 @@ final class GunSayaci: ObservableObject {
     @Published private(set) var saygi = Takvim1923.saygiDurusu()
     /// Ramazan'da iftar/sahur sayacı (yoksa nil).
     @Published private(set) var ramazan = RamazanVakti.sayac()
+    /// Bugünün özel günü (Ramazan'ın sıradan günleri hariç) ve en yakın özel gün.
+    @Published private(set) var bugun = GunSayaci.bugunku()
+    @Published private(set) var siradaki = Takvim1923.siradaki()
+    private var gunDamgasi = Calendar.current.startOfDay(for: .now)
+
+    static func bugunku() -> OzelGun? {
+        guard let oz = Takvim1923.ozelGun(), oz.tur != .ramazan else { return nil }
+        return oz
+    }
+
+    /// Menü çubuğu yazısı: saygı duruşu > iftar/sahur > bugünün özel günü > en yakın özel gün > 29 Ekim.
+    var etiket: String {
+        let dil = Dil(rawValue: UserDefaults.standard.string(forKey: "dil") ?? "") ?? .tr
+        if saygi { return "☾ 09:05" }
+        if let r = ramazan { return "☾ " + RamazanVakti.kisa(r) }
+        if let b = bugun { return "☾ " + b.kisa(dil) }
+        if let s = siradaki { return "☾ \(s.gun.kisa(dil)) \(s.kalan)" }
+        return "☾ \(kalan)"
+    }
     private var gozlemciler: [NSObjectProtocol] = []
     private var zamanlayici: Timer?
 
@@ -191,5 +232,11 @@ final class GunSayaci: ObservableObject {
         if RamazanVakti.donemde() { KonumAlici.shared.iste() }
         let r = RamazanVakti.sayac()
         if r != ramazan || r != nil { ramazan = r }
+        let g = Calendar.current.startOfDay(for: .now)
+        if g != gunDamgasi {
+            gunDamgasi = g
+            bugun = GunSayaci.bugunku()
+            siradaki = Takvim1923.siradaki()
+        }
     }
 }
