@@ -1,0 +1,31 @@
+name: Masaüstü paketleri (Windows, Linux, duvar kağıtları)
+
+on:
+  push:
+    branches: [main]
+    paths: ["platformlar/windows/**", "platformlar/linux/**", "mr-anduv-1923/png/arkaplanlar/**", "mr-anduv-1923/png/macos-dinamik/**", ".github/workflows/masaustu.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  paketle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paketleri hazırla
+        run: |
+          mkdir -p cikti linux/Gece-Ufku-Linux/duvar
+          cp platformlar/windows/Mr-Anduv-1923-Gece-Ufku.deskthemepack cikti/Gece-Ufku-Windows-Koyu.deskthemepack
+          cp platformlar/windows/Mr-Anduv-1923-Gun-Ufku.deskthemepack cikti/Gece-Ufku-Windows-Aydinlik.deskthemepack
+          cp platformlar/linux/kur.sh linux/Gece-Ufku-Linux/
+          cp mr-anduv-1923/png/arkaplanlar/gece-ufku-masaustu-4k.png mr-anduv-1923/png/arkaplanlar/gece-ufku-masaustu-fhd.png linux/Gece-Ufku-Linux/duvar/
+          tar -C linux -czf cikti/Gece-Ufku-Linux.tar.gz Gece-Ufku-Linux
+          (cd mr-anduv-1923/png && zip -qr "$GITHUB_WORKSPACE/cikti/Gece-Ufku-Duvar-Kagitlari.zip" arkaplanlar macos-dinamik)
+          ls -la cikti
+      - name: Sürüm sayfasına yükle (masaustu-paket)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view masaustu-paket >/dev/null 2>&1 || gh release create masaustu-paket --title "Gece Ufku 1923 — Windows, Linux ve duvar kağıtları" --notes "Windows: .deskthemepack dosyasına çift tıkla. Linux: arşivi aç, bash kur.sh. Duvar kağıtları: telefon, tablet, saat ve masaüstü boyları."
+          gh release upload masaustu-paket cikti/* --clobber
