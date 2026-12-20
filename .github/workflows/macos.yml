@@ -97,4 +97,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view macos-paket >/dev/null 2>&1 || gh release create macos-paket --title "Gece Ufku — macOS paketi" --notes "Dinamik duvar kâğıdı, ekran koruyucu ve menü çubuğu uygulaması. Kurulum: platformlar/macos/README.md"
-          gh release upload macos-paket cikti/* --clobber
+          gh release upload macos-paket cikti/Gece-* cikti/klasor-gece-ufku.png --clobber
+          gh release upload macos-paket cikti/manzaralar-kaynak.txt --clobber
