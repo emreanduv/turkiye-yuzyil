@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: paket-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   paketle:
     runs-on: ubuntu-latest
@@ -18,7 +22,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           bash platformlar/araclar/manzaralar.sh manzaralar
-          gh api repos/emreanduv/mranduvos/contents/tasarim --jq '.[]|select(.name=="duvar").sha' > manzaralar/manzaralar-kaynak.txt
+          test -s manzaralar/manzaralar-kaynak.txt
           cat manzaralar/manzaralar-kaynak.txt
       - name: Windows temaları (Gece Ufku + manzaralar, her dakika)
         run: |

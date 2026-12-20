@@ -60,7 +60,8 @@ if [ "$kip" = "kaldir" ]; then
         gsettings set "$yer" "$anahtar" "$deger" 2>/dev/null || { echo "✗ geri alınamadı: $yer $anahtar"; hata=1; continue; }
         [ "$(gsettings get "$yer" "$anahtar" 2>/dev/null)" = "$deger" ] || { echo "✗ doğrulanamadı: $yer $anahtar"; hata=1; } ;;
       xf)
-        if [ "$deger" = "__YOK__" ]; then xfconf-query -c "$yer" -p "$anahtar" -r 2>/dev/null || true
+        if [ "$deger" = "__YOK__" ]; then xfconf-query -c "$yer" -p "$anahtar" -r 2>/dev/null || { hata=1; continue; }
+          if xfconf-query -c "$yer" -p "$anahtar" >/dev/null 2>&1; then hata=1; fi
         else xfconf-query -c "$yer" -p "$anahtar" -s "$deger" 2>/dev/null || { echo "✗ geri alınamadı: $yer $anahtar"; hata=1; }; fi ;;
       kde)
         # KDE Plasma eski duvar kâğıdını dışarıdan okumaya izin vermez; renk şeması geri alınır, duvar kâğıdı Plasma ayarından seçilir.
@@ -91,14 +92,14 @@ if [ "$gosteri" = 1 ] && ls "$BURASI"/manzaralar/*.jpg >/dev/null 2>&1; then
   rm -rf "$GOSTERI"; mkdir -p "$GOSTERI"
   cp -f "$RESIM" "$GOSTERI/00-gece-ufku.png"
   cp -f "$BURASI"/manzaralar/*.jpg "$GOSTERI"/
-  cp -f "$BURASI"/manzaralar/KAYNAK-MANZARALAR.txt "$HEDEF"/ 2>/dev/null || true
+  cp -f "$BURASI"/manzaralar/KAYNAK-MANZARALAR.txt "$HEDEF"/ || exit 1
   # GNOME, Cinnamon ve MATE: gösteri dosyası; her resim 58 sn + 2 sn geçiş, başlangıç şimdi (Gece Ufku'yla açılır)
   DUVAR="$HEDEF/gece-ufku-gosteri.xml"
-  xml() { local v="${1//&/&amp;}"; v="${v//</&lt;}"; printf '%s' "${v//>/&gt;}"; }
+  xml() { printf '%s' "$1" | sed 's/\&/\&amp;/g;s/</\&lt;/g;s/>/\&gt;/g'; }
   resimler=()
   for r in "$GOSTERI"/*; do resimler+=("$(xml "$r")"); done
   {
-    echo "<background><starttime><year>$(date +%Y)</year><month>$(date +%-m)</month><day>$(date +%-d)</day><hour>$(date +%-H)</hour><minute>$(date +%-M)</minute><second>0</second></starttime>"
+    date '+<background><starttime><year>%Y</year><month>%-m</month><day>%-d</day><hour>%-H</hour><minute>%-M</minute><second>%-S</second></starttime>'
     n=${#resimler[@]}
     for ((i=0; i<n; i++)); do
       echo "<static><duration>58.0</duration><file>${resimler[$i]}</file></static>"
@@ -139,6 +140,7 @@ if var xfconf-query && [[ "$masaustu" == *xfce* ]]; then
       xf_kur xfce4-desktop "${kok}backdrop-cycle-timer" 1 uint
       xf_kur xfce4-desktop "${kok}backdrop-cycle-random-order" false bool
     else
+      xf_kur xfce4-desktop "${ozellik%last-image}backdrop-cycle-enable" false bool || exit 1
       xf_kur xfce4-desktop "$ozellik" "$RESIM"
     fi
   done < <(xfconf-query -c xfce4-desktop -l | grep -E 'last-image$')

@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: paket-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   derle:
     name: Dinamik duvar kâğıdı, ekran koruyucu, menü çubuğu uygulaması
@@ -26,7 +30,7 @@ jobs:
           for f in "$RUNNER_TEMP"/mz/*.jpg; do cp "$f" "Kaynaklar/manzara-$(basename "$f")"; done
           cp "$RUNNER_TEMP/mz/KAYNAK-MANZARALAR.txt" Kaynaklar/
           mkdir -p cikti
-          gh api repos/emreanduv/mranduvos/contents/tasarim --jq '.[]|select(.name=="duvar").sha' > cikti/manzaralar-kaynak.txt
+          cp "$RUNNER_TEMP/mz/manzaralar-kaynak.txt" cikti/
       - name: XcodeGen
         run: brew install xcodegen && xcodegen generate
       - name: Derle (ad-hoc imzalı)
@@ -78,6 +82,7 @@ jobs:
           mkdir -p cikti
           P=build/Build/Products/Release
           ls "$P/Gece Ufku.app/Contents/Resources/" | grep -c '^manzara-' 
+          cmp Kaynaklar/KAYNAK-MANZARALAR.txt "$P/Gece Ufku.app/Contents/Resources/KAYNAK-MANZARALAR.txt"
           ditto -c -k --keepParent "$P/Gece Ufku.app" "cikti/Gece-Ufku-Menu.app.zip"
           ditto -c -k --keepParent "$P/Gece Ufku.saver" "cikti/Gece-Ufku.saver.zip"
           cp Kaynaklar/Gece-Ufku-Dinamik.heic Kaynaklar/klasor-gece-ufku.png cikti/
