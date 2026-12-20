@@ -1,0 +1,31 @@
+name: MrAnduvOS ile eşitleme
+
+# Gece Ufku ve MrAnduvOS'un ana teması tek tema gibi gelişir (Kaptan Mecit ↔ Champion Battle Manager gibi).
+# Bu bekçi her gün MrAnduvOS'un manzaralarına bakar; değişmişse Mac ve masaüstü paketlerini yeniden derletir.
+# Öbür yön MrAnduvOS'ta: emreanduv/mranduvos .github/workflows/esitleme.yml (Gece Ufku çizimleri, mühür).
+
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  bak:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Manzaralar değişti mi?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          yeni="$(gh api repos/emreanduv/mranduvos/contents/tasarim --jq '.[]|select(.name=="duvar").sha')"
+          [ -n "$yeni" ] || { echo "MrAnduvOS'a ulaşılamadı"; exit 1; }
+          oku() { gh release download "$1" -p manzaralar-kaynak.txt -O - 2>/dev/null || true; }
+          masaustu="$(oku masaustu-paket)"; mac="$(oku macos-paket)"
+          echo "MrAnduvOS: $yeni · masaüstü: ${masaustu:-yok} · mac: ${mac:-yok}"
+          [ "$masaustu" = "$yeni" ] || gh workflow run masaustu.yml --ref main
+          [ "$mac" = "$yeni" ] || gh workflow run macos.yml --ref main

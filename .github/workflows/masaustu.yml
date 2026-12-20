@@ -3,7 +3,7 @@ name: Masaüstü paketleri (Windows, Linux, duvar kağıtları)
 on:
   push:
     branches: [main]
-    paths: ["platformlar/windows/**", "platformlar/linux/**", "mr-anduv-1923/png/arkaplanlar/**", "mr-anduv-1923/png/macos-dinamik/**", ".github/workflows/masaustu.yml"]
+    paths: ["platformlar/windows/**", "platformlar/linux/**", "platformlar/araclar/**", "mr-anduv-1923/png/arkaplanlar/**", "mr-anduv-1923/png/macos-dinamik/**", ".github/workflows/masaustu.yml"]
   workflow_dispatch:
 
 permissions:
@@ -14,18 +14,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: MrAnduvOS manzaralarını çek (tek kaynak emreanduv/mranduvos)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          bash platformlar/araclar/manzaralar.sh manzaralar
+          gh api repos/emreanduv/mranduvos/contents/tasarim --jq '.[]|select(.name=="duvar").sha' > manzaralar/manzaralar-kaynak.txt
+          cat manzaralar/manzaralar-kaynak.txt
+      - name: Windows temaları (Gece Ufku + manzaralar, her dakika)
+        run: |
+          pip install -q cabarchive
+          command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
+          mkdir -p win
+          python3 platformlar/araclar/windows_tema.py --manzara manzaralar --cikti win
       - name: Paketleri hazırla
         run: |
-          mkdir -p cikti linux/Gece-Ufku-Linux/duvar
-          cp platformlar/windows/Mr-Anduv-1923-Gece-Ufku.deskthemepack cikti/Gece-Ufku-Windows-Koyu.deskthemepack
-          cp platformlar/windows/Mr-Anduv-1923-Gun-Ufku.deskthemepack cikti/Gece-Ufku-Windows-Aydinlik.deskthemepack
+          mkdir -p cikti linux/Gece-Ufku-Linux/duvar linux/Gece-Ufku-Linux/manzaralar
+          cp win/Mr-Anduv-1923-Gece-Ufku.deskthemepack cikti/Gece-Ufku-Windows-Koyu.deskthemepack
+          cp win/Mr-Anduv-1923-Gun-Ufku.deskthemepack cikti/Gece-Ufku-Windows-Aydinlik.deskthemepack
           cp platformlar/linux/kur.sh linux/Gece-Ufku-Linux/
+          cp manzaralar/*.jpg manzaralar/KAYNAK-MANZARALAR.txt linux/Gece-Ufku-Linux/manzaralar/
           cp mr-anduv-1923/png/arkaplanlar/gece-ufku-masaustu-4k.png mr-anduv-1923/png/arkaplanlar/gece-ufku-masaustu-fhd.png linux/Gece-Ufku-Linux/duvar/
           tar -C linux -czf cikti/Gece-Ufku-Linux.tar.gz Gece-Ufku-Linux
           (cd mr-anduv-1923/png && zip -qr "$GITHUB_WORKSPACE/cikti/Gece-Ufku-Duvar-Kagitlari.zip" arkaplanlar macos-dinamik)
+          mkdir -p z/manzaralar && cp manzaralar/*.jpg manzaralar/KAYNAK-MANZARALAR.txt z/manzaralar/
+          (cd z && zip -qr "$GITHUB_WORKSPACE/cikti/Gece-Ufku-Duvar-Kagitlari.zip" manzaralar)
+          cp manzaralar/manzaralar-kaynak.txt cikti/
           ls -la cikti
       - name: Sürüm sayfasına yükle (masaustu-paket)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release view masaustu-paket >/dev/null 2>&1 || gh release create masaustu-paket --title "Gece Ufku 1923 — Windows, Linux ve duvar kağıtları" --notes "Windows: .deskthemepack dosyasına çift tıkla. Linux: arşivi aç, bash kur.sh. Duvar kağıtları: telefon, tablet, saat ve masaüstü boyları."
+          gh release view masaustu-paket >/dev/null 2>&1 || gh release create masaustu-paket --title "Gece Ufku 1923 — Windows, Linux ve duvar kağıtları" --notes "Windows: .deskthemepack dosyasına çift tıkla. Linux: arşivi aç, bash kur.sh. Duvar kağıtları: telefon, tablet, saat ve masaüstü boyları ile MrAnduvOS manzaraları."
           gh release upload masaustu-paket cikti/* --clobber

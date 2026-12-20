@@ -2,7 +2,9 @@
 # Gece Ufku 1923 — Linux (GNOME, XFCE, Cinnamon, MATE, KDE Plasma) tek komutla kurulum.
 # Kullanım: bash kur.sh            (koyu, Gece Ufku)
 #           bash kur.sh --aydinlik  (aydınlık görünüm)
+#           bash kur.sh --sabit     (yalnız Gece Ufku; manzara gösterisi olmadan)
 #           bash kur.sh --kaldir    (kurulumdan önceki bütün ayarlara döner)
+# Varsayılan, MrAnduvOS'taki gibi: Gece Ufku'yla başlar, duvar kâğıdı her dakika bir manzaraya geçer.
 # MrAnduvOS'ta Gece Ufku zaten kuruludur; betik bunu söyleyip çıkar (--zorla ile yine kurar).
 # Yönetici yetkisi istemez; yalnız kendi kullanıcının ayarlarını değiştirir.
 # Kurulumdan önce değiştirilecek her ayarın eski değeri bir veri dosyasına yazılır (betik olarak çalıştırılmaz);
@@ -16,8 +18,9 @@ chmod 700 "$HEDEF"
 
 kip="koyu"
 zorla=0
+gosteri=1
 for a in "$@"; do
-  case "$a" in --aydinlik) kip="aydinlik";; --kaldir) kip="kaldir";; --zorla) zorla=1;; esac
+  case "$a" in --aydinlik) kip="aydinlik";; --kaldir) kip="kaldir";; --zorla) zorla=1;; --sabit) gosteri=0;; esac
 done
 
 # MrAnduvOS'ta Gece Ufku sistemin kendisinde gelir (duvar kâğıtları, simgeler, renkler, gösteri).
@@ -45,7 +48,7 @@ yedekle() {
   printf '%s\t%s\t%s\t%s\n' "$tur" "$yer" "$anahtar" "$deger" >> "$YEDEK"
 }
 gs_kur() { gs_anahtar_var "$1" "$2" || return 0; yedekle gs "$1" "$2"; gsettings set "$1" "$2" "$3"; }
-xf_kur() { yedekle xf "$1" "$2"; xfconf-query -c "$1" -p "$2" -s "$3" 2>/dev/null || xfconf-query -c "$1" -p "$2" -n -t string -s "$3"; }
+xf_kur() { yedekle xf "$1" "$2"; xfconf-query -c "$1" -p "$2" -s "$3" 2>/dev/null || xfconf-query -c "$1" -p "$2" -n -t "${4:-string}" -s "$3"; }
 
 if [ "$kip" = "kaldir" ]; then
   if [ ! -s "$YEDEK" ]; then echo "Kaydedilmiş önceki ayar yok; geri alınacak bir şey bulunmadı."; exit 0; fi
@@ -75,13 +78,36 @@ fi
 
 cp -f "$BURASI"/duvar/*.png "$HEDEF"/
 RESIM="$HEDEF/gece-ufku-masaustu-4k.png"
+DUVAR="$RESIM"   # GNOME/Cinnamon/MATE'e verilen: tek resim ya da gösteri dosyası
+GOSTERI="$HEDEF/gosteri"
+if [ "$gosteri" = 1 ] && ls "$BURASI"/manzaralar/*.jpg >/dev/null 2>&1; then
+  # XFCE aynı klasördeki resimleri sırayla gösterir: önce Gece Ufku (00-), sonra manzaralar
+  rm -rf "$GOSTERI"; mkdir -p "$GOSTERI"
+  cp -f "$RESIM" "$GOSTERI/00-gece-ufku.png"
+  cp -f "$BURASI"/manzaralar/*.jpg "$GOSTERI"/
+  cp -f "$BURASI"/manzaralar/KAYNAK-MANZARALAR.txt "$HEDEF"/ 2>/dev/null || true
+  # GNOME, Cinnamon ve MATE: gösteri dosyası; her resim 58 sn + 2 sn geçiş, başlangıç şimdi (Gece Ufku'yla açılır)
+  DUVAR="$HEDEF/gece-ufku-gosteri.xml"
+  xml() { local v="${1//&/&amp;}"; v="${v//</&lt;}"; printf '%s' "${v//>/&gt;}"; }
+  resimler=()
+  for r in "$GOSTERI"/*; do resimler+=("$(xml "$r")"); done
+  {
+    echo "<background><starttime><year>$(date +%Y)</year><month>$(date +%-m)</month><day>$(date +%-d)</day><hour>$(date +%-H)</hour><minute>$(date +%-M)</minute><second>0</second></starttime>"
+    n=${#resimler[@]}
+    for ((i=0; i<n; i++)); do
+      echo "<static><duration>58.0</duration><file>${resimler[$i]}</file></static>"
+      echo "<transition type=\"overlay\"><duration>2.0</duration><from>${resimler[$i]}</from><to>${resimler[$(((i+1)%n))]}</to></transition>"
+    done
+    echo "</background>"
+  } > "$DUVAR"
+fi
 masaustu="${XDG_CURRENT_DESKTOP:-}${DESKTOP_SESSION:-}"
 masaustu="${masaustu,,}"
 uygulanan=()
 
 if gs_var org.gnome.desktop.background; then
-  gs_kur org.gnome.desktop.background picture-uri "'file://$RESIM'"
-  gs_kur org.gnome.desktop.background picture-uri-dark "'file://$RESIM'"
+  gs_kur org.gnome.desktop.background picture-uri "'file://$DUVAR'"
+  gs_kur org.gnome.desktop.background picture-uri-dark "'file://$DUVAR'"
   gs_kur org.gnome.desktop.background picture-options "'zoom'"
   if [ "$kip" = "koyu" ]; then gs_kur org.gnome.desktop.interface color-scheme "'prefer-dark'"
   else gs_kur org.gnome.desktop.interface color-scheme "'default'"; fi
@@ -89,14 +115,27 @@ if gs_var org.gnome.desktop.background; then
   uygulanan+=("GNOME")
 fi
 if gs_var org.cinnamon.desktop.background; then
-  gs_kur org.cinnamon.desktop.background picture-uri "'file://$RESIM'"; uygulanan+=("Cinnamon")
+  gs_kur org.cinnamon.desktop.background picture-uri "'file://$DUVAR'"
+  gs_kur org.cinnamon.desktop.background.slideshow slideshow-enabled false   # gösteri dosyası kendisi döner
+  uygulanan+=("Cinnamon")
 fi
 if gs_var org.mate.background; then
-  gs_kur org.mate.background picture-filename "'$RESIM'"; uygulanan+=("MATE")
+  gs_kur org.mate.background picture-filename "'$DUVAR'"; uygulanan+=("MATE")
 fi
 if var xfconf-query && [[ "$masaustu" == *xfce* ]]; then
   # Her ekran ve çalışma alanının duvar kâğıdı ayrı ayrı yedeklenir
-  while read -r ozellik; do xf_kur xfce4-desktop "$ozellik" "$RESIM"; done < <(xfconf-query -c xfce4-desktop -l | grep -E 'last-image$')
+  while read -r ozellik; do
+    if [ "$DUVAR" != "$RESIM" ]; then
+      xf_kur xfce4-desktop "$ozellik" "$GOSTERI/00-gece-ufku.png"
+      kok="${ozellik%last-image}"
+      xf_kur xfce4-desktop "${kok}backdrop-cycle-enable" true bool
+      xf_kur xfce4-desktop "${kok}backdrop-cycle-period" 1 int        # 1 = dakika
+      xf_kur xfce4-desktop "${kok}backdrop-cycle-timer" 1 uint
+      xf_kur xfce4-desktop "${kok}backdrop-cycle-random-order" false bool
+    else
+      xf_kur xfce4-desktop "$ozellik" "$RESIM"
+    fi
+  done < <(xfconf-query -c xfce4-desktop -l | grep -E 'last-image$')
   [ "$kip" = "koyu" ] && xf_kur xsettings /Net/ThemeName "Adwaita-dark"
   uygulanan+=("XFCE")
 fi
@@ -111,7 +150,9 @@ fi
 
 [ -f "$YEDEK" ] && chmod 600 "$YEDEK"
 if [ "${#uygulanan[@]}" -gt 0 ]; then
-  echo "Gece Ufku uygulandı (${uygulanan[*]}, $kip). Geri almak için: bash kur.sh --kaldir"
+  echo "Gece Ufku uygulandı (${uygulanan[*]}, $kip)."
+  [ "$DUVAR" != "$RESIM" ] && echo "Duvar kâğıdı her dakika bir manzaraya geçer. Yalnız Gece Ufku için: bash kur.sh --sabit"
+  echo "Geri almak için: bash kur.sh --kaldir"
 else
   echo "Masaüstü tanınmadı. Duvar kâğıtları burada: $HEDEF"
 fi
