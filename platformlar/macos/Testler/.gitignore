@@ -1,0 +1,6 @@
+# Ortak kod derlemede kopyalanır (tek kaynak ../Ortak)
+Sources/GeceUfkuTestleri/Anduv1923.swift
+Sources/GeceUfkuTestleri/Motifler.swift
+Sources/GeceUfkuTestleri/RamazanVakti.swift
+.build/
+Package.resolved
