@@ -1,4 +1,4 @@
-name: Masaüstü paketleri (Windows, Linux, duvar kağıtları)
+name: Masaüstü paketleri (Windows, Linux, duvar kâğıtları)
 
 on:
   push:
@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: paket-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   paketle:
     runs-on: ubuntu-latest
@@ -18,7 +22,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           bash platformlar/araclar/manzaralar.sh manzaralar
-          gh api repos/emreanduv/mranduvos/contents/tasarim --jq '.[]|select(.name=="duvar").sha' > manzaralar/manzaralar-kaynak.txt
+          test -s manzaralar/manzaralar-kaynak.txt
           cat manzaralar/manzaralar-kaynak.txt
       - name: Windows temaları (Gece Ufku + manzaralar, her dakika)
         run: |
@@ -43,5 +47,6 @@ jobs:
       - name: Sürüm sayfasına yükle (masaustu-paket)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release view masaustu-paket >/dev/null 2>&1 || gh release create masaustu-paket --title "Gece Ufku 1923 — Windows, Linux ve duvar kağıtları" --notes "Windows: .deskthemepack dosyasına çift tıkla. Linux: arşivi aç, bash kur.sh. Duvar kağıtları: telefon, tablet, saat ve masaüstü boyları ile MrAnduvOS manzaraları."
-          gh release upload masaustu-paket cikti/* --clobber
+          gh release view masaustu-paket >/dev/null 2>&1 || gh release create masaustu-paket --title "Gece Ufku 1923 — Windows, Linux ve duvar kâğıtları" --notes "Windows: .deskthemepack dosyasına çift tıkla. Linux: arşivi aç, bash kur.sh. Duvar kâğıtları: telefon, tablet, saat ve masaüstü boyları ile MrAnduvOS manzaraları."
+          gh release upload masaustu-paket cikti/Gece-* --clobber
+          gh release upload masaustu-paket cikti/manzaralar-kaynak.txt --clobber

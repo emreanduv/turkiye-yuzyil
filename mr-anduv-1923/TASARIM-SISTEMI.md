@@ -43,11 +43,11 @@ Tüm metin çiftleri iki temada da en az 4.5:1 kontrastlıdır; değerler `token
 - **Hilal ve yıldız**, bayrak oranlarına yakın, al dolgu ve yumuşak kırmızı parıltıyla; çevresinde ince yörünge halkaları ve tek bir gök mavisi yay.
 - **Çapraz ışık çizgileri:** sağ üste doğru, beyaz, %4–16 opaklık. Kaynak temadan gelen hareket hissi.
 - **Köşe parıltısı:** sağ altta al/bordo radyal ışık.
-- **1923:** gösteri yazısıyla, altın renkte ya da duvar kağıtlarında %7 opaklıkla dev boyutta.
+- **1923:** gösteri yazısıyla, altın renkte ya da duvar kâğıtlarında %7 opaklıkla dev boyutta.
 
 ## Millî ve dinî hassasiyet kuralları
 
-Bu bölüm bütün oyun, uygulama, duvar kağıdı, saat yüzü ve tanıtım görsellerinde geçerlidir. Tema yazıyla söylenmez, hissettirilir; ama bir değere dokunduğu yerde o değerin kuralına uyar.
+Bu bölüm bütün oyun, uygulama, duvar kâğıdı, saat yüzü ve tanıtım görsellerinde geçerlidir. Tema yazıyla söylenmez, hissettirilir; ama bir değere dokunduğu yerde o değerin kuralına uyar.
 
 ### Ay-yıldız ve bayrak
 - **Resmî oranlar** (2893 sayılı Türk Bayrağı Kanunu ve Tüzüğü), dış çember yarıçapı R = bayrak eninin 1/4'ü: iç çember yarıçapı 0,8R ve merkezi uçum yönüne 0,25R kaymış; yıldızın çevrel çemberi yarıçapı 0,5R, merkezi dış çember merkezinden 1,2917R uzakta, **bir ucu hilale bakar**. Bütün üreticiler (`araclar/uret.py`, Wear OS, Swift `AyYildizOran`, `ortak/anduv-ortak.js`) bu oranlarla çizer; elle "yaklaşık" ay-yıldız çizilmez.
@@ -68,7 +68,7 @@ Bu bölüm bütün oyun, uygulama, duvar kağıdı, saat yüzü ve tanıtım gö
 
 ### Dinî değerler
 - Peygamberimiz, ehl-i beyt ve sahabe tasvir edilmez; Allah ve kutsal sayılan varlıklar beden olarak çizilmez; kutsal mekân ve eşya dövüşmez, kırılmaz, satılmaz (evren kuralı).
-- **Ayet, hadis, besmele, Allah lafzı** duvar kağıdı, ekran koruyucu, ikon, zemin, kıyafet, oyun içi nesne gibi silinip atılabilecek, yere düşebilecek yerlerde süs olarak kullanılmaz. Bu metinler yalnız okumak için, Yaşam Rehberi'nde metin olarak yer alır.
+- **Ayet, hadis, besmele, Allah lafzı** duvar kâğıdı, ekran koruyucu, ikon, zemin, kıyafet, oyun içi nesne gibi silinip atılabilecek, yere düşebilecek yerlerde süs olarak kullanılmaz. Bu metinler yalnız okumak için, Yaşam Rehberi'nde metin olarak yer alır.
 - **Dinî günler** (Ramazan ve Kurban Bayramı ve arifeleri, kandiller, Kadir Gecesi, Ramazan ayı): yalnız yazı ve yumuşak ışık; müzik, konfeti, ödül, satış kampanyası ("kandil indirimi") bağlanmaz. Ezan sesi oyunlarda ses efekti olarak kullanılmaz.
 - Hicrî tarihler Ümmü'l-Kurâ takvimiyle hesaplanır; Diyanet takvimiyle ±1 gün fark olabilir, bu yüzden kesin tarih iddiası yazılmaz.
 
@@ -85,7 +85,7 @@ Güftesi (Mehmet Akif Ersoy) kamu malıdır, değiştirilmeden ve tamamı/kıtas
 Ay-yıldız Türk Bayrağı Tüzüğü m.4 ölçüleriyle çizilir: dış çember çapı G/2, iç çember çapı 2G/5 ve merkezi uçum yönüne G/16; yıldızın çevrel çemberi çapı G/4, bir ucu hilale bakar ve iç çemberin ekseni direk tarafında kestiği noktadan bu uca uzaklık G/3 (yıldız merkezi dış çember merkezinden 1.2833R). Tek kaynak `araclar/uret.py` ve Swift'te `AyYildizOran`.
 
 ### Marka mührü (karar: 14 Aralık 2026)
-Ay-yıldız devlet amblemi niteliğinde olduğundan, onu içeren bir işaret marka olarak tescil edilemez (6769 sayılı SMK m.5/1-g ve ğ; Paris Sözleşmesi 6 mükerrer 2). Bu yüzden **marka mührü ve uygulama ikonları ay-yıldız taşımaz**: mühür, ufuk çizgisinden doğan kırmızı ışık ve altında 1923'tür. Işın çizilmez (ışınlı güneş siyasi bir amblemi çağrıştırabilir). Ay-yıldız yalnız bayram ve anma görünümlerinde, duvar kağıtlarında ve saat kadranında, resmî oranlarıyla yer alır. Tescile gitmeden önce bir marka vekiline danışılır.
+Ay-yıldız devlet amblemi niteliğinde olduğundan, onu içeren bir işaret marka olarak tescil edilemez (6769 sayılı SMK m.5/1-g ve ğ; Paris Sözleşmesi 6 mükerrer 2). Bu yüzden **marka mührü ve uygulama ikonları ay-yıldız taşımaz**: mühür, ufuk çizgisinden doğan kırmızı ışık ve altında 1923'tür. Işın çizilmez (ışınlı güneş siyasi bir amblemi çağrıştırabilir). Ay-yıldız yalnız bayram ve anma görünümlerinde, duvar kâğıtlarında ve saat kadranında, resmî oranlarıyla yer alır. Tescile gitmeden önce bir marka vekiline danışılır.
 
 ### Ramazan: iftar ve sahur
 Ramazan'da Mac menü çubuğu ve Apple Watch iftar/sahur sayacı gösterir. Vakitler Yaşam Rehberi ile aynı hesaptan gelir (adhan, "Turkey" yöntemi: imsak 18°, yatsı 17°, Diyanet temkinleri), resmî takvimle 1–2 dakika fark olabilir. Konum izni yalnız Ramazan'a bir gün kala ve Ramazan içinde istenir; izin yoksa İstanbul vakitleri kullanılır. Ramazan'ın başlangıcı ve bayram, Diyanet'in yayımladığı yıllarda Diyanet listesinden alınır.
@@ -100,9 +100,9 @@ Ramazan'da Mac menü çubuğu ve Apple Watch iftar/sahur sayacı gösterir. Vaki
 |---|---|---|
 | Wear OS | Gerçek saat yüzü (Watch Face Format) | `Saat/kadran-analog-wearos` |
 | Apple Watch | Saat yüzü yapılamaz; komplikasyon, widget ve Fotoğraflar kadranı | `Saat/kadran-dijital-apple-watch` (komplikasyon dili), `Arkaplanlar/gece-ufku-saat` |
-| iPhone / iPad | Duvar kağıdı, widget, koyu/renkli ikon | `Arkaplanlar/gece-ufku-telefon`, `SkorKarti` widget dili |
-| Android | Duvar kağıdı, ikon paketi, Material You rengi | aynı + `Simgeler` |
-| macOS / Windows / Linux | Duvar kağıdı, vurgu rengi; Windows `.deskthemepack`; Pardus GTK teması | `Arkaplanlar/gece-ufku-masaustu` |
+| iPhone / iPad | Duvar kâğıdı, widget, koyu/renkli ikon | `Arkaplanlar/gece-ufku-telefon`, `SkorKarti` widget dili |
+| Android | Duvar kâğıdı, ikon paketi, Material You rengi | aynı + `Simgeler` |
+| macOS / Windows / Linux | Duvar kâğıdı, vurgu rengi; Windows `.deskthemepack`; Pardus GTK teması | `Arkaplanlar/gece-ufku-masaustu` |
 
 ### MrAnduvOS ile eşitleme (Emre, 20 Aralık 2026)
 Gece Ufku ile MrAnduvOS'un ana teması tek tema gibi gelişir (Kaptan Mecit ↔ Champion Battle Manager gibi); birinde yapılan görsel iyileştirme öbürüne kendiliğinden geçer.

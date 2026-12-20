@@ -13,19 +13,32 @@ permissions:
   contents: read
   actions: write
 
+concurrency:
+  group: esitleme-bekcisi
+  cancel-in-progress: false
+
 jobs:
   bak:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Manzaralar değişti mi?
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          yeni="$(gh api repos/emreanduv/mranduvos/contents/tasarim --jq '.[]|select(.name=="duvar").sha')"
-          [ -n "$yeni" ] || { echo "MrAnduvOS'a ulaşılamadı"; exit 1; }
-          oku() { gh release download "$1" -p manzaralar-kaynak.txt -O - 2>/dev/null || true; }
+          yeni="$(bash platformlar/araclar/manzaralar.sh --anahtar)"
+          etkin() {
+            local sayi
+            sayi="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/$1/runs?branch=main&per_page=100" --jq '.workflow_runs[] | select(.status != "completed") | .id')" || exit 1
+            [ -n "$sayi" ]
+          }
+          oku() {
+            local varlik
+            varlik="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name==\"$1\") | .assets[] | select(.name==\"manzaralar-kaynak.txt\") | .name")" || return 1
+            if [ -n "$varlik" ]; then gh release download "$1" -p "$varlik" -O -; fi
+          }
           masaustu="$(oku masaustu-paket)"; mac="$(oku macos-paket)"
           echo "MrAnduvOS: $yeni · masaüstü: ${masaustu:-yok} · mac: ${mac:-yok}"
-          [ "$masaustu" = "$yeni" ] || gh workflow run masaustu.yml --ref main
-          [ "$mac" = "$yeni" ] || gh workflow run macos.yml --ref main
+          if [ "$masaustu" != "$yeni" ] && ! etkin masaustu.yml; then gh workflow run masaustu.yml --ref main; fi
+          if [ "$mac" != "$yeni" ] && ! etkin macos.yml; then gh workflow run macos.yml --ref main; fi

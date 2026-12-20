@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Windows 10/11 için Mr. Anduv! 1923 .deskthemepack üretir (CAB arşivi: .theme + duvar kağıtları).
+"""Windows 10/11 için Mr. Anduv! 1923 .deskthemepack üretir (CAB arşivi: .theme + duvar kâğıtları).
 Kullanım: python3 platformlar/araclar/windows_tema.py [--manzara KLASOR] [--cikti KLASOR]
   (repo kökünden; gerekli: pip install cabarchive, ImageMagick)
   --manzara: MrAnduvOS manzaraları (platformlar/araclar/manzaralar.sh); verilirse gösteriye eklenir ve
@@ -21,6 +21,13 @@ ap.add_argument("--manzara")
 ap.add_argument("--cikti")
 arg = ap.parse_args()
 MANZARALAR = sorted(glob.glob(os.path.join(arg.manzara, "*.jpg"))) if arg.manzara else []
+if arg.manzara and not MANZARALAR:
+    ap.error("Manzara klasöründe JPEG yok")
+if MANZARALAR:
+    with open(os.path.join(arg.manzara, "KAYNAK-MANZARALAR.txt"), "rb") as kaynak:
+        atif = kaynak.read()
+    if not atif.strip():
+        ap.error("Atıf dosyası boş")
 ARALIK = 60000 if MANZARALAR else 1800000
 
 TEMA = r"""; Mr. Anduv! 1923 — Gece Ufku
@@ -63,6 +70,8 @@ for cikti, baslik, mod, resimler in PAKETLER:
         resimler = resimler[:1]  # aynı Gece Ufku'nun öbür boyları gösteride tekrar etmesin
     resimler = resimler + [(m, "manzara-" + os.path.splitext(os.path.basename(m))[0]) for m in MANZARALAR]
     arc = CabArchive()
+    if MANZARALAR:
+        arc["KAYNAK-MANZARALAR.txt"] = CabFile(atif)
     with tempfile.TemporaryDirectory() as t:
         for kaynak, ad in resimler:
             j = os.path.join(t, ad + ".jpg")

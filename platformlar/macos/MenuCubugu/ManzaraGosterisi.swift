@@ -27,8 +27,12 @@ final class ManzaraGosterisi {
     func baslat() {
         durdur()
         guard ManzaraGosterisi.acik, !manzaralar.isEmpty else { return }
+        _ = TemaUygulayici.duvarKagidi()
         let t = Timer(timeInterval: 60, repeats: true) { _ in
-            Task { @MainActor in ManzaraGosterisi.shared.ilerle() }
+            Task { @MainActor in
+                guard ManzaraGosterisi.acik, ManzaraGosterisi.shared.zamanlayici != nil else { return }
+                ManzaraGosterisi.shared.ilerle()
+            }
         }
         t.tolerance = 2
         RunLoop.main.add(t, forMode: .common)

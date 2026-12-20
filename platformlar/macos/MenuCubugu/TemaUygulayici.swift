@@ -2,7 +2,7 @@ import AppKit
 import ServiceManagement
 
 /// "Temayı uygula": Mac'e Gece Ufku'nun tamamını tek seferde uygular.
-/// Duvar kağıdı (dinamik), koyu görünüm, kırmızı vurgu rengi, ekran koruyucu ve girişte açılma.
+/// Duvar kâğıdı (dinamik), koyu görünüm, kırmızı vurgu rengi, ekran koruyucu ve girişte açılma.
 @MainActor
 enum TemaUygulayici {
     struct Sonuc { var tamam: [String] = []; var olmadi: [String] = [] }
@@ -11,7 +11,7 @@ enum TemaUygulayici {
         let tr = dil == .tr
         var s = Sonuc()
         func kaydet(_ ok: Bool, _ ad: String) { ok ? s.tamam.append(ad) : s.olmadi.append(ad) }
-        kaydet(duvarKagidi(), tr ? "Duvar kağıdı" : "Wallpaper")
+        kaydet(duvarKagidi(), tr ? "Duvar kâğıdı" : "Wallpaper")
         let gAd = ["gun": tr ? "Aydınlık görünüm" : "Light mode", "gece": tr ? "Koyu görünüm" : "Dark mode"][gorunum] ?? (tr ? "Otomatik görünüm" : "Auto appearance")
         kaydet(gorunumUygula(gorunum), gAd)
         kaydet(kirmiziVurgu(), tr ? "Kırmızı vurgu" : "Red accent")

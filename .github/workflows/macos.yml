@@ -8,16 +8,20 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: paket-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   derle:
-    name: Dinamik duvar kağıdı, ekran koruyucu, menü çubuğu uygulaması
+    name: Dinamik duvar kâğıdı, ekran koruyucu, menü çubuğu uygulaması
     runs-on: macos-15
     defaults:
       run:
         working-directory: platformlar/macos
     steps:
       - uses: actions/checkout@v4
-      - name: Dinamik duvar kağıdı (.heic)
+      - name: Dinamik duvar kâğıdı (.heic)
         run: swift DinamikDuvar/main.swift ../../mr-anduv-1923/png/macos-dinamik Kaynaklar/Gece-Ufku-Dinamik.heic
       - name: MrAnduvOS manzaralarını çek (her dakika değişen gösteri için)
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -26,7 +30,7 @@ jobs:
           for f in "$RUNNER_TEMP"/mz/*.jpg; do cp "$f" "Kaynaklar/manzara-$(basename "$f")"; done
           cp "$RUNNER_TEMP/mz/KAYNAK-MANZARALAR.txt" Kaynaklar/
           mkdir -p cikti
-          gh api repos/emreanduv/mranduvos/contents/tasarim --jq '.[]|select(.name=="duvar").sha' > cikti/manzaralar-kaynak.txt
+          cp "$RUNNER_TEMP/mz/manzaralar-kaynak.txt" cikti/
       - name: XcodeGen
         run: brew install xcodegen && xcodegen generate
       - name: Derle (ad-hoc imzalı)
@@ -78,6 +82,7 @@ jobs:
           mkdir -p cikti
           P=build/Build/Products/Release
           ls "$P/Gece Ufku.app/Contents/Resources/" | grep -c '^manzara-' 
+          cmp Kaynaklar/KAYNAK-MANZARALAR.txt "$P/Gece Ufku.app/Contents/Resources/KAYNAK-MANZARALAR.txt"
           ditto -c -k --keepParent "$P/Gece Ufku.app" "cikti/Gece-Ufku-Menu.app.zip"
           ditto -c -k --keepParent "$P/Gece Ufku.saver" "cikti/Gece-Ufku.saver.zip"
           cp Kaynaklar/Gece-Ufku-Dinamik.heic Kaynaklar/klasor-gece-ufku.png cikti/
@@ -91,5 +96,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view macos-paket >/dev/null 2>&1 || gh release create macos-paket --title "Gece Ufku — macOS paketi" --notes "Dinamik duvar kağıdı, ekran koruyucu ve menü çubuğu uygulaması. Kurulum: platformlar/macos/README.md"
-          gh release upload macos-paket cikti/* --clobber
+          gh release view macos-paket >/dev/null 2>&1 || gh release create macos-paket --title "Gece Ufku — macOS paketi" --notes "Dinamik duvar kâğıdı, ekran koruyucu ve menü çubuğu uygulaması. Kurulum: platformlar/macos/README.md"
+          gh release upload macos-paket cikti/Gece-* cikti/klasor-gece-ufku.png --clobber
+          gh release upload macos-paket cikti/manzaralar-kaynak.txt --clobber
