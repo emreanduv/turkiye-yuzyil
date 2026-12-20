@@ -3,6 +3,7 @@
 # Kullanım: bash kur.sh            (koyu, Gece Ufku)
 #           bash kur.sh --aydinlik  (aydınlık görünüm)
 #           bash kur.sh --kaldir    (kurulumdan önceki bütün ayarlara döner)
+# MrAnduvOS'ta Gece Ufku zaten kuruludur; betik bunu söyleyip çıkar (--zorla ile yine kurar).
 # Yönetici yetkisi istemez; yalnız kendi kullanıcının ayarlarını değiştirir.
 # Kurulumdan önce değiştirilecek her ayarın eski değeri bir veri dosyasına yazılır (betik olarak çalıştırılmaz);
 # --kaldir her ayarı tek tek geri yükler ve sonucu denetler.
@@ -14,7 +15,18 @@ mkdir -p "$HEDEF"
 chmod 700 "$HEDEF"
 
 kip="koyu"
-case "${1:-}" in --aydinlik) kip="aydinlik";; --kaldir) kip="kaldir";; esac
+zorla=0
+for a in "$@"; do
+  case "$a" in --aydinlik) kip="aydinlik";; --kaldir) kip="kaldir";; --zorla) zorla=1;; esac
+done
+
+# MrAnduvOS'ta Gece Ufku sistemin kendisinde gelir (duvar kâğıtları, simgeler, renkler, gösteri).
+# Bu paket başka dağıtımlar için; MrAnduvOS'ta kurulursa sistemin ayarlarıyla çakışır.
+if [ "$kip" != "kaldir" ] && [ "$zorla" = 0 ] && grep -qs '^ID=mranduvos' /etc/os-release; then
+  echo "Gece Ufku MrAnduvOS'ta zaten kurulu; bir şey yapmana gerek yok."
+  echo "Yine de bu paketi kurmak istersen: bash kur.sh --zorla"
+  exit 0
+fi
 
 var() { command -v "$1" >/dev/null 2>&1; }
 gs_var() { var gsettings && gsettings list-schemas 2>/dev/null | grep -qx "$1"; }
