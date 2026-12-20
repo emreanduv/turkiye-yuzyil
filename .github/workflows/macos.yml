@@ -2,7 +2,7 @@ name: macOS paketi
 
 on:
   push:
-    paths: ["platformlar/macos/**", "mr-anduv-1923/png/macos-dinamik/**", ".github/workflows/macos.yml"]
+    paths: ["platformlar/macos/**", "platformlar/araclar/manzaralar.sh", "mr-anduv-1923/png/macos-dinamik/**", ".github/workflows/macos.yml"]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Dinamik duvar kağıdı (.heic)
         run: swift DinamikDuvar/main.swift ../../mr-anduv-1923/png/macos-dinamik Kaynaklar/Gece-Ufku-Dinamik.heic
+      - name: MrAnduvOS manzaralarını çek (her dakika değişen gösteri için)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          bash ../araclar/manzaralar.sh "$RUNNER_TEMP/mz"
+          for f in "$RUNNER_TEMP"/mz/*.jpg; do cp "$f" "Kaynaklar/manzara-$(basename "$f")"; done
+          cp "$RUNNER_TEMP/mz/KAYNAK-MANZARALAR.txt" Kaynaklar/
+          mkdir -p cikti
+          gh api repos/emreanduv/mranduvos/contents/tasarim --jq '.[]|select(.name=="duvar").sha' > cikti/manzaralar-kaynak.txt
       - name: XcodeGen
         run: brew install xcodegen && xcodegen generate
       - name: Derle (ad-hoc imzalı)
@@ -69,6 +77,7 @@ jobs:
         run: |
           mkdir -p cikti
           P=build/Build/Products/Release
+          ls "$P/Gece Ufku.app/Contents/Resources/" | grep -c '^manzara-' 
           ditto -c -k --keepParent "$P/Gece Ufku.app" "cikti/Gece-Ufku-Menu.app.zip"
           ditto -c -k --keepParent "$P/Gece Ufku.saver" "cikti/Gece-Ufku.saver.zip"
           cp Kaynaklar/Gece-Ufku-Dinamik.heic Kaynaklar/klasor-gece-ufku.png cikti/

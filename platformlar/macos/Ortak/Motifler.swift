@@ -350,6 +350,7 @@ extension Dil {
         "Koyu": ["Tünd", "Қараңғы", "Qorongʻi", "Dunkel", "Dark"],
         "Temayı uygula (hepsi)": ["Temanı tətbiq et (hamısı)", "Тақырыпты қолдану (барлығы)", "Mavzuni qoʻllash (hammasi)", "Ganzes Design anwenden", "Apply the whole theme"],
         "Klasörü Gece Ufku'ya boya…": ["Qovluğu Gece Ufku rənginə boya…", "Қалтаны Gece Ufku түсіне бояу…", "Jildni Gece Ufku rangiga boʻyash…", "Ordner im Gece-Ufku-Stil färben…", "Paint a folder…"],
+        "Her dakika manzara": ["Hər dəqiqə mənzərə", "Әр минут сайын табиғат көрінісі", "Har daqiqada manzara", "Jede Minute eine Landschaft", "A new landscape every minute"],
         "Dil": ["Dil", "Тіл", "Til", "Sprache", "Language"],
         "Çıkış": ["Çıxış", "Шығу", "Chiqish", "Beenden", "Quit"],
         "Saygı duruşu": ["Hörmət sükutu", "Құрмет кідірісі", "Hurmat sukuti", "Schweigeminute", "A minute of silence"],

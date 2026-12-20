@@ -104,6 +104,13 @@ Ramazan'da Mac menü çubuğu ve Apple Watch iftar/sahur sayacı gösterir. Vaki
 | Android | Duvar kağıdı, ikon paketi, Material You rengi | aynı + `Simgeler` |
 | macOS / Windows / Linux | Duvar kağıdı, vurgu rengi; Windows `.deskthemepack`; Pardus GTK teması | `Arkaplanlar/gece-ufku-masaustu` |
 
+### MrAnduvOS ile eşitleme (Emre, 20 Aralık 2026)
+Gece Ufku ile MrAnduvOS'un ana teması tek tema gibi gelişir (Kaptan Mecit ↔ Champion Battle Manager gibi); birinde yapılan görsel iyileştirme öbürüne kendiliğinden geçer.
+- **Gece Ufku çizimleri ve mühür** tek kaynak burasıdır; MrAnduvOS her derlemede alır (`mranduvos/tasarim/gece-ufku-esitle.sh`).
+- **Manzaralar** tek kaynak MrAnduvOS'tur (`tasarim/duvar/foto`: Pardus 25 fotoğrafları, CC BY-SA, fotoğrafçılarıyla; `gercekci`: yapay zekâyla üretilmiş gerçekçi görseller). Buradaki Mac, Windows, Linux paketleri ve duvar kâğıdı arşivi onları derlemede çeker (`platformlar/araclar/manzaralar.sh`); `esitleme.yml` her gün bakar, yeni manzara varsa paketleri yeniden derletir. Kaynak ve atıf `KAYNAK-MANZARALAR.txt` ile her pakete girer.
+- Varsayılan iki yanda aynı: Gece Ufku'yla başlar, duvar kâğıdı her dakika bir manzaraya geçer, kapatılabilir (Mac: menüde "Her dakika manzara"; Windows: Kişiselleştirme → Arka plan; Linux: `bash kur.sh --sabit`).
+- Kopya elle güncellenmez; değişiklik önce tek kaynağına girer.
+
 Tema paketi ücretsiz ve açık kaynak yayınlanır. Oyunlar ($1.99) yalnızca bu sistemin özgün çizimlerini kullanır.
 
 ## Ses ve dil

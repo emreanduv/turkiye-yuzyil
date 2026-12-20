@@ -4,6 +4,12 @@ import SwiftUI
 @main
 struct GeceUfkuMenuApp: App {
     @StateObject private var sayac = GunSayaci()
+    init() {
+        // Tema uygulanmışsa manzara gösterisi açılışta kaldığı yerden sürer
+        if UserDefaults.standard.bool(forKey: "temaUygulandi") {
+            Task { @MainActor in ManzaraGosterisi.shared.baslat() }
+        }
+    }
     var body: some Scene {
         MenuBarExtra {
             MenuIcerik()
@@ -22,6 +28,7 @@ struct MenuIcerik: View {
     @Environment(\.colorScheme) private var sistemRengi
     @State private var dilOnaylandi = false
     @State private var mesaj = ""
+    @State private var manzara = ManzaraGosterisi.acik
 
     var body: some View {
         let dil = Dil(rawValue: kayitliDil)
@@ -104,6 +111,11 @@ struct MenuIcerik: View {
                 }
                 Button { temayiUygula(dil) } label: { Label(dil.cevir("Temayı uygula (hepsi)"), systemImage: "sparkles") }
                     .buttonStyle(MenuDugme(birincil: true, t: t))
+                if !ManzaraGosterisi.shared.manzaralar.isEmpty {
+                    Toggle(isOn: $manzara) { Text(dil.cevir("Her dakika manzara")).font(.system(size: 13, weight: .semibold)) }
+                        .toggleStyle(.switch)
+                        .onChange(of: manzara) { _, yeni in ManzaraGosterisi.acik = yeni }
+                }
                 Button { klasorBoya() } label: { Label(dil.cevir("Klasörü Gece Ufku'ya boya…"), systemImage: "folder") }
                     .buttonStyle(MenuDugme(t: t))
                 HStack(spacing: 8) {
@@ -135,6 +147,7 @@ struct MenuIcerik: View {
 
     private func temayiUygula(_ dil: Dil) {
         let r = TemaUygulayici.hepsi(dil: dil, gorunum: gorunum)
+        ManzaraGosterisi.shared.baslat()
         mesaj = (r.tamam.isEmpty ? "" : "✓ " + r.tamam.joined(separator: ", "))
             + (r.olmadi.isEmpty ? "" : "\n✗ " + r.olmadi.joined(separator: ", "))
     }
