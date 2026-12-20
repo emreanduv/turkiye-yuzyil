@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Windows 10/11 için Mr. Anduv! 1923 .deskthemepack üretir (CAB arşivi: .theme + duvar kağıtları).
+"""Windows 10/11 için Mr. Anduv! 1923 .deskthemepack üretir (CAB arşivi: .theme + duvar kâğıtları).
 Kullanım: python3 platformlar/araclar/windows_tema.py [--manzara KLASOR] [--cikti KLASOR]
   (repo kökünden; gerekli: pip install cabarchive, ImageMagick)
   --manzara: MrAnduvOS manzaraları (platformlar/araclar/manzaralar.sh); verilirse gösteriye eklenir ve

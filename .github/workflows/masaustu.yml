@@ -1,4 +1,4 @@
-name: Masaüstü paketleri (Windows, Linux, duvar kağıtları)
+name: Masaüstü paketleri (Windows, Linux, duvar kâğıtları)
 
 on:
   push:
@@ -43,5 +43,5 @@ jobs:
       - name: Sürüm sayfasına yükle (masaustu-paket)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release view masaustu-paket >/dev/null 2>&1 || gh release create masaustu-paket --title "Gece Ufku 1923 — Windows, Linux ve duvar kağıtları" --notes "Windows: .deskthemepack dosyasına çift tıkla. Linux: arşivi aç, bash kur.sh. Duvar kağıtları: telefon, tablet, saat ve masaüstü boyları ile MrAnduvOS manzaraları."
+          gh release view masaustu-paket >/dev/null 2>&1 || gh release create masaustu-paket --title "Gece Ufku 1923 — Windows, Linux ve duvar kâğıtları" --notes "Windows: .deskthemepack dosyasına çift tıkla. Linux: arşivi aç, bash kur.sh. Duvar kâğıtları: telefon, tablet, saat ve masaüstü boyları ile MrAnduvOS manzaraları."
           gh release upload masaustu-paket cikti/* --clobber

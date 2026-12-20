@@ -4,7 +4,7 @@ import SwiftUI
 public enum Anduv1923 {
     public enum Tema { case gece, gun }
 
-    /// Sayfa ve ekran arka planı. Gece: Pardus yüzyıl duvar kağıdının en koyu laciverti.
+    /// Sayfa ve ekran arka planı. Gece: Pardus yüzyıl duvar kâğıdının en koyu laciverti.
     public static func zemin(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 0.0549, green: 0.0784, blue: 0.1569) : Color(red: 0.9569, green: 0.9608, blue: 0.9725) }
     /// Kartlar, tablolar, FM2010 tarzı içerik panelleri.
     public static func panel(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 0.0941, green: 0.1333, blue: 0.2549) : Color(red: 1.0000, green: 1.0000, blue: 1.0000) }
@@ -12,7 +12,7 @@ public enum Anduv1923 {
     public static func panelUst(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 0.1333, green: 0.1882, blue: 0.3529) : Color(red: 0.9098, green: 0.9216, blue: 0.9490) }
     /// Panel kenarları ve satır ayırıcıları (dekoratif; metin taşımaz).
     public static func cizgi(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 0.1804, green: 0.2471, blue: 0.4471) : Color(red: 0.8039, green: 0.8275, blue: 0.8784) }
-    /// Kimlik rengi — kaynak duvar kağıdının gece laciverti. Büyük alanlar, kapaklar, saat kadranı zemini. Üstünde metin: murekkep-ters.
+    /// Kimlik rengi — kaynak duvar kâğıdının gece laciverti. Büyük alanlar, kapaklar, saat kadranı zemini. Üstünde metin: murekkep-ters.
     public static func lacivert(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 0.1176, green: 0.1647, blue: 0.3098) : Color(red: 0.1176, green: 0.1647, blue: 0.3098) }
     /// Kimlik rengi — bayrak kırmızısı. Birincil buton, canlı skor, aktif sekme çizgisi. Üstünde metin: al-ustu (4.8:1 / 5.9:1).
     public static func al(_ t: Tema = .gece) -> Color { t == .gece ? Color(red: 0.8902, green: 0.0235, blue: 0.0745) : Color(red: 0.7843, green: 0.0627, blue: 0.1804) }

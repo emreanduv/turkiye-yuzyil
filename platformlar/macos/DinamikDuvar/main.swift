@@ -1,4 +1,4 @@
-// Dört sahneden (Şafak, Gün, Akşam, Gece) saate göre değişen macOS dinamik duvar kağıdı (.heic) üretir.
+// Dört sahneden (Şafak, Gün, Akşam, Gece) saate göre değişen macOS dinamik duvar kâğıdı (.heic) üretir.
 // Kullanım: swift DinamikDuvar/main.swift <png klasörü> <çıktı.heic>
 import AVFoundation
 import Foundation

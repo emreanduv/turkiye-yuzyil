@@ -47,7 +47,7 @@ final class GeceUfkuView: ScreenSaverView {
             ctx.addLine(to: CGPoint(x: c.x + c.boy * 0.55, y: c.y + c.boy))
             ctx.strokePath()
         }
-        // hilalin etrafında nefes alan parıltı (duvar kağıdındaki konum: x %70, y %43.5)
+        // hilalin etrafında nefes alan parıltı (duvar kâğıdındaki konum: x %70, y %43.5)
         let oz = Takvim1923.ozelGun()
         let sade = oz?.tur == .anma || Takvim1923.saygiDurusu()
         let merkez = CGPoint(x: b.width * 0.70 - b.height * 0.176 * CGFloat(AyYildizOran.ortaKayma), y: b.height * (1 - 0.435))

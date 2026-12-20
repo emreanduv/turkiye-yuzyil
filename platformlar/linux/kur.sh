@@ -53,6 +53,7 @@ xf_kur() { yedekle xf "$1" "$2"; xfconf-query -c "$1" -p "$2" -s "$3" 2>/dev/nul
 if [ "$kip" = "kaldir" ]; then
   if [ ! -s "$YEDEK" ]; then echo "Kaydedilmiş önceki ayar yok; geri alınacak bir şey bulunmadı."; exit 0; fi
   hata=0
+  kde_duvar=0
   while IFS=$'\t' read -r tur yer anahtar deger; do
     case "$tur" in
       gs)
@@ -63,12 +64,17 @@ if [ "$kip" = "kaldir" ]; then
         else xfconf-query -c "$yer" -p "$anahtar" -s "$deger" 2>/dev/null || { echo "✗ geri alınamadı: $yer $anahtar"; hata=1; }; fi ;;
       kde)
         # KDE Plasma eski duvar kâğıdını dışarıdan okumaya izin vermez; renk şeması geri alınır, duvar kâğıdı Plasma ayarından seçilir.
-        if [ "$yer" = "renk" ] && var plasma-apply-colorscheme; then plasma-apply-colorscheme "$anahtar" >/dev/null 2>&1 || hata=1; fi ;;
+        if [ "$yer" = "renk" ] && var plasma-apply-colorscheme; then plasma-apply-colorscheme "$anahtar" >/dev/null 2>&1 || hata=1; fi
+        [ "$yer" = "duvar" ] && kde_duvar=1 ;;
     esac
   done < "$YEDEK"
+  if [ "$kde_duvar" = 1 ]; then
+    # Kısmi geri dönüşü tam başarı gibi göstermeyiz (ChatGPT denetimi K-06)
+    echo "KDE Plasma: renk şeması geri alındı. Plasma eski duvar kâğıdını okumaya izin vermediği için duvar kâğıdını Masaüstü ve Duvar Kâğıdı ayarından kendin seçmelisin."
+  fi
   if [ "$hata" = 0 ]; then
     mv "$YEDEK" "$YEDEK.geri-alindi"
-    echo "Önceki ayarlara dönüldü."
+    if [ "$kde_duvar" = 1 ]; then echo "Öbür ayarlar önceki hâline döndü."; else echo "Önceki ayarlara dönüldü."; fi
   else
     echo "Bazı ayarlar geri alınamadı (yukarıda). Yedek dosyası korunuyor: $YEDEK"
     exit 1
@@ -142,6 +148,7 @@ fi
 if var plasma-apply-wallpaperimage; then
   eski="$(kreadconfig5 --file kdeglobals --group General --key ColorScheme 2>/dev/null || kreadconfig6 --file kdeglobals --group General --key ColorScheme 2>/dev/null || true)"
   [ -n "$eski" ] && yedekle kde renk "$eski"
+  yedekle kde duvar "-"   # geri alınamayan ayar; --kaldir kullanıcıya açıkça söyler
   plasma-apply-wallpaperimage "$RESIM" >/dev/null
   if [ "$kip" = "koyu" ]; then plasma-apply-colorscheme BreezeDark >/dev/null 2>&1 || true
   else plasma-apply-colorscheme BreezeLight >/dev/null 2>&1 || true; fi
@@ -153,6 +160,7 @@ if [ "${#uygulanan[@]}" -gt 0 ]; then
   echo "Gece Ufku uygulandı (${uygulanan[*]}, $kip)."
   [ "$DUVAR" != "$RESIM" ] && echo "Duvar kâğıdı her dakika bir manzaraya geçer. Yalnız Gece Ufku için: bash kur.sh --sabit"
   echo "Geri almak için: bash kur.sh --kaldir"
+  [[ " ${uygulanan[*]} " == *" KDE Plasma"* ]] && echo "Not: KDE Plasma'da --kaldir renk şemasını geri alır; eski duvar kâğıdını Plasma ayarından seçersin."
 else
   echo "Masaüstü tanınmadı. Duvar kâğıtları burada: $HEDEF"
 fi

@@ -1,10 +1,10 @@
 # Türkiye Yüzyılı — Mr. Anduv! 1923 tema paketi
 
-**İndir / Download:** https://emreanduv.github.io/turkiye-yuzyil/ (Mac, Windows, Linux, Wear OS, duvar kağıtları)
+**İndir / Download:** https://emreanduv.github.io/turkiye-yuzyil/ (Mac, Windows, Linux, Wear OS, duvar kâğıtları)
 
 MrAnduvOS'un ana temasıyla eşitlidir: Gece Ufku'yla başlar, duvar kâğıdı her dakika MrAnduvOS'un manzaralarından birine geçer (kapatılabilir). Manzaralar her gün MrAnduvOS'tan kendiliğinden gelir.
 
-Pardus'un yüzyıl masaüstü temasının çatalı ve onun üzerine kurulan **Mr. Anduv! 1923** çoklu platform tema paketi: telefon, tablet, akıllı saat ve masaüstü için duvar kağıtları, saat yüzleri, komplikasyonlar, masaüstü temaları ve oyunlar için tasarım belirteçleri.
+Pardus'un yüzyıl masaüstü temasının çatalı ve onun üzerine kurulan **Mr. Anduv! 1923** çoklu platform tema paketi: telefon, tablet, akıllı saat ve masaüstü için duvar kâğıtları, saat yüzleri, komplikasyonlar, masaüstü temaları ve oyunlar için tasarım belirteçleri.
 
 ![Gece Ufku](mr-anduv-1923/png/arkaplanlar/gece-ufku-masaustu-fhd.png)
 
@@ -12,28 +12,28 @@ Pardus'un yüzyıl masaüstü temasının çatalı ve onun üzerine kurulan **Mr
 
 | Klasör | Ne var |
 |---|---|
-| `mr-anduv-1923/svg`, `png` | Gece Ufku duvar kağıtları (iPhone, Android, iPad, MacBook, 4K/FHD masaüstü, Apple Watch, Wear OS), logolar, saat kadranı taslakları, simgeler |
+| `mr-anduv-1923/svg`, `png` | Gece Ufku duvar kâğıtları (iPhone, Android, iPad, MacBook, 4K/FHD masaüstü, Apple Watch, Wear OS), logolar, saat kadranı taslakları, simgeler |
 | `mr-anduv-1923/belirtecler` | Tek kaynaktan üretilen renk/ölçü dosyaları: CSS, JS, Swift, Kotlin, C# (Unity), GDScript (Godot), JSON |
 | `mr-anduv-1923/bilesenler` | Web/Capacitor oyunları için hazır arayüz bileşenleri (Buton, Panel, Rozet, SkorKarti, SekmeCubugu, DilSecimi, Imza) |
 | `platformlar/wear-os` | Wear OS saat yüzü "Gece Ufku 1923" (Watch Face Format, kod içermez) |
 | `platformlar/apple-watch` | Apple Watch uygulaması + kadran komplikasyonları (WidgetKit) |
 | `platformlar/windows` | Windows 10/11 teması (`.deskthemepack`) |
-| `platformlar/macos` | macOS: gün boyu değişen dinamik duvar kağıdı, ekran koruyucu, menü çubuğu uygulaması, klasör ikonu (Releases › macos-paket) |
+| `platformlar/macos` | macOS: gün boyu değişen dinamik duvar kâğıdı, ekran koruyucu, menü çubuğu uygulaması, klasör ikonu (Releases › macos-paket) |
 | `mr-anduv-1923/ortak` | Ortak modül: açılış mührü, dil sorusu, imza, bayram/kandil takvimi (tek JS + CSS dosyası) |
 | `mr-anduv-1923/sablonlar` | Mağaza (App Store, Play), sosyal medya (LinkedIn, Instagram) ve ikon ailesi üreticisi; oyun repoları için tema senkronu iş akışı |
 | `uygulamalar/merkez` | Mr. Anduv! Merkez: temalar, oyunlar ve saat yüzleri tek ekranda (ilk sürüm) |
-| `images/mr-anduv-gece-ufku.png` | Pardus (GNOME/XFCE) paketine giren duvar kağıdı |
-| kökteki diğer klasörler | Pardus'un özgün yüzyıl teması (ikonlar, duvar kağıdı, Debian paketi) |
+| `images/mr-anduv-gece-ufku.png` | Pardus (GNOME/XFCE) paketine giren duvar kâğıdı |
+| kökteki diğer klasörler | Pardus'un özgün yüzyıl teması (ikonlar, duvar kâğıdı, Debian paketi) |
 
 ## Kurulum
 
-- **iPhone / iPad:** `png/arkaplanlar/gece-ufku-iphone.png` ya da `-ipad.png` dosyasını Fotoğraflar'a kaydet → Ayarlar › Duvar Kağıdı › Yeni Duvar Kağıdı Ekle.
-- **Android:** `gece-ufku-android.png` → uzun bas › Duvar kağıdı ve stil. Material You renk paleti duvar kağıdından lacivert/kırmızıyı kendisi alır.
+- **iPhone / iPad:** `png/arkaplanlar/gece-ufku-iphone.png` ya da `-ipad.png` dosyasını Fotoğraflar'a kaydet → Ayarlar › Duvar Kâğıdı › Yeni Duvar Kâğıdı Ekle.
+- **Android:** `gece-ufku-android.png` → uzun bas › Duvar kâğıdı ve stil. Material You renk paleti duvar kâğıdından lacivert/kırmızıyı kendisi alır.
 - **Apple Watch:** `gece-ufku-apple-watch.png` iPhone'da Fotoğraflar'a → Watch uygulaması › Kadran Galerisi › Fotoğraflar. Komplikasyonlar için `platformlar/apple-watch` uygulaması (TestFlight ile).
 - **Wear OS:** Actions sekmesinde "Wear OS saat yüzü" çalıştırmasının çıktısındaki APK'yı saate `adb install` ile kur ya da Play Store'dan (yayınlandığında).
 - **Windows:** `platformlar/windows/Mr-Anduv-1923-Gece-Ufku.deskthemepack` dosyasına çift tıkla. Koyu mod ve kırmızı vurgu rengiyle gelir.
-- **macOS:** [platformlar/macos/README.md](platformlar/macos/README.md) — dinamik duvar kağıdı, ekran koruyucu, menü çubuğu uygulaması.
-- **Pardus / Debian:** `make install` (ya da paketi derle); Gece Ufku, Arka Plan ayarlarında diğer yüzyıl duvar kağıtlarının yanında görünür.
+- **macOS:** [platformlar/macos/README.md](platformlar/macos/README.md) — dinamik duvar kâğıdı, ekran koruyucu, menü çubuğu uygulaması.
+- **Pardus / Debian:** `make install` (ya da paketi derle); Gece Ufku, Arka Plan ayarlarında diğer yüzyıl duvar kâğıtlarının yanında görünür.
 
 ## Oyunlarda kullanım
 
@@ -51,7 +51,7 @@ Gerekenler: Python 3, `rsvg-convert`, ImageMagick, `pip install cabarchive`, Bar
 
 ## Pardus'a katkı
 
-[PARDUS-KATKI.md](PARDUS-KATKI.md): Gece Ufku duvar kağıdını Pardus'un asıl reposuna önermek için adımlar ve PR metni.
+[PARDUS-KATKI.md](PARDUS-KATKI.md): Gece Ufku duvar kâğıdını Pardus'un asıl reposuna önermek için adımlar ve PR metni.
 
 ## Lisans ve emek
 

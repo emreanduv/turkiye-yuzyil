@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mr. Anduv! 1923 — görsel üretici.
-Tüm duvar kağıtlarını, saat kadranlarını, logoları ve simgeleri SVG olarak üretir;
+Tüm duvar kâğıtlarını, saat kadranlarını, logoları ve simgeleri SVG olarak üretir;
 ardından rsvg-convert ile PNG çıktılarını alır.
 Kullanım:  python3 araclar/uret.py   (mr-anduv-1923/ klasöründen)
 Gerekli yazı tipleri: Barlow Condensed, Inter, JetBrains Mono (fontlar/ klasöründe).
@@ -92,7 +92,7 @@ BOYUTLAR={
  "gece-ufku-apple-watch":(416,496), "gece-ufku-wear-os":(454,454),
 }
 for n,(w,h) in BOYUTLAR.items(): wallpaper(w,h,n)
-# macOS dinamik duvar kağıdı sahneleri (3456x2160, 16:10)
+# macOS dinamik duvar kâğıdı sahneleri (3456x2160, 16:10)
 os.makedirs("svg/macos-dinamik",exist_ok=True); os.makedirs("png/macos-dinamik",exist_ok=True)
 for i,sh in enumerate(["safak","gun","aksam","gece"]): wallpaper(3456,2160,f"{i}-{sh}",sh,"svg/macos-dinamik")
 os.chdir("svg")
