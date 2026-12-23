@@ -35,7 +35,7 @@ jobs:
         run: brew install xcodegen && xcodegen generate
       - name: İmzalı bildirim biçimi denemeleri (sırsız)
         run: |
-          swiftc MenuCubugu/GuncellemeBildirimi.swift Araclar/main.swift -o "$RUNNER_TEMP/gece-bildirim"
+          swiftc MenuCubugu/GuncellemeBildirimi.swift MenuCubugu/GuncellemeTakas.swift Araclar/main.swift -o "$RUNNER_TEMP/gece-bildirim"
           "$RUNNER_TEMP/gece-bildirim" --self-test
       - name: Derle (ad-hoc imzalı)
         env:

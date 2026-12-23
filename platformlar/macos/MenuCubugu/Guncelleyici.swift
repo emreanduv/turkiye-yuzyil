@@ -67,7 +67,7 @@ final class Guncelleyici {
                 guard yeni.processIdentifier != getpid(), !yeni.isTerminated else { throw GuncellemeHatasi.acilis }
             } catch {
                 do {
-                    try GuncellemeDosyalari.degistir(mevcut, yedek)
+                    try GuncellemeTakas.degistir(mevcut, yedek)
                     try? FileManager.default.removeItem(at: yedek.deletingLastPathComponent())
                 } catch {
                     Self.gunluk.error("Geri alma başarısız; yedek korunuyor: \(yedek.path, privacy: .private)")
@@ -178,14 +178,9 @@ private enum GuncellemeDosyalari {
             throw GuncellemeHatasi.paket
         }
         try fm.removeItem(at: arsiv)
-        try degistir(mevcut, yeni)
+        try GuncellemeTakas.degistir(mevcut, yeni)
         degisti = true
         return yeni
-    }
-
-    static func degistir(_ a: URL, _ b: URL) throws {
-        let sonuc = a.path.withCString { ap in b.path.withCString { bp in renamex_np(ap, bp, UInt32(RENAME_SWAP)) } }
-        if sonuc != 0 { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
     }
 
     static func ekranKoruyucuyuYenile(_ uygulama: URL, derleme: Int, takim: String) {
@@ -203,7 +198,7 @@ private enum GuncellemeDosyalari {
             let yeni = klasor.appendingPathComponent("Gece Ufku.saver")
             guard calistir("/usr/bin/ditto", [kaynak.path, yeni.path]),
                   imzaGecerli(yeni, kimlik: saverKimlik, takim: takim) else { throw GuncellemeHatasi.paket }
-            try degistir(hedef, yeni)
+            try GuncellemeTakas.degistir(hedef, yeni)
         } catch {
             Logger(subsystem: kimlik, category: "Guncelleyici").error("Ekran koruyucu yenilenemedi; eski paket korunuyor.")
         }

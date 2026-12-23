@@ -23,6 +23,37 @@ func dene() throws {
     precondition(!GuncellemeBildirimi(derleme: 29, boyut: b.boyut, sha256: b.sha256, imza: "").dogrula(anahtar: o, mevcut: 28))
     precondition(GuncellemeBildirimi.ozet(Data("bozuk".utf8)) != b.sha256)
     print("İmzalı bildirim: 8/8")
+    // Gerçek macOS renamex_np: uygulama benzeri iki dolu dizin; rollback ve hata yolları.
+    // Uygulama/ekran koruyucu dosyalarına dokunmaz.
+    let fm = FileManager.default
+    let kok = fm.temporaryDirectory.appendingPathComponent("GeceUfkuTest-\(UUID().uuidString)")
+    try fm.createDirectory(at: kok, withIntermediateDirectories: false)
+    defer { try? fm.removeItem(at: kok) }
+    let mevcut = kok.appendingPathComponent("Mevcut.app")
+    let yeni = kok.appendingPathComponent("Yeni.app")
+    let olmayan = kok.appendingPathComponent("Yok.app")
+    try fm.createDirectory(at: mevcut, withIntermediateDirectories: false)
+    try fm.createDirectory(at: yeni, withIntermediateDirectories: false)
+    try Data("28".utf8).write(to: mevcut.appendingPathComponent("numara"))
+    try Data("29".utf8).write(to: yeni.appendingPathComponent("numara"))
+    func oku(_ url: URL) throws -> String {
+        try String(contentsOf: url.appendingPathComponent("numara"), encoding: .utf8)
+    }
+    try GuncellemeTakas.degistir(mevcut, yeni)
+    let kuruldu = try oku(mevcut)
+    let yedek = try oku(yeni)
+    precondition(kuruldu == "29" && yedek == "28")
+    try GuncellemeTakas.degistir(mevcut, yeni)
+    let geriAlindi = try oku(mevcut)
+    let artan = try oku(yeni)
+    precondition(geriAlindi == "28" && artan == "29")
+    do {
+        try GuncellemeTakas.degistir(mevcut, olmayan)
+        fatalError("Olmayan hedefe takas başarılı olmamalı")
+    } catch {}
+    let korundu = try oku(mevcut)
+    precondition(korundu == "28" && !fm.fileExists(atPath: olmayan.path))
+    print("Atomik dizin takası: 3/3")
 }
 
 if CommandLine.arguments == [CommandLine.arguments[0], "--self-test"] {
