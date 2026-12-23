@@ -33,17 +33,23 @@ jobs:
           cp "$RUNNER_TEMP/mz/manzaralar-kaynak.txt" cikti/
       - name: XcodeGen
         run: brew install xcodegen && xcodegen generate
+      - name: İmzalı bildirim biçimi denemeleri (sırsız)
+        run: |
+          swiftc MenuCubugu/GuncellemeBildirimi.swift Araclar/main.swift -o "$RUNNER_TEMP/gece-bildirim"
+          "$RUNNER_TEMP/gece-bildirim" --self-test
       - name: Derle (ad-hoc imzalı)
         env:
-          # Kurulu uygulamalar bu numarayla kendini günceller (Guncelleyici.swift); her derlemede artar.
+          # Yeni çalışma numarası artar; rerun aynı numarayı kullanır.
           SURUM: ${{ github.run_number }}
+          GECE_UFKU_UPDATE_PUBLIC_KEY: ${{ vars.GECE_UFKU_UPDATE_PUBLIC_KEY }}
         run: |
           for s in GeceUfkuMenu GeceUfkuEkranKoruyucu; do
             xcodebuild -project GeceUfkuMac.xcodeproj -scheme "$s" -configuration Release \
               -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" \
-              CURRENT_PROJECT_VERSION="$SURUM" build
+              CURRENT_PROJECT_VERSION="$SURUM" GECE_UFKU_UPDATE_PUBLIC_KEY="$GECE_UFKU_UPDATE_PUBLIC_KEY" build
           done
       - name: Developer ID ile imzala ve Apple onayından geçir (notarization)
+        if: github.ref == 'refs/heads/main'
         # Sırlar yoksa atlanır ve paket ad-hoc imzalı kalır. Gerekli sırlar (repo ayarları > Secrets):
         # MAC_DEVELOPER_ID_P12 (Developer ID Application sertifikasının .p12'si, base64), MAC_DEVELOPER_ID_SIFRE, ASC_KEY_P8
         env:
@@ -58,6 +64,8 @@ jobs:
             exit 0
           fi
           KC=$RUNNER_TEMP/imza.keychain-db; KS=$(uuidgen)
+          trap 'rm -f "$RUNNER_TEMP/imza.p12" "$RUNNER_TEMP/AuthKey.p8"; security delete-keychain "$KC" >/dev/null 2>&1 || true' EXIT
+          umask 077
           echo "$P12" | base64 --decode > $RUNNER_TEMP/imza.p12
           security create-keychain -p "$KS" "$KC"
           security set-keychain-settings -lut 3600 "$KC"
@@ -78,9 +86,10 @@ jobs:
             xcrun notarytool submit "$RUNNER_TEMP/onay.zip" --key $RUNNER_TEMP/AuthKey.p8 --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" --wait --timeout 30m
             xcrun stapler staple "$P/$x"
           done
+          codesign --verify --deep --strict --all-architectures "$P/Gece Ufku.app"
           spctl -a -vv "$P/Gece Ufku.app"
-          rm -f $RUNNER_TEMP/imza.p12 $RUNNER_TEMP/AuthKey.p8
-          security delete-keychain "$KC"
+          xcrun stapler validate "$P/Gece Ufku.app"
+          touch "$RUNNER_TEMP/gece-ufku-notarized"
       - name: Paketle
         run: |
           mkdir -p cikti
@@ -94,6 +103,21 @@ jobs:
           ditto -c -k --keepParent "$P/Gece Ufku.saver" "cikti/Gece-Ufku.saver.zip"
           cp Kaynaklar/Gece-Ufku-Dinamik.heic Kaynaklar/klasor-gece-ufku.png cikti/
           ls -la cikti
+      - name: İmzalı güncelleme bildirimi (yalnız main)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GECE_UFKU_UPDATE_PUBLIC_KEY: ${{ vars.GECE_UFKU_UPDATE_PUBLIC_KEY }}
+          GECE_UFKU_UPDATE_PRIVATE_KEY: ${{ secrets.GECE_UFKU_UPDATE_PRIVATE_KEY }}
+          SURUM: ${{ github.run_number }}
+        run: |
+          if [ ! -f "$RUNNER_TEMP/gece-ufku-notarized" ] || [ -z "$GECE_UFKU_UPDATE_PUBLIC_KEY" ] || [ -z "$GECE_UFKU_UPDATE_PRIVATE_KEY" ]; then
+            echo "::notice::Notarization veya güncelleme imza anahtarı eksik; otomatik güncelleme bildirimi üretilmedi."
+            exit 0
+          fi
+          P=build/Build/Products/Release
+          [ "$(/usr/libexec/PlistBuddy -c 'Print GeceUfkuUpdatePublicKey' "$P/Gece Ufku.app/Contents/Info.plist")" = "$GECE_UFKU_UPDATE_PUBLIC_KEY" ]
+          cp cikti/Gece-Ufku-Menu.app.zip "cikti/Gece-Ufku-Menu-$SURUM.app.zip"
+          "$RUNNER_TEMP/gece-bildirim" "$SURUM" "cikti/Gece-Ufku-Menu-$SURUM.app.zip" cikti/guncelleme.json
       - uses: actions/upload-artifact@v4
         with:
           name: gece-ufku-macos
@@ -103,8 +127,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view macos-paket >/dev/null 2>&1 || gh release create macos-paket --title "Gece Ufku — macOS paketi" --notes "Dinamik duvar kâğıdı, ekran koruyucu ve menü çubuğu uygulaması. Kurulum: platformlar/macos/README.md"
-          gh release upload macos-paket cikti/Gece-* cikti/klasor-gece-ufku.png --clobber
-          gh release upload macos-paket cikti/manzaralar-kaynak.txt --clobber
-          # surum.txt en son: kurulu uygulamalar onu görünce zip'i indirir, zip o anda hazır olmalı
-          gh release upload macos-paket cikti/surum.txt --clobber
+          set -euo pipefail
+          # Bekleyen eski iş / rerun daha yeni main'in paketini geri almamalı.
+          [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA" ] || { echo "::notice::Eski main derlemesi; yayın atlandı."; exit 0; }
+          gh release view macos-paket >/dev/null 2>&1 || gh release create macos-paket --title "Gece Ufku — macOS paketi" --notes "Kurulum: platformlar/macos/README.md"
+          assets="$(gh release view macos-paket --json assets --jq '.assets[].name')"
+          if grep -qx guncelleme.json <<<"$assets"; then
+            [ -f cikti/guncelleme.json ] || { echo "::error::İmzalı yayın ad-hoc pakete dönüştürülemez."; exit 1; }
+            gh release download macos-paket --pattern guncelleme.json --output "$RUNNER_TEMP/eski-bildirim.json"
+            eski="$(/usr/bin/python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["derleme"])' "$RUNNER_TEMP/eski-bildirim.json")"
+            [[ "$eski" =~ ^[0-9]+$ ]] || exit 1
+            [ "${{ github.run_number }}" -gt "$eski" ] || { echo "::notice::Aynı/eski derleme; yayın atlandı."; exit 0; }
+          fi
+          # İmzasız eski istemci protokolünü kapat; bu iş akışı ilk kez onayla yayımlanmalıdır.
+          if grep -qx surum.txt <<<"$assets"; then
+            gh release delete-asset macos-paket surum.txt --yes
+          fi
+          # Sürüm adlı ZIP asla --clobber ile değiştirilmez. Yarım yayın yeni çalışmada iyileşir.
+          if [ -f cikti/guncelleme.json ]; then
+            gh release upload macos-paket "cikti/Gece-Ufku-Menu-${{ github.run_number }}.app.zip"
+          fi
+          gh release upload macos-paket cikti/Gece-Ufku-Menu.app.zip cikti/Gece-Ufku.saver.zip cikti/Gece-Ufku-Dinamik.heic cikti/klasor-gece-ufku.png cikti/manzaralar-kaynak.txt --clobber
+          if [ -f cikti/guncelleme.json ]; then
+            gh release upload macos-paket cikti/guncelleme.json --clobber
+          fi

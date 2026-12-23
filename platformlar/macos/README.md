@@ -16,3 +16,12 @@
 Vurgu rengi için: Sistem Ayarları › Görünüm › Koyu, Vurgu rengi › Kırmızı.
 
 Yeniden üretme: sahneler `mr-anduv-1923/araclar/uret.py` ile, `.heic` ve uygulamalar `.github/workflows/macos.yml` ile (macOS gerekir).
+
+## Otomatik güncellemenin güvenli geçişi (denetim önerisi)
+
+- Derleme 28 ad-hoc imzalıdır; eski `surum.txt` protokolüne güvenilmez. Bu değişiklik **bir kez doğrulanmış kurulum** gerektirir. Yeni protokol eski imzasız göstergeyi yayımlamaz; eski kurucu betiği (`mranduv-studio`) da bu nedenle önce güncellenmelidir. Elle kurulum için sabit ZIP adı korunur.
+- `GECE_UFKU_UPDATE_PUBLIC_KEY` repo değişkeni (ham 32 bayt Ed25519 açık anahtarı, base64); `GECE_UFKU_UPDATE_PRIVATE_KEY` korumalı yayın ortamı sırrı (karşılık gelen ham 32 bayt Ed25519 özel anahtarı, base64). Açık anahtar paket Info.plist'ine gömülür, özel anahtar koda/artefakta alınmaz. Mevcut Developer ID / notarization sırları da gerekir. Anahtarlar yoksa **sessiz otomatik kurulum yoktur**. Anahtar rotasyonu ayrı, imzalı geçiş olarak tasarlanmalıdır.
+- Standart kullanıcılar için kullanıcının yazabildiği `~/Applications` tercih edilir. Sistem uygulamalarına zorla yazılmaz, karantina kaldırılmaz.
+- ZIP sürüm adına bağlıdır; imzalı JSON (derleme, uzunluk, SHA-256) yayımlanır. İmza ve ZIP özeti çıkarılmadan önce, Developer ID ve Gatekeeper çıkarıldıktan sonra doğrulanır.
+- App aynı disk üzerinde atomik değiştirilir; başlangıç başarısızsa geri takas denenir. Başlatma, uygulama sağlığı kanıtı değildir. Önceki paket yazılabilir uygulama ebeveynindeki gizli `.GeceUfku-guncelle-*` klasöründe saklanır (Finder'da Cmd+Shift+. ile görünür). Yeni sürümün gerçekten çalıştığı doğrulandıktan sonra kullanıcı/operatör eski kopyaları temizleyebilir. Otomatik sağlık onayı ve güvenli yedek temizliği sonraki iştir.
+- Birleştirmeden önce macOS 14/15/26'da gerçek paket, standart kullanıcı, yarıda kesilme, başka yayıncı, bozuk ZIP, Gatekeeper, relaunch ve ekran koruyucu senaryoları doğrulanmalıdır. Uzun vadede Sparkle 2 gibi olgun bir updater tercih edilir.
