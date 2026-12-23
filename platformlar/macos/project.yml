@@ -35,6 +35,9 @@ targets:
       path: MenuCubugu/Info.plist
       properties:
         LSUIElement: true
+        # Penceresiz menü çubuğu uygulaması: macOS boşta sanıp kendiliğinden kapatmasın
+        NSSupportsAutomaticTermination: false
+        NSSupportsSuddenTermination: false
         NSAppleEventsUsageDescription: "Gece Ufku, koyu görünümü açmak için Sistem Olayları'nı kullanır."
         NSLocationUsageDescription: "Ramazan'da iftar ve sahur vaktini bulunduğun yere göre hesaplamak için."
         NSLocationWhenInUseUsageDescription: "Ramazan'da iftar ve sahur vaktini bulunduğun yere göre hesaplamak için."

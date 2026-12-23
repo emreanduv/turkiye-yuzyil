@@ -5,10 +5,16 @@ import SwiftUI
 struct GeceUfkuMenuApp: App {
     @StateObject private var sayac = GunSayaci()
     init() {
+        // Penceresi olmadığı için macOS uygulamayı boşta sanıp kapatıyordu (23 Aralık 2026);
+        // sayaç, manzara gösterisi ve güncelleyici hep açık kalmalı.
+        ProcessInfo.processInfo.disableAutomaticTermination("Gece Ufku menü çubuğunda sürekli çalışır")
+        ProcessInfo.processInfo.disableSuddenTermination()
         // Yeni sürüm çıkınca kendiliğinden güncellenir (siteden tekrar indirmek gerekmez)
         Task { @MainActor in Guncelleyici.shared.baslat() }
         // Tema uygulanmışsa manzara gösterisi açılışta kaldığı yerden sürer
         if UserDefaults.standard.bool(forKey: "temaUygulandi") {
+            // Mac açılınca kendiliğinden başlasın (girişte açılma kaydı yoksa yenilenir)
+            _ = TemaUygulayici.giristeAc()
             Task { @MainActor in ManzaraGosterisi.shared.baslat() }
         }
     }
