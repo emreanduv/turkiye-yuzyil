@@ -9,6 +9,12 @@ struct GeceUfkuMenuApp: App {
         // sayaç, manzara gösterisi ve güncelleyici hep açık kalmalı.
         ProcessInfo.processInfo.disableAutomaticTermination("Gece Ufku menü çubuğunda sürekli çalışır")
         ProcessInfo.processInfo.disableSuddenTermination()
+        // Menü çubuğu doluysa yazı kamera çentiğinin altında kalıp görünmüyordu (23 Aralık 2026):
+        // ilk açılışta saatin yanına (sağdan 240 pt) yerleşir; kullanıcı sürükleyip taşırsa onun yeri kalır.
+        let konumAnahtari = "NSStatusItem Preferred Position Item-0"
+        if UserDefaults.standard.object(forKey: konumAnahtari) == nil {
+            UserDefaults.standard.set(240.0, forKey: konumAnahtari)
+        }
         // Yeni sürüm çıkınca kendiliğinden güncellenir (siteden tekrar indirmek gerekmez)
         Task { @MainActor in Guncelleyici.shared.baslat() }
         // Tema uygulanmışsa manzara gösterisi açılışta kaldığı yerden sürer
