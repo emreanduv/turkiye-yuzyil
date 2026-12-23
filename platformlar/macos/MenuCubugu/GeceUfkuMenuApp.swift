@@ -5,6 +5,8 @@ import SwiftUI
 struct GeceUfkuMenuApp: App {
     @StateObject private var sayac = GunSayaci()
     init() {
+        // Yeni sürüm çıkınca kendiliğinden güncellenir (siteden tekrar indirmek gerekmez)
+        Task { @MainActor in Guncelleyici.shared.baslat() }
         // Tema uygulanmışsa manzara gösterisi açılışta kaldığı yerden sürer
         if UserDefaults.standard.bool(forKey: "temaUygulandi") {
             Task { @MainActor in ManzaraGosterisi.shared.baslat() }

@@ -34,10 +34,14 @@ jobs:
       - name: XcodeGen
         run: brew install xcodegen && xcodegen generate
       - name: Derle (ad-hoc imzalı)
+        env:
+          # Kurulu uygulamalar bu numarayla kendini günceller (Guncelleyici.swift); her derlemede artar.
+          SURUM: ${{ github.run_number }}
         run: |
           for s in GeceUfkuMenu GeceUfkuEkranKoruyucu; do
             xcodebuild -project GeceUfkuMac.xcodeproj -scheme "$s" -configuration Release \
-              -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" build
+              -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" \
+              CURRENT_PROJECT_VERSION="$SURUM" build
           done
       - name: Developer ID ile imzala ve Apple onayından geçir (notarization)
         # Sırlar yoksa atlanır ve paket ad-hoc imzalı kalır. Gerekli sırlar (repo ayarları > Secrets):
@@ -82,6 +86,9 @@ jobs:
           mkdir -p cikti
           P=build/Build/Products/Release
           ls "$P/Gece Ufku.app/Contents/Resources/" | grep -c '^manzara-' 
+          derleme="$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$P/Gece Ufku.app/Contents/Info.plist")"
+          [ "$derleme" = "${{ github.run_number }}" ] || { echo "::error::Derleme numarası işlenmedi: $derleme"; exit 1; }
+          echo "$derleme" > cikti/surum.txt
           cmp Kaynaklar/KAYNAK-MANZARALAR.txt "$P/Gece Ufku.app/Contents/Resources/KAYNAK-MANZARALAR.txt"
           ditto -c -k --keepParent "$P/Gece Ufku.app" "cikti/Gece-Ufku-Menu.app.zip"
           ditto -c -k --keepParent "$P/Gece Ufku.saver" "cikti/Gece-Ufku.saver.zip"
@@ -99,3 +106,5 @@ jobs:
           gh release view macos-paket >/dev/null 2>&1 || gh release create macos-paket --title "Gece Ufku — macOS paketi" --notes "Dinamik duvar kâğıdı, ekran koruyucu ve menü çubuğu uygulaması. Kurulum: platformlar/macos/README.md"
           gh release upload macos-paket cikti/Gece-* cikti/klasor-gece-ufku.png --clobber
           gh release upload macos-paket cikti/manzaralar-kaynak.txt --clobber
+          # surum.txt en son: kurulu uygulamalar onu görünce zip'i indirir, zip o anda hazır olmalı
+          gh release upload macos-paket cikti/surum.txt --clobber
